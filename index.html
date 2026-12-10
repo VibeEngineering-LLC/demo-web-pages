@@ -25,7 +25,7 @@
     </div>
 
     <div class="chips" role="group" aria-label="Фильтр по тегам">
-        <button type="button" class="chip" data-tag="radon" aria-pressed="false">Радон<span class="chip-n">10</span></button>
+        <button type="button" class="chip" data-tag="radon" aria-pressed="false">Радон<span class="chip-n">12</span></button>
         <button type="button" class="chip" data-tag="gamma" aria-pressed="false">Гамма-спектрометрия<span class="chip-n">17</span></button>
         <button type="button" class="chip" data-tag="geant4" aria-pressed="false">Geant4<span class="chip-n">16</span></button>
         <button type="button" class="chip" data-tag="dose" aria-pressed="false">Дозиметрия<span class="chip-n">12</span></button>
@@ -36,7 +36,7 @@
         <button type="button" class="chip" data-tag="ui" aria-pressed="false">UI-макет<span class="chip-n">4</span></button>
         <button type="button" class="chip" data-tag="arch" aria-pressed="false">Архитектура<span class="chip-n">4</span></button>
         <button type="button" class="chip" data-tag="hvac" aria-pressed="false">ОВК<span class="chip-n">2</span></button>
-        <button type="button" class="chip" data-tag="metrology" aria-pressed="false">Метрология<span class="chip-n">4</span></button>
+        <button type="button" class="chip" data-tag="metrology" aria-pressed="false">Метрология<span class="chip-n">5</span></button>
         <button type="button" class="chip" data-tag="atmos" aria-pressed="false">Физика атмосферы<span class="chip-n">1</span></button>
     </div>
 
@@ -472,6 +472,14 @@
       <span class="row-meta"><span class="row-date">21.11.2026</span>Радон · Обзор</span>
     </a>
 
+    <a class="row" href="./radon-ion-chamber/" data-date="2026-12-11" target="_blank" rel="noopener" data-tags="radon metrology">
+      <span class="row-num">00</span>
+      <span class="row-body">
+        <span class="row-title">Ионизационная камера монитора радона: поле, сбор ионов и выбор геометрии</span>
+        <span class="row-desc">Расчёт формы, размеров и напряжения счётной импульсной камеры под ТЗ монитора радона: диски против коаксиала, карты поля, весовой потенциал, доля сигнала и колонная рекомбинация в треке α-частицы, чувствительность по стенке и электроду. Выбран коаксиал ⌀50/⌀5 × 105 мм при 337 В. Отдельно — фон материалов стенок (сталь, оцинковка, медь, латунь), формирователь, микрофонный эффект и что измерить на макете. Расчёт на Python, без Geant4.</span>
+      </span>
+      <span class="row-meta"><span class="row-date">11.12.2026</span>Радон · Метрология</span>
+    </a>
     </main>
 
     <p class="empty" id="empty" hidden>
