@@ -1,0 +1,26 @@
+/* поверх донорского base.css: выключка влево, текст на всю ширину блока */
+body,p,li,td,th,figcaption,caption{text-align:left}
+p{text-align:left; max-width:none}
+.tabpanel{display:none; padding-top:.4rem}
+.tabpanel.on{display:block}
+.tabpanel h2{font-size:1.45rem; font-weight:800; letter-spacing:-.02em;
+  border-bottom:3px solid var(--rule); padding-bottom:.3rem; margin:1.6rem 0 .8rem}
+.tabpanel h3{font-size:1.1rem; font-weight:800; margin:1.2rem 0 .5rem}
+.tabpanel img{display:block; max-width:100%; height:auto; margin:1rem auto .3rem;
+  border:3px solid var(--rule); background:#fff; box-shadow:var(--shadow)}
+.tabpanel p.cap{font-size:13px; color:var(--dim); margin:.2rem 0 1.2rem}
+.tabpanel table{border-collapse:collapse; margin:.6rem 0 .3rem; font-size:14px}
+.tabpanel th,.tabpanel td{border:1px solid var(--rule-soft); padding:.3rem .55rem; vertical-align:top}
+.tabpanel thead th{border-bottom:3px solid var(--rule); font-weight:800; background:var(--sunk)}
+.tabpanel ul,.tabpanel ol{padding-left:1.4rem}
+.tabs{margin:.2rem 0 .4rem}
+.tabs .btn{font:800 14px/1.2 var(--sans); padding:.55rem 1rem; border:3px solid var(--rule);
+  background:var(--paper); color:var(--ink); cursor:pointer}
+.tabs .btn[aria-selected="true"]{background:var(--accent-soft)}
+.kpis{display:flex; flex-wrap:wrap; gap:.8rem; margin:.4rem 0}
+.kpi{flex:1 1 13rem; border:3px solid var(--rule); padding:.6rem .8rem; background:var(--paper)}
+.kpi b{display:block; font-size:1.7rem; font-weight:800; letter-spacing:-.02em}
+.kpi span{font-size:13px; color:var(--dim)}
+.tabpanel img[src*="fig1"],.tabpanel img[src*="fig2"],.tabpanel img[src*="fig4"]{max-width:min(100%,900px)}
+.tabpanel img[src*="fig5"],.tabpanel img[src*="fig6"]{max-width:min(100%,700px)}
+.tabpanel img[src*="fig3"]{max-width:min(100%,340px)}
