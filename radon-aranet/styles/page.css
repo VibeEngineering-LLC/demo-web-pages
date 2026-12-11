@@ -1,0 +1,17 @@
+/* поверх base.css: выключка влево, текст на всю ширину блока */
+body,p,li,td,th,figcaption,caption{text-align:left}
+p{max-width:none}
+.tabpanel{display:none; padding-top:.4rem}
+.tabpanel.on{display:block}
+.tabpanel h2{font-size:1.45rem; font-weight:800; letter-spacing:-.02em;
+  border-bottom:3px solid var(--rule); padding-bottom:.3rem; margin:1.6rem 0 .8rem}
+.tabpanel h3{font-size:1.1rem; font-weight:800; margin:1.2rem 0 .5rem}
+.tabpanel img{display:block; max-width:100%; height:auto; margin:1rem auto .3rem;
+  border:3px solid var(--rule); background:#fff; box-shadow:var(--shadow)}
+.tabpanel p.cap{font-size:13px; color:var(--dim); margin:.2rem 0 1.2rem}
+.tabpanel ul,.tabpanel ol{padding-left:1.4rem}
+.notice{border:3px solid var(--rule); background:var(--accent-soft); padding:.5rem .8rem;
+  margin:.4rem 0; font-weight:800; font-size:14px}
+.pdfbar{margin:.4rem 0}
+.pdfbar a{font-weight:800}
+@media (max-width:480px){.app{padding:1rem .7rem}.tabs .btn{padding:.45rem .6rem; font-size:13px}}
