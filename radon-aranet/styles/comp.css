@@ -5,7 +5,7 @@
 .tabpanel tbody tr:nth-child(even) td{background:rgba(0,0,0,.035)}
 .tabpanel tbody tr:last-child td{border-bottom:3px solid var(--rule)}
 .tabpanel td:first-child,.tabpanel th:first-child{font-weight:700; white-space:nowrap}
-.tabpanel td.num,.tabpanel th.num{text-align:right; white-space:nowrap}
+.tabpanel td.num,.tabpanel th.num{text-align:right !important; white-space:nowrap}
 .tabs{display:flex; flex-wrap:wrap; gap:.4rem; margin:.2rem 0 .4rem}
 .tabs .btn{font:800 14px/1.2 var(--sans); padding:.55rem 1rem; border:3px solid var(--rule);
   background:var(--paper); color:var(--ink); cursor:pointer}
