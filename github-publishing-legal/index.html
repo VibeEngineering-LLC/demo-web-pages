@@ -425,17 +425,35 @@ blockquote p{margin:.3rem 0}
 <p><a href="#why">Зачем</a> · <a href="#can">Можно</a> · <a href="#cannot">Нельзя</a> · <a href="#repo">Оформление</a> · <a href="#border">Граница</a> · <a href="#claim">Претензия</a> · <a href="#strict">Принцип</a> · <a href="#check">Чек-лист</a> · <a href="#unverified">Не сверено</a></p>
 </div>
 <section id="why">
-<h2 id="четыре-факта">Четыре факта</h2>
+<h2 id="пять-фактов">Пять фактов</h2>
 <p>Публичный репозиторий читает весь мир, а право, под которое вы
 попадёте, может оказаться любым из сотен. Ошибка стоит не неловкости, а
 снятия проекта, иска или уголовной статьи. Ниже короткая карта: что
-безопасно, что нет и на какой норме это держится.</p>
+допустимо при условиях, что нет и на какой норме это держится.</p>
 <section id="история-вечна" class="fact">
 <h3>История вечна</h3>
 <p>Всё, что попало в любой коммит, опубликовано навсегда. Удалить файл
 из дерева не значит убрать его из истории: он остаётся в старых коммитах
 и в чужих копиях. Проверять надо всю историю, а не только последний
 снимок.</p>
+<p>Копию репозитория держите и вне GitHub: GitHub вправе прекратить
+доступ в любой момент (ToS M.3), а контент закрытого аккаунта удаляется
+в течение 90 дней (M.2). Форки при этом остаются, поэтому удалить
+опубликованное так же нельзя.</p>
+<p>Основание: <a href="https://docs.github.com/en/site-policy/github-terms/github-terms-of-service">GitHub
+ToS, M.2, M.3, D.5</a></p>
+</section>
+<section id="обучение-ии" class="fact">
+<h3>Обучение ИИ</h3>
+<p>GitHub и аффилированные лица вправе использовать ваш контент, в том
+числе для обучения ИИ-функций и моделей (ToS D.4); условия GitHub не
+ограничивают правомерный доступ к публичному репозиторию и его
+использование третьими лицами (ToS D.8). Отказ от использования, о
+котором говорит ToS J.3, на публичные репозитории не распространяется.
+Что опубликовано, должно быть готово к использованию в обучении
+моделей.</p>
+<p>Основание: <a href="https://docs.github.com/en/site-policy/github-terms/github-terms-of-service">GitHub
+ToS, D.4, D.8, J.3</a></p>
 </section>
 <section id="права-форка" class="fact">
 <h3>Права форка</h3>
@@ -471,7 +489,9 @@ Terms of Service, раздел D</a></p>
 чужого работодателя, не результат по договору с заказчиком, соавторы
 согласны, чужие pull request приняты под лицензией проекта. На фото нет
 людей (Н14) и чужих идентификаторов (Н6).</p>
-<p>Основание: ваши права автора.</p>
+<p>Основание: ваши права автора; <a href="https://docs.github.com/en/site-policy/github-terms/github-terms-of-service">GitHub
+ToS, D.6</a> — вклад в репозиторий с лицензией лицензируется на тех же
+условиях (иное соглашение, например CLA, имеет приоритет).</p>
 </div>
 <div id="m2" class="can">
 <h3 id="м2-факты-идеи-принципы-работы-описание-протокола-и-интерфейса"><span class="id">М2</span> Факты, идеи, принципы работы, описание протокола и
@@ -520,16 +540,21 @@ Terms of Service, раздел D</a></p>
 <p>Условие: только в тексте, описательно, чтобы указать совместимость
 («… for X»), без логотипа и фирменного стиля, с оговоркой о
 независимости (О2), в минимально необходимом объёме. <strong>Не в
-названии репозитория, не в домене, не в имени пакета</strong>: в РФ
-исключения для упоминания чужого знака нет, а размещение знака в
-интернете и в доменном имени — способ его использования. Остаточный риск
-в РФ остаётся — учитывайте его.</p>
+названии репозитория, не в домене, не в имени пакета, не в имени
+аккаунта или организации</strong>: в РФ исключения для упоминания чужого
+знака нет, а размещение знака в интернете и в доменном имени — способ
+его использования. Остаточный риск в РФ остаётся — учитывайте его.</p>
 <p>Основание: <a href="https://www.consultant.ru/document/cons_doc_LAW_64629/7d076153e9adb1b3534c04eb371e2f7c6df713f8/">ГК
 РФ, ст. 1484 п. 1–2</a> (п. 2 пп. 5 — интернет, доменное имя), <a href="https://www.consultant.ru/document/cons_doc_LAW_64629/7d076153e9adb1b3534c04eb371e2f7c6df713f8/">п.
 3</a>; <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R1001">Регламент
 ЕС 2017/1001, ст. 14(1)(c)</a>; США — доктрина nominative fair use (<a href="https://static.case.law/f2d/971/html/0302-01.html">тест New Kids,
 971 F.2d 302</a>: иначе продукт не обозначить; не больше необходимого;
-без намёка на спонсорство).</p>
+без намёка на спонсорство); <a href="https://docs.github.com/en/site-policy/content-removal-policies/github-trademark-policy">GitHub
+Trademark Policy</a>: нарушение — использование, способное ввести в
+заблуждение относительно бренда или связи; по жалобе владельца
+регистрации GitHub приостанавливает аккаунт при явном намерении или
+просит устранить путаницу, возможна передача имени владельцу знака.
+Оговорка О2 о независимости снижает риск путаницы.</p>
 </div>
 <div id="m7" class="can">
 <h3 id="м7-скриншоты-чужих-приложений"><span class="id">М7</span>
@@ -653,7 +678,13 @@ s.50B</a>.</p>
 s.296</a>; <a href="https://www.law.cornell.edu/uscode/text/17/1201">17
 U.S.C. §1201</a>; КНР — <a href="https://en.wikisource.org/wiki/Copyright_Law_of_the_People&#39;s_Republic_of_China_(2020)">Закон
 об авторском праве (ред. 2020), ст. 49, 50, 53(6)</a> и <a href="https://www.wipo.int/wipolex/en/text/475481">Положение об охране
-программ, ст. 24</a>; <a href="https://www.consultant.ru/document/cons_doc_LAW_10699/a4d58c1af8677d94b4fc8987c71b131f10476a76/">УК
+программ, ст. 24</a>; <a href="https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies">GitHub
+AUP, разд. 3</a> (неправомерно распространяемые лицензионные ключи, ПО
+для их генерации и обхода проверки ключей); <a href="https://docs.github.com/en/site-policy/content-removal-policies/dmca-takedown-policy">GitHub
+DMCA Takedown Policy, разд. C</a> (претензии об обходе защиты
+рассматриваются технически и юридически; для ключей, генераторов ключей
+и средств обхода проверки ключей углублённая проверка не применяется);
+<a href="https://www.consultant.ru/document/cons_doc_LAW_10699/a4d58c1af8677d94b4fc8987c71b131f10476a76/">УК
 РФ, ст. 273</a>.</p>
 </div>
 <div id="n12" class="cannot">
@@ -669,9 +700,16 @@ U.S.C. §1201</a>; КНР — <a href="https://en.wikisource.org/wiki/Copyright_
 там же запрещено публиковать инструменты эксплуатации уязвимостей (п. 4)
 и детали уязвимостей действующих систем (п. 2); применимость к автору из
 РФ не установлена.</p>
+<p>GitHub такие исследования допускает: двойное назначение разрешено;
+запрещены прямая поддержка активных атак и использование серверов GitHub
+для несанкционированного доступа, а при массовом злоупотреблении доступ
+к такому контенту может быть ограничен (<a href="https://docs.github.com/en/site-policy/acceptable-use-policies/github-active-malware-or-exploits">политика
+Active Malware or Exploits</a>; <a href="https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies">AUP,
+разд. 5</a>). Запрет Н12 — требование памятки, а не GitHub: он следует
+из норм КНР, из УК РФ ст. 273 (толкование) и из принципа строгой
+нормы.</p>
 <p>Основание: <a href="https://www.gov.cn/zhengce/zhengceku/2021-07/14/content_5624965.htm">Положение
-КНР 2021, ст. 9</a> (текст на китайском); <a href="https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies">GitHub
-Acceptable Use Policies</a>; <a href="https://www.consultant.ru/document/cons_doc_LAW_10699/a4d58c1af8677d94b4fc8987c71b131f10476a76/">УК
+КНР 2021, ст. 9</a> (текст на китайском); <a href="https://www.consultant.ru/document/cons_doc_LAW_10699/a4d58c1af8677d94b4fc8987c71b131f10476a76/">УК
 РФ, ст. 273</a> (толкование).</p>
 </div>
 <h3 id="люди-и-данные">Люди и данные</h3>
@@ -687,16 +725,27 @@ Acceptable Use Policies</a>; <a href="https://www.consultant.ru/document/cons_do
 обязан доказать каждый, кто их распространяет. В ЕС ст. 4(1) GDPR прямо
 называет онлайн-идентификатор; условие «если его можно законными
 средствами связать с человеком» взято из дела Breyer (не сверено), а
-отнесение MAC и серийных номеров сюда — толкование. Ст. 272.1 УК РФ
-(введена 421-ФЗ от 30.11.2024) устанавливает ответственность за
-использование и передачу персональных данных, полученных незаконно, а не
-общий запрет публикации.</p>
+отнесение MAC и серийных номеров сюда — толкование. GitHub прямо
+называет личную почту, телефоны, адреса, номера удостоверений, пароли,
+медицинские и биометрические данные; фото и видео без согласия GitHub
+может счесть вторжением в частную жизнь; MAC и серийные номера приборов
+в перечне не названы, для них действует «иная частная информация,
+создающая риск», и строгая норма памятки сохраняется. Если в проекте
+используются данные, собранные из GitHub (профили, почта из коммитов,
+комментарии), их можно применять только для той цели, для которой
+человек их разрешил, разумно защищать и оперативно отвечать на жалобы,
+просьбы об удалении и отказе от связи; спам и продажа таких данных
+запрещены (GitHub AUP, разд. 7–8). Ст. 272.1 УК РФ (введена 421-ФЗ от
+30.11.2024) устанавливает ответственность за использование и передачу
+персональных данных, полученных незаконно, а не общий запрет
+публикации.</p>
 <p>Основание: <a href="https://www.consultant.ru/document/cons_doc_LAW_61801/4f41fe599ce341751e4e34dc50a4b676674c1416/">152-ФЗ,
 ст. 3 п. 1</a> и <a href="https://www.consultant.ru/document/cons_doc_LAW_61801/591acc70f577873c1ee54765eda110b7a0271eaf/">ст.
 10.1 п. 2</a>; <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679">GDPR,
 ст. 3(2), 4(1)</a>; <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62014CJ0582">CJEU,
 дело C-582/14 (Breyer)</a>; <a href="https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies">GitHub
-AUP</a>; <a href="https://www.consultant.ru/document/cons_doc_LAW_10699/deefead19003ba8266e85fbf42fc31f60ed3c698/">УК
+AUP</a> и <a href="https://docs.github.com/en/site-policy/acceptable-use-policies/github-doxxing-and-invasion-of-privacy">политика
+Doxxing and Invasion of Privacy</a>; <a href="https://www.consultant.ru/document/cons_doc_LAW_10699/deefead19003ba8266e85fbf42fc31f60ed3c698/">УК
 РФ, ст. 272.1</a>.</p>
 </div>
 <div id="n7" class="cannot">
@@ -706,6 +755,13 @@ AUP</a>; <a href="https://www.consultant.ru/document/cons_doc_LAW_10699/deefead1
 строки: секрет, уже лежащий в истории, проскакивает мимо проверки по
 диффу. Проверяйте и метаданные коммитов и тегов: имя и почта автора тоже
 публикуются.</p>
+<p>Совет по безопасности (не требование GitHub): если секрет попал в
+публичную историю, считайте его скомпрометированным и сразу смените.
+Удаление из дерева ничего не отменяет: форки и чужие копии остаются.
+Отдельно: по запросу владельца секрета GitHub обычно даёт автору около
+одного рабочего дня на удаление указанного, затем отключает репозиторий
+(<a href="https://docs.github.com/en/site-policy/content-removal-policies/github-private-information-removal-policy">Private
+Information Removal Policy</a>).</p>
 <p>Основание: безопасность.</p>
 </div>
 <div id="n10" class="cannot">
@@ -753,7 +809,8 @@ AUP</a>; <a href="https://www.consultant.ru/document/cons_doc_LAW_10699/deefead1
 том, кто распространил утверждение. Пишите проверяемые факты со ссылкой
 на условия измерения.</p>
 <p>Основание: <a href="https://www.consultant.ru/document/cons_doc_LAW_5142/1de6cd3cbb386056a2ecd2c64ff087b13c8de585/">ГК
-РФ, ст. 152 п. 1, 11</a>.</p>
+РФ, ст. 152 п. 1, 11</a>; <a href="https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies">GitHub
+AUP, разд. 2</a> (клеветнический и вводящий в заблуждение контент).</p>
 </div>
 <div id="n9" class="cannot">
 <h4 id="н9-материалы-под-nda-коммерческая-тайна-утёкшие-материалы"><span class="id">Н9</span> Материалы под NDA, коммерческая тайна, утёкшие
@@ -775,9 +832,13 @@ AUP</a>; <a href="https://www.consultant.ru/document/cons_doc_LAW_10699/deefead1
 <h4 id="н16-ссылки-на-пиратские-копии"><span class="id">Н16</span>
 Ссылки на пиратские копии</h4>
 <p>ПО, прошивок, документов: «где скачать» — это содействие нарушению
-(толкование); такие материалы снимаются по DMCA.</p>
-<p>Основание: <a href="https://docs.github.com/en/site-policy/content-removal-policies/dmca-takedown-policy">GitHub
-DMCA Takedown Policy</a>.</p>
+(толкование). Прямо относится к ключам: AUP запрещает неправомерно
+распространять неавторизованные лицензионные ключи и ПО для их генерации
+или обхода проверки ключей. Снятие по DMCA — для размещённых копий; для
+ссылок — толкование.</p>
+<p>Основание: <a href="https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies">GitHub
+AUP, разд. 3</a>; <a href="https://docs.github.com/en/site-policy/content-removal-policies/dmca-takedown-policy">GitHub
+DMCA Takedown Policy</a> (для размещённых копий).</p>
 </div>
 <div id="n17" class="cannot">
 <h4 id="н17-описание-собственного-изобретения-до-решения-о-патентовании"><span class="id">Н17</span> Описание собственного изобретения до решения о
@@ -806,6 +867,11 @@ License List</a>.</p>
 <p>Если в названии или тексте есть чужой продукт или компания — первым
 абзацем README. Реквизиты компании берите с её официального сайта: тёзки
 бывают разными фирмами в разных странах.</p>
+<p>Основание: <a href="https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies">GitHub
+AUP, разд. 3</a> (выдача себя за другое лицо или организацию, ложная
+связь) и <a href="https://docs.github.com/en/site-policy/acceptable-use-policies/github-impersonation">политика
+Impersonation</a>: оговорка снижает риск нарушения и по правилам
+GitHub.</p>
 </section>
 <section id="о3-происхождение-знаний" class="rule">
 <h3><span class="id">О3</span> Происхождение знаний</h3>
@@ -854,6 +920,43 @@ CFR 734.3(b)(3)</a>, <a href="https://www.law.cornell.edu/cfr/text/15/734.7">734
 инструмента соблюдены. Охраноспособность такого кода в разных странах
 различна, поэтому правообладателем в LICENSE указывается человек или
 организация, а не модель.</p>
+<p>Основание: <a href="https://docs.github.com/en/site-policy/github-terms/github-terms-of-service">GitHub
+ToS, J.2, J.4, J.5</a>: результат ИИ-функций может совпадать с чужим
+кодом или лицензированным материалом; проверка и соблюдение лицензий —
+на пользователе, GitHub ответственности не несёт.</p>
+</section>
+<section id="о9-предупреждение-о-двойном-назначении" class="rule">
+<h3><span class="id">О9</span> Предупреждение о двойном назначении</h3>
+<p>Если в репозитории есть код или сведения, которыми можно навредить
+(инструменты проверки защиты, PoC после исправления — в пределах Н5 и
+Н12), в README опишите их и цель, а в SECURITY.md укажите контакт для
+вопросов и жалоб. GitHub рекомендует это, чтобы владельцу сначала
+написали напрямую, а не подавали жалобу.</p>
+<p>Основание: <a href="https://docs.github.com/en/site-policy/acceptable-use-policies/github-active-malware-or-exploits">GitHub
+Active Malware or Exploits</a>.</p>
+</section>
+<section id="о10-размер" class="rule">
+<h3><span class="id">О10</span> Размер</h3>
+<p>Файлы больше 50 MiB дают предупреждение, больше 100 MiB GitHub
+блокирует (нужен Git LFS); рекомендуемый размер репозитория — меньше 1
+ГБ. Большие файлы (дампы измерений, сборки) обычно выкладывают как
+релиз, но на релизы распространяются те же запреты Н1, Н3, Н11: чужие
+прошивки и дампы нельзя и там. Проверяется чтением.</p>
+<p>Основание: <a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github">About
+large files on GitHub</a>.</p>
+</section>
+<section id="о11-github-pages" class="rule">
+<h3><span class="id">О11</span> GitHub Pages</h3>
+<p>Страница на GitHub Pages — витрина проекта, а не бизнес-сайт и не
+магазин; не размещайте на ней формы ввода паролей и платёжных данных,
+чужие сайты не копируйте (по Н1, Н3). Лимиты GitHub Pages: сайт не
+больше 1 ГБ, трафик около 100 ГБ в месяц. Требования памятки: учебная
+копия чужого сайта допустима только на условиях «свой код, без сбора
+данных, заметная оговорка о несвязанности», а оговорка О2 на странице
+Pages обязательна так же, как в README (требование памятки).</p>
+<p>Основание: <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits">Pages
+limits</a>; <a href="https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features">Additional
+Product Terms, Pages</a>.</p>
 </section>
 <section id="образец-оговорки-о-независимости-о2" class="slab">
 <h3>Образец оговорки о независимости (О2)</h3>
@@ -900,30 +1003,60 @@ CFR 734.3(b)(3)</a>, <a href="https://www.law.cornell.edu/cfr/text/15/734.7">734
 <section id="claim">
 <h2 id="претензия-правообладателя">Претензия правообладателя</h2>
 <p>Письмо компании, DMCA-уведомление, жалоба в GitHub. Первый шаг — не
-отвечать наспех и ничего не удалять самому.</p>
+отвечать наспех и ничего не удалять самому, но срок на реакцию
+короткий.</p>
 <ol type="1">
-<li><strong>Остановитесь.</strong> Не отвечайте, не удаляйте и не
-переписывайте историю самостоятельно: поспешное действие может усугубить
-спор.</li>
+<li><strong>Остановитесь и не затягивайте.</strong> Не отвечайте наспех
+и не переписывайте историю сами, но письмо GitHub читайте в день
+получения: на изменение указанного обычно даётся около одного рабочего
+дня, иначе репозиторий отключается; если заявлен весь репозиторий, он
+отключается сразу. Один раз можно попросить второе окно примерно на один
+рабочий день (<a href="https://docs.github.com/en/site-policy/content-removal-policies/dmca-takedown-policy">DMCA
+Policy</a>, разд. A, D).</li>
 <li><strong>Сохраните переписку</strong> и покажите её юристу. Правовая
 оценка — до любого ответа.</li>
 <li><strong>Как работает GitHub.</strong> По жалобам на обход защиты
 GitHub проводит техническую и юридическую проверку и даёт владельцу
 возможность ответить. См. <a href="https://docs.github.com/en/site-policy/content-removal-policies/dmca-takedown-policy">политику
-DMCA Takedown</a>, раздел о circumvention.</li>
+DMCA Takedown</a>, раздел о circumvention. По жалобам на обход защиты
+GitHub сначала связывается с владельцем и предлагает независимую
+юридическую консультацию без оплаты через Developer Defense Fund;
+владелец может экспортировать issue и pull request без спорного кода
+(разд. C). Уведомление публикуется в <code>github/dmca</code> без личных
+контактов (разд. E). Форки автоматически не отключаются (разд. B), а
+повторные нарушения могут вести к закрытию аккаунта — это решение GitHub
+(разд. F).</li>
 <li><strong>Встречное уведомление (counter notice)</strong> требует
 согласия на юрисдикцию суда США (для лиц вне США GitHub указывает суд
 Северного округа Калифорнии; закон, §512(g)(3)(D), допускает любой
 округ, где можно найти провайдера) и заявления под страхом
 ответственности за лжесвидетельство. Подавать только после консультации
-юриста. См. <a href="https://docs.github.com/en/site-policy/content-removal-policies/guide-to-submitting-a-dmca-counter-notice">руководство
+юриста. Заявитель может получить ваши имя, адрес, телефон и e-mail
+(публично они скрываются, но полную копию GitHub может передать
+заинтересованной стороне); если это нежелательно, уведомление подаёт
+юрист. После подачи GitHub ждёт 10–14 дней и восстанавливает материал,
+если заявитель не сообщит о поданном иске. На отключение или ограничение
+аккаунта есть отдельная <a href="https://docs.github.com/en/site-policy/acceptable-use-policies/github-appeal-and-reinstatement">процедура
+апелляции</a>. См. <a href="https://docs.github.com/en/site-policy/content-removal-policies/guide-to-submitting-a-dmca-counter-notice">руководство
 GitHub</a> и <a href="https://www.law.cornell.edu/uscode/text/17/512">17
 U.S.C. §512</a>.</li>
 <li><strong>Аккаунт и санкции.</strong> Условия GitHub запрещают
-использование сервиса в нарушение санкций; статус своего аккаунта
-проверяйте сами. По открытой странице <a href="https://docs.github.com/en/site-policy/other-site-policies/github-and-trade-controls">GitHub
-and Trade Controls</a> доступность GitHub.com для пользователей из РФ не
-установлена.</li>
+использование в нарушение санкций и экспортного контроля (ToS B.3, C).
+Страница <a href="https://docs.github.com/en/site-policy/other-site-policies/github-and-trade-controls">GitHub
+and Trade Controls</a> называет санкционными регионами для GitHub.com
+Крым, самопровозглашённые районы Донецкой и Луганской областей, Кубу,
+Иран и Северную Корею; России в этом списке нет. Россия названа только в
+группе E:1 для GitHub Enterprise Server и Copilot. Ограничения могут
+применяться к лицам из списков блокировок независимо от места
+нахождения. Местоположение определяется по IP-адресу и истории платежей,
+гражданство и национальность для этого не используются. Условия платных
+услуг и платёжных процессоров страница не раскрывает.</li>
+<li><strong>Требование государства.</strong> GitHub может по
+официальному запросу ограничить доступ к материалу в одной юрисдикции,
+если указан закон или решение суда. Он уведомляет автора, даёт право
+апелляции, по возможности ограничивает блокировку географически и
+публикует запрос в <code>github/gov-takedowns</code> (<a href="https://docs.github.com/en/site-policy/other-site-policies/github-government-takedown-policy">Government
+Takedown Policy</a>). Такое письмо тоже сразу юристу: оно публично.</li>
 </ol>
 </section>
 <section id="strict" class="rep-section">
@@ -1053,8 +1186,9 @@ README и журнал происхождения</td>
 <td>Ч9</td>
 <td>Файлы оформления: LICENSE, README, THIRD_PARTY_NOTICES, SECURITY,
 docs/PROVENANCE</td>
-<td>О1–О3</td>
-<td>LICENSE и README есть всегда; остальные — по условиям О1 и О3</td>
+<td>О1–О3, О9</td>
+<td>LICENSE и README есть всегда; остальные — по условиям О1 и О3;
+SECURITY — также при наличии кода двойного назначения (О9)</td>
 </tr>
 </tbody>
 </table>
@@ -1120,6 +1254,11 @@ docs/PROVENANCE</td>
 <li>Дата вступления в силу ст. 272.1 УК РФ.</li>
 <li>Суммы компенсаций брать из закона, а не из Пленума № 10: п. 61
 Пленума даёт суммы до 214-ФЗ.</li>
+<li>Политики GitHub прочитаны 12.12.2026 на docs.github.com; дата
+редакции указана только у Terms of Service (27.04.2026) и Additional
+Product Terms (27.08.2026), у остальных страниц её нет. Страница Git LFS
+и её квоты не открывались, подполитики Terrorism, CSAM, NCII, Hate
+Speech и «Removing sensitive data» не открывались.</li>
 </ul>
 </section>
 <div id="disclaimer" class="disc">
