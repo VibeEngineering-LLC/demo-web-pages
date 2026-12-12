@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="ru" xml:lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.10" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="description" content="Плакат-памятка для исследователей устройств и разработчиков, весь мир. Что можно и что нельзя публиковать в открытых репозиториях, с ссылками на первоисточники. Не юридическая консультация." />
+  <title>МОЖНО / НЕЛЬЗЯ — что публиковать в открытых репозиториях
+(правовая памятка)</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+  <style type="text/css">:root{
+--ink:#111111;
+--yel:#ffd21f;
+--grn:#00693a;
+--red:#c8102e;
+--paper:#ffffff;
+--soft:#f0f0ec;
+--line:4px solid #111111;
+--disp:Impact,"Arial Black",Haettenschweiler,"Franklin Gothic Heavy",sans-serif;
+--body:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+--mono:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);scroll-behavior:smooth}
+body{max-width:none;margin:0;padding:0;hyphens:manual;font-family:var(--body);font-size:1.0625rem;line-height:1.55;color:var(--ink);text-align:left}
+header#title-block-header{margin:0;text-align:left}
+h1,h2,h3,h4,h5,h6{margin-top:0;font-family:var(--disp);font-weight:400;text-transform:uppercase;line-height:.95}
+p,li{max-width:74ch;text-wrap:pretty}
+a{color:var(--ink);text-decoration:underline;text-decoration-thickness:2px}
+a:hover{background:var(--yel)}
+a:focus-visible,summary:focus-visible{outline:4px solid #111;outline-offset:3px;background:var(--yel)}
+code{font-family:var(--mono);background:var(--soft);padding:0 .25em;white-space:normal}
+pre{font-family:var(--mono);margin:1em 0;overflow-x:auto;white-space:pre;overflow-wrap:anywhere}
+th,td{text-align:left}
+table{margin:1em 0}
+
+header#title-block-header{
+background:var(--yel);
+border-bottom:var(--line);
+padding:clamp(1.5rem,5vw,3.5rem) clamp(1rem,4vw,2.5rem);
+}
+h1.title{
+font-family:var(--disp);
+font-size:clamp(2.6rem,9.2vw,8rem);
+max-width:14ch;
+margin:0 0 1rem;
+}
+p.subtitle{
+font-size:clamp(1.15rem,2.4vw,1.6rem);
+font-weight:700;
+max-width:34ch;
+margin:0;
+}
+
+.strip{
+background:var(--ink);
+color:var(--yel);
+font-weight:700;
+font-size:.8rem;
+text-transform:uppercase;
+letter-spacing:.14em;
+padding:.8rem clamp(1rem,4vw,2.5rem);
+}
+
+.verdict{
+display:grid;
+grid-template-columns:1fr 1fr;
+border-top:var(--line);
+}
+.yes-link{
+background:var(--grn);
+color:#fff;
+padding:clamp(1rem,3vw,2rem) clamp(1rem,4vw,2.5rem);
+}
+.no-link{
+background:var(--red);
+color:#fff;
+border-left:var(--line);
+padding:clamp(1rem,3vw,2rem) clamp(1rem,4vw,2.5rem);
+}
+.verdict p{max-width:74ch;text-wrap:pretty;margin:0}
+.big{
+display:block;
+font-family:var(--disp);
+font-size:clamp(2.4rem,9vw,7.5rem);
+line-height:.9;
+text-transform:uppercase;
+font-weight:400;
+}
+.verdict a{
+color:#fff;
+text-decoration:none;
+font-weight:700;
+}
+.verdict a:hover{background:#000;color:#fff}
+.verdict a:focus-visible{background:var(--yel);color:#000}
+
+.toc{
+border-bottom:var(--line);
+padding:.8rem clamp(1rem,4vw,2.5rem);
+font-weight:700;
+text-transform:uppercase;
+font-size:.85rem;
+letter-spacing:.08em;
+}
+.toc a{text-decoration:none}
+.toc a:hover{background:var(--yel)}
+
+section{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));
+gap:1.1rem;
+padding:clamp(2.5rem,6vw,4.5rem) max(clamp(1rem,4vw,2.5rem),calc((100% - 1200px)/2));
+border-bottom:var(--line);
+}
+section > h2,
+section > h3,
+section > h4,
+section > p,
+section > ol,
+section > ul,
+section > table,
+section > details,
+section > .slab{grid-column:1/-1}
+section h2{
+font-family:var(--disp);
+font-size:clamp(2.4rem,6.5vw,5rem);
+margin:0 0 1rem;
+}
+.can-section h2{color:var(--grn)}
+.cannot-section{background:var(--soft)}
+.cannot-section h2{color:var(--red)}
+.cannot-section h3{
+font-family:var(--disp);
+font-size:clamp(1.7rem,4vw,2.7rem);
+border-bottom:var(--line);
+margin:2.6rem 0 1.4rem;
+padding-bottom:.6rem;
+}
+.rep-section h2{color:var(--ink)}
+
+.fact,.can,.cannot,.rule{
+background:var(--paper);
+border:var(--line);
+padding:1.1rem 1.2rem 1.2rem;
+position:relative;
+}
+.fact{border-top:14px solid var(--yel)}
+.can{border-top:14px solid var(--grn)}
+.cannot{border-top:14px solid var(--red)}
+.rule{border-top:14px solid var(--ink)}
+.fact h3,.fact h4,
+.can h3,.can h4,
+.cannot h3,.cannot h4,
+.rule h3,.rule h4{
+font-family:var(--disp);
+font-size:1.45rem;
+margin:0 0 .6rem;
+line-height:1.05;
+font-weight:400;
+text-transform:uppercase;
+}
+.fact p,.can p,.cannot p,.rule p{
+margin:0 0 .6rem;
+font-size:1rem;
+}
+.fact p:last-child,.can p:last-child,.cannot p:last-child,.rule p:last-child{
+border-top:2px solid #111;
+padding-top:.5rem;
+margin-top:.7rem;
+font-size:.9rem;
+}
+.id{
+display:inline-block;
+font-family:var(--disp);
+font-size:1.4rem;
+color:#fff;
+padding:.25rem .55rem .2rem;
+margin-right:.6rem;
+vertical-align:middle;
+line-height:1;
+}
+.can .id{background:var(--grn)}
+.cannot .id{background:var(--red)}
+.rule .id{background:var(--ink);color:var(--yel)}
+
+#border{
+grid-template-columns:1fr 1fr;
+}
+#border > h2,
+#border > p,
+#border > .slab{grid-column:1/-1}
+#border ul{margin:0;padding-left:1.2rem}
+
+.slab{
+background:var(--ink);
+color:#fff;
+border:var(--line);
+padding:clamp(1.2rem,3vw,2rem);
+margin:2rem 0;
+grid-column:1/-1;
+}
+.slab h3{
+color:var(--yel);
+font-family:var(--disp);
+font-size:clamp(1.6rem,4vw,2.6rem);
+font-weight:400;
+text-transform:uppercase;
+line-height:.95;
+}
+.slab a{color:#fff}
+.slab a:hover{background:var(--yel);color:#000}
+.slab pre{
+background:var(--paper);
+color:var(--ink);
+border:var(--line);
+overflow-wrap:anywhere;
+}
+
+table{
+display:block;
+overflow-x:auto;
+border:var(--line);
+width:100%;
+border-collapse:collapse;
+}
+th{
+background:var(--ink);
+color:var(--yel);
+font-weight:700;
+font-size:.8rem;
+text-transform:uppercase;
+letter-spacing:.1em;
+padding:.6rem .8rem;
+border-bottom:2px solid #111;
+vertical-align:top;
+text-align:left;
+}
+td{
+padding:.6rem .8rem;
+border-bottom:2px solid #111;
+vertical-align:top;
+text-align:left;
+}
+td:first-child{
+font-family:var(--disp);
+font-size:1.4rem;
+white-space:nowrap;
+}
+
+details{
+border:var(--line);
+background:var(--paper);
+margin:1.4rem 0;
+}
+summary{
+cursor:pointer;
+background:var(--yel);
+font-family:var(--disp);
+font-size:1.5rem;
+text-transform:uppercase;
+padding:1rem 1.2rem;
+font-weight:400;
+line-height:.95;
+}
+details pre{
+background:var(--soft);
+font-family:var(--mono);
+font-size:.85rem;
+overflow-x:auto;
+white-space:pre;
+padding:1rem 1.2rem;
+margin:0;
+}
+
+section ol,section ul{padding-left:1.4rem}
+section ol li,section ul li{margin:.5rem 0}
+
+.disc{
+background:var(--yel);
+padding:clamp(2.5rem,6vw,4.5rem) max(clamp(1rem,4vw,2.5rem),calc((100% - 1200px)/2));
+font-weight:600;
+}
+.disc h2{
+font-family:var(--disp);
+font-size:clamp(2rem,5vw,3.6rem);
+margin:0 0 1rem;
+font-weight:400;
+text-transform:uppercase;
+line-height:.95;
+}
+
+.foot{
+background:var(--ink);
+color:#fff;
+padding:1.5rem clamp(1rem,4vw,2.5rem);
+font-size:.9rem;
+}
+
+@media (max-width:720px){
+.verdict{grid-template-columns:1fr}
+.no-link{border-left:0;border-top:var(--line)}
+section{grid-template-columns:minmax(0,1fr)}
+section>*{min-width:0}
+#border{grid-template-columns:1fr}
+.toc{font-size:.75rem}
+}
+
+@media (prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*{transition:none!important;animation:none!important}
+}
+
+@media (prefers-contrast:more){
+a:hover{outline:2px solid #111}
+}
+
+@media print{
+@page{margin:12mm}
+body{font-size:10.5pt;color:#000}
+.toc{display:none}
+header#title-block-header{background:#fff;color:#000;border-bottom:3px solid #000}
+.cannot-section{background:#fff}
+.disc{background:#fff;color:#000}
+.slab{background:#fff;color:#000;border:3px solid #000}
+.slab h3{color:#000}
+.foot{background:#fff;color:#000}
+.yes-link,.no-link{background:#fff;color:#000;border:3px solid #000}
+.verdict a{color:#000}
+.fact,.can,.cannot,.rule,.slab,details,table{break-inside:avoid}
+a[href^="http"]::after{content:" (" attr(href) ")";font-size:7pt;word-break:break-all}
+.verdict a[href^="http"]::after,
+.toc a[href^="http"]::after{content:""}
+details pre{background:#fff;white-space:pre-wrap}
+}
+</style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Опубликовано — значит навсегда</h1>
+<p class="subtitle">Что можно и что нельзя класть в открытый репозиторий
+исследователю устройств и разработчику</p>
+</header>
+<div class="strip">
+<p>Правовая памятка · весь мир · актуально на 12.12.2026</p>
+</div>
+<div class="verdict">
+<div class="yes-link">
+<p><span class="big">Можно</span> <a href="#can">8 случаев: своё, факты
+своими словами, цитаты, открытые лицензии → М1–М8</a></p>
+</div>
+<div class="no-link">
+<p><span class="big">Нельзя</span> <a href="#cannot">18 запретов: чужой
+код, обход защиты, люди, данные, тайны → Н1–Н18</a></p>
+</div>
+</div>
+<div class="toc">
+<p><a href="#why">Зачем</a> · <a href="#can">Можно</a> · <a href="#cannot">Нельзя</a> · <a href="#repo">Оформление</a> · <a href="#border">Граница</a> · <a href="#claim">Претензия</a> · <a href="#strict">Принцип</a> · <a href="#check">Чек-лист</a> · <a href="#unverified">Не сверено</a></p>
+</div>
+<section id="why">
+<h2 id="четыре-факта">Четыре факта</h2>
+<p>Публичный репозиторий читает весь мир, а право, под которое вы
+попадёте, может оказаться любым из сотен. Ошибка стоит не неловкости, а
+снятия проекта, иска или уголовной статьи. Ниже короткая карта: что
+безопасно, что нет и на какой норме это держится.</p>
+<section id="история-вечна" class="fact">
+<h3>История вечна</h3>
+<p>Всё, что попало в любой коммит, опубликовано навсегда. Удалить файл
+из дерева не значит убрать его из истории: он остаётся в старых коммитах
+и в чужих копиях. Проверять надо всю историю, а не только последний
+снимок.</p>
+</section>
+<section id="права-форка" class="fact">
+<h3>Права форка</h3>
+<p>Публикуя код, вы по условиям GitHub даёте всем пользователям право
+смотреть и делать форки. На чужой материал у вас таких прав нет, поэтому
+дать их вы не можете.</p>
+<p>Основание: <a href="https://docs.github.com/en/site-policy/github-terms/github-terms-of-service">GitHub
+Terms of Service, раздел D</a></p>
+</section>
+<section id="охрана-без" class="fact">
+<h3>Охрана без ©</h3>
+<p>Нет файла LICENSE и нет значка © — материал не стал свободным. Охрана
+возникает без формальностей во всех странах Бернского союза.</p>
+<p>Основание: <a href="https://www.wipo.int/wipolex/en/text/283698">Бернская конвенция,
+ст. 5(2)</a> (WIPO Lex)</p>
+</section>
+<section id="идеи-свободны" class="fact">
+<h3>Идеи свободны</h3>
+<p>Авторским правом не охраняются идеи, принципы, методы, факты, языки
+программирования. На этом стоит право описывать протоколы своими
+словами.</p>
+<p>Основание: <a href="https://www.consultant.ru/document/cons_doc_LAW_64629/be05678dc42ddc67aae5be9ba9beebd367fb9a3f/">ГК
+РФ, ст. 1259 п. 5</a></p>
+</section>
+</section>
+<section id="can" class="can-section">
+<h2 id="можно">Можно</h2>
+<p>Каждое «можно» живёт только вместе со своим условием. Условие
+нарушено — разрешения нет.</p>
+<div id="m1" class="can">
+<h3 id="м1-свой-код-текст-схемы-фото-измерения"><span class="id">М1</span> Свой код, текст, схемы, фото, измерения</h3>
+<p>Условие: права действительно ваши. Это не служебное произведение
+чужого работодателя, не результат по договору с заказчиком, соавторы
+согласны, чужие pull request приняты под лицензией проекта. На фото нет
+людей (Н14) и чужих идентификаторов (Н6).</p>
+<p>Основание: ваши права автора.</p>
+</div>
+<div id="m2" class="can">
+<h3 id="м2-факты-идеи-принципы-работы-описание-протокола-и-интерфейса"><span class="id">М2</span> Факты, идеи, принципы работы, описание протокола и
+интерфейса</h3>
+<p>Условие: полученное наблюдением за своим устройством и записанное
+своими словами и своим кодом. Способ получения зафиксирован в журнале
+происхождения (О3). Если обмен с устройством зашифрован или
+аутентифицирован, смотрите <a href="#border">границу «протокол или обход
+защиты»</a>.</p>
+<p>Основание: <a href="https://www.consultant.ru/document/cons_doc_LAW_64629/be05678dc42ddc67aae5be9ba9beebd367fb9a3f/">ГК
+РФ, ст. 1259 п. 5</a> (факты и идеи не охраняются); <a href="https://www.consultant.ru/document/cons_doc_LAW_64629/3cbc9e0590122df6ade6baf1d39f9ee34411c24a/">ст.
+1280 п. 2</a> — право изучать, а не право публиковать.</p>
+</div>
+<div id="m3" class="can">
+<h3 id="м3-короткие-цитаты-из-правомерно-обнародованных-произведений"><span class="id">М3</span> Короткие цитаты из правомерно обнародованных
+произведений</h3>
+<p>Условие: цель — критика, обзор, научная или учебная. Директива ЕС
+называет критику и обзор как примеры («such as»), но надёжнее всего
+пояснить цель критики или обзора. Объём оправдан целью; автор и источник
+указаны; не файл целиком.</p>
+<p>Основание: <a href="https://www.consultant.ru/document/cons_doc_LAW_64629/84bbd636598a59112a4fe972432343dd4f51da1d/">ГК
+РФ, ст. 1274 п. 1 пп. 1</a>; <a href="https://www.wipo.int/wipolex/en/text/283698">Бернская конвенция,
+ст. 10(1)</a>; <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001L0029">Директива
+ЕС 2001/29, ст. 5(3)(d)</a>; <a href="https://www.legislation.gov.uk/ukpga/1988/48/section/30">CDPA 1988
+(Великобритания), s.30</a>.</p>
+</div>
+<div id="m4" class="can">
+<h3 id="м4-чужое-под-открытой-лицензией"><span class="id">М4</span>
+Чужое под открытой лицензией</h3>
+<p>Условие: MIT, Apache, GPL, CC BY и подобные, включая шрифты с
+лицензией, допускающей встраивание (OFL и т. п.). Соблюдены условия
+лицензии: копирайт, текст лицензии, указание авторства, файл
+<code>THIRD_PARTY_NOTICES</code>.</p>
+<p>Основание: лицензия правообладателя. Стандартные тексты — <a href="https://spdx.org/licenses/">SPDX License List</a>.</p>
+</div>
+<div id="m5" class="can">
+<h3 id="м5-ссылки-на-официальные-страницы-документы-приложения-магазины"><span class="id">М5</span> Ссылки на официальные страницы, документы,
+приложения, магазины</h3>
+<p>Условие: именно ссылка, а не копия файла. Не на пиратские копии (Н16)
+и не на средства обхода защиты (Н5).</p>
+<p>Основание: —.</p>
+</div>
+<div id="m6" class="can">
+<h3 id="м6-название-чужого-продукта-или-компании-только-в-тексте"><span class="id">М6</span> Название чужого продукта или компании — только в
+тексте</h3>
+<p>Условие: только в тексте, описательно, чтобы указать совместимость
+(«… for X»), без логотипа и фирменного стиля, с оговоркой о
+независимости (О2), в минимально необходимом объёме. <strong>Не в
+названии репозитория, не в домене, не в имени пакета</strong>: в РФ
+исключения для упоминания чужого знака нет, а размещение знака в
+интернете и в доменном имени — способ его использования. Остаточный риск
+в РФ остаётся — учитывайте его.</p>
+<p>Основание: <a href="https://www.consultant.ru/document/cons_doc_LAW_64629/7d076153e9adb1b3534c04eb371e2f7c6df713f8/">ГК
+РФ, ст. 1484 п. 1–2</a> (п. 2 пп. 5 — интернет, доменное имя), <a href="https://www.consultant.ru/document/cons_doc_LAW_64629/7d076153e9adb1b3534c04eb371e2f7c6df713f8/">п.
+3</a>; <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R1001">Регламент
+ЕС 2017/1001, ст. 14(1)(c)</a>; США — доктрина nominative fair use (тест
+не сверен).</p>
+</div>
+<div id="m7" class="can">
+<h3 id="м7-скриншоты-чужих-приложений"><span class="id">М7</span>
+Скриншоты чужих приложений</h3>
+<p>Условие: только как иллюстрация к своему тексту, минимум, без чужих
+логотипов крупным планом, без персональных данных на экране, с указанием
+приложения и правообладателя.</p>
+<p>Основание: <a href="https://www.consultant.ru/document/cons_doc_LAW_64629/84bbd636598a59112a4fe972432343dd4f51da1d/">ГК
+РФ, ст. 1274 п. 1 пп. 1</a> (цитирование; пп. 2 касается только учебных
+изданий).</p>
+</div>
+<div id="m8" class="can">
+<h3 id="м8-факты-из-даташитов-и-спецификаций"><span class="id">М8</span>
+Факты из даташитов и спецификаций</h3>
+<p>Условие: адреса регистров, распиновка, тайминги — своими словами и
+своей таблицей. Рисунки, диаграммы и текст даташита не копировать.
+Ссылка на документ с указанием ревизии.</p>
+<p>Основание: <a href="https://www.consultant.ru/document/cons_doc_LAW_64629/be05678dc42ddc67aae5be9ba9beebd367fb9a3f/">ГК
+РФ, ст. 1259 п. 5</a>; ограничение — Н3.</p>
+</div>
+</section>
+<section id="cannot" class="cannot-section">
+<h2 id="нельзя">Нельзя</h2>
+<p>Восемнадцать запретов в пяти группах. Исключения оговорены внутри
+каждого пункта; без оговорки исключения нет.</p>
+<h3 id="чужой-код-и-документы">Чужой код и документы</h3>
+<div id="n1" class="cannot">
+<h4 id="н1-чужой-код-бинарники-прошивки-образы-дампы-ресурсы-иконки-и-файлы-из-чужих-приложений"><span class="id">Н1</span> Чужой код, бинарники, прошивки, образы, дампы,
+ресурсы, иконки и файлы из чужих приложений</h4>
+<p>Целиком и частями, в любом виде: hex, base64, вставки в тесты. Это
+воспроизведение и распространение чужого произведения: отсюда снятие по
+DMCA и, при крупном размере (более 500 тыс. руб.), уголовная
+ответственность.</p>
+<p>Основание: <a href="https://www.consultant.ru/document/cons_doc_LAW_64629/dffcf0b87b80ff38f430dc822a0074e76ccd41a0/">ГК
+РФ, ст. 1270</a>; <a href="https://www.consultant.ru/document/cons_doc_LAW_64629/c2f79b53ce582e92680379e2ebd23eeb9fb7855a/">ст.
+1301</a>; <a href="https://www.consultant.ru/document/cons_doc_LAW_10699/b683408102681707f2702cff05f0a3025daab7ab/">УК
+РФ, ст. 146 ч. 2 и примечание</a>; <a href="https://www.law.cornell.edu/uscode/text/17/512">17 U.S.C.
+§512</a>.</p>
+</div>
+<div id="n2" class="cannot">
+<h4 id="н2-декомпилят-дизассемблерные-листинги-и-сведения-полученные-декомпиляцией"><span class="id">Н2</span> Декомпилят, дизассемблерные листинги и сведения,
+полученные декомпиляцией</h4>
+<p>Константы, таблицы, алгоритмы — в любом файле, <strong>включая README
+и журнал происхождения</strong>. Закон допускает передачу таких сведений
+только когда это необходимо для совместимости. Публикация всему миру
+этим условием не покрывается.</p>
+<p>Основание: <a href="https://www.consultant.ru/document/cons_doc_LAW_64629/3cbc9e0590122df6ade6baf1d39f9ee34411c24a/">ГК
+РФ, ст. 1280 п. 3 пп. 3</a>.</p>
+</div>
+<div id="n3" class="cannot">
+<h4 id="н3-чужие-документы-промо-фото-рисунки-и-диаграммы"><span class="id">Н3</span> Чужие документы, промо-фото, рисунки и
+диаграммы</h4>
+<p>Статьи, книги, стандарты, руководства, даташиты — без открытой
+лицензии или письменного разрешения <strong>правообладателя</strong>. У
+журнальной статьи им может быть издательство, а не автор.</p>
+<p>Основание: <a href="https://www.consultant.ru/document/cons_doc_LAW_64629/dffcf0b87b80ff38f430dc822a0074e76ccd41a0/">ГК
+РФ, ст. 1270</a>.</p>
+</div>
+<div id="n4" class="cannot">
+<h4 id="н4-чужие-материалы-с-удалёнными-или-изменёнными-колонтитулами-копирайтом-названием-издания-логотипом"><span class="id">Н4</span> Чужие материалы с удалёнными или изменёнными
+колонтитулами, копирайтом, названием издания, логотипом</h4>
+<p>За удаление информации об авторском праве — компенсация от 1 тыс. до
+100 тыс. руб.; за распространение таких экземпляров — от 11 тыс. до 11
+млн руб. или 220 % стоимости.</p>
+<p>Основание: <a href="https://www.consultant.ru/document/cons_doc_LAW_64629/510639c114afe9742a1114add641bb1ce4dd8352/">ГК
+РФ, ст. 1300 п. 2–3</a>; <a href="https://www.consultant.ru/document/cons_doc_LAW_64629/c2f79b53ce582e92680379e2ebd23eeb9fb7855a/">ст.
+1301 п. 2</a>; <a href="https://www.wipo.int/wipolex/en/text/295166">Договор ВОИС об
+авторском праве (WCT), ст. 12</a>; <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001L0029">Директива
+ЕС 2001/29, ст. 7</a>; <a href="https://www.legislation.gov.uk/ukpga/1988/48/section/296ZG">CDPA,
+s.296ZG</a>.</p>
+</div>
+<div id="n13" class="cannot">
+<h4 id="н13-код-воспроизводящий-чужую-программу"><span class="id">Н13</span> Код, воспроизводящий чужую программу</h4>
+<p>Даже если сама декомпиляция была законной, а код — переписанный
+декомпилят. Публикуется только собственная реализация протокола или
+формата.</p>
+<p>Основание: <a href="https://www.consultant.ru/document/cons_doc_LAW_64629/3cbc9e0590122df6ade6baf1d39f9ee34411c24a/">ГК
+РФ, ст. 1280 п. 3 пп. 3</a> («существенно схожей»); <a href="https://www.legislation.gov.uk/ukpga/1988/48/section/50B">CDPA,
+s.50B</a>.</p>
+</div>
+<div id="n15" class="cannot">
+<h4 id="н15-логотипы-фирменный-стиль-шрифты-без-лицензии-на-распространение-чужие-наборы-данных"><span class="id">Н15</span> Логотипы, фирменный стиль, шрифты без лицензии на
+распространение, чужие наборы данных</h4>
+<p>Товарный знак и произведение; шрифт — это программа с лицензией
+(нужна именно лицензия на распространение); базы данных и условия
+сервисов тоже работают против вас. Данные третьих лиц и сервисов —
+только с разрешением.</p>
+<p>Основание: <a href="https://www.consultant.ru/document/cons_doc_LAW_64629/7d076153e9adb1b3534c04eb371e2f7c6df713f8/">ГК
+РФ, ст. 1484</a>; ст. 1334 ГК РФ (не сверена, см. <a href="#unverified">«Не сверено»</a>); условия сервиса.</p>
+</div>
+<h3 id="обход-защиты-и-атаки">Обход защиты и атаки</h3>
+<div id="n5" class="cannot">
+<h4 id="н5-ключи-константы-шифров-программы-и-описания-для-расшифровки-и-снятия-защиты"><span class="id">Н5</span> Ключи, константы шифров, программы и описания для
+расшифровки и снятия защиты</h4>
+<p>Снятие защиты памяти, обход проверки загрузчика или лицензии. Нельзя
+и рекламировать или рекомендовать такие средства. В РФ за обход —
+компенсация от 11 тыс. до 11 млн руб., за средства обхода и их рекламу —
+от 10 тыс. до 5 млн руб. В Великобритании для программ прямо запрещена
+публикация информации для обхода; в КНР — передача средств обхода. Часть
+1 ст. 273 УК РФ не требует порога ущерба; применимость её к защите
+авторских прав спорна — это толкование.</p>
+<p>Исследовательские исключения (§1201(f), (g) США; ст. 50 КНР) памятка
+<strong>сознательно не использует</strong>: они разные по странам, а
+публикация идёт во все.</p>
+<p>Основание: <a href="https://www.consultant.ru/document/cons_doc_LAW_64629/b308f637fbec133fdf6e9aa889f9f06620285695/">ГК
+РФ, ст. 1299 п. 2–3</a>; <a href="https://www.consultant.ru/document/cons_doc_LAW_64629/c2f79b53ce582e92680379e2ebd23eeb9fb7855a/">ст.
+1301 п. 2</a>; <a href="https://www.wipo.int/wipolex/en/text/295166">WCT, ст. 11</a>; <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32001L0029">Директива
+ЕС 2001/29, ст. 6</a> и для программ — <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32009L0024">Директива
+2009/24, ст. 7(1)(c)</a>; <a href="https://www.legislation.gov.uk/ukpga/1988/48/section/296">CDPA,
+s.296</a>; <a href="https://www.law.cornell.edu/uscode/text/17/1201">17
+U.S.C. §1201</a>; КНР — <a href="https://en.wikisource.org/wiki/Copyright_Law_of_the_People&#39;s_Republic_of_China_(2020)">Закон
+об авторском праве (ред. 2020), ст. 49, 50, 53(6)</a> и <a href="https://www.wipo.int/wipolex/en/text/475481">Положение об охране
+программ, ст. 24</a>; <a href="https://www.consultant.ru/document/cons_doc_LAW_10699/a4d58c1af8677d94b4fc8987c71b131f10476a76/">УК
+РФ, ст. 273</a>.</p>
+</div>
+<div id="n12" class="cannot">
+<h4 id="н12-готовые-эксплойты-код-для-атак-и-сведения-о-неисправленных-уязвимостях"><span class="id">Н12</span> Готовые эксплойты, код для атак и сведения о
+неисправленных уязвимостях</h4>
+<p>Нельзя публиковать готовые к применению эксплойты, код для атак на
+чужие системы и сведения о неисправленной уязвимости чужого продукта.
+Исследовательский PoC допустим только после исправления производителем,
+без боевой нагрузки и с описанием защиты. По имеющимся данным, в КНР
+публикация уязвимости до исправления поставщиком запрещена (Положение об
+управлении уязвимостями 2021 г., ст. 9; не сверено).</p>
+<p>Основание: <a href="https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies">GitHub
+Acceptable Use Policies</a>; <a href="https://www.consultant.ru/document/cons_doc_LAW_10699/a4d58c1af8677d94b4fc8987c71b131f10476a76/">УК
+РФ, ст. 273</a> (толкование).</p>
+</div>
+<h3 id="люди-и-данные">Люди и данные</h3>
+<div id="n6" class="cannot">
+<h4 id="н6-персональные-данные-и-идентификаторы-устройств"><span class="id">Н6</span> Персональные данные и идентификаторы устройств</h4>
+<p>ФИО, адреса, телефоны, e-mail, переписка третьих лиц; MAC-адреса,
+серийные номера, ID, QR — в тексте, логах, коммитах и на фото, без
+маскировки. Контакты авторов чужих статей не перепубликуются даже из
+документа под открытой лицензией: вместо файла дайте ссылку или DOI.</p>
+<p>Персональные данные — любая информация, относящаяся к прямо или
+косвенно определённому или определяемому физическому лицу. Если человек
+сам раскрыл свои данные, законность их дальнейшего распространения
+обязан доказать каждый, кто их распространяет. В ЕС идентификатор
+считается персональными данными, если его можно законными средствами
+связать с человеком; отнесение MAC и серийных номеров сюда —
+толкование.</p>
+<p>Основание: <a href="https://www.consultant.ru/document/cons_doc_LAW_61801/4f41fe599ce341751e4e34dc50a4b676674c1416/">152-ФЗ,
+ст. 3 п. 1</a> и <a href="https://www.consultant.ru/document/cons_doc_LAW_61801/591acc70f577873c1ee54765eda110b7a0271eaf/">ст.
+10.1 п. 2</a>; <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32016R0679">GDPR,
+ст. 4(1)</a>; <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:62014CJ0582">CJEU,
+дело C-582/14 (Breyer)</a>; <a href="https://docs.github.com/en/site-policy/acceptable-use-policies/github-acceptable-use-policies">GitHub
+AUP</a>; УК РФ, ст. 272.1 (не сверена).</p>
+</div>
+<div id="n7" class="cannot">
+<h4 id="н7-секреты"><span class="id">Н7</span> Секреты</h4>
+<p>Пароли, токены, ключи API, реальные адреса и UUID вашей
+инфраструктуры. Проверяйте файлы целиком, а не только добавленные
+строки: секрет, уже лежащий в истории, проскакивает мимо проверки по
+диффу. Проверяйте и метаданные коммитов и тегов: имя и почта автора тоже
+публикуются.</p>
+<p>Основание: безопасность.</p>
+</div>
+<div id="n10" class="cannot">
+<h4 id="н10-собственные-закрытые-данные"><span class="id">Н10</span>
+Собственные закрытые данные</h4>
+<p>Всё, что вы сами решили не публиковать: финансы, личные файлы,
+персональные данные, внутренние конфигурации. Закрытое остаётся закрытым
+при любом переносе, в том числе в облачное хранилище с общим
+доступом.</p>
+<p>Основание: ваши собственные правила безопасности.</p>
+</div>
+<div id="n11" class="cannot">
+<h4 id="н11-сырые-журналы-и-трассы-обмена"><span class="id">Н11</span>
+Сырые журналы и трассы обмена</h4>
+<p>Файлы <code>.pcap</code>, <code>.pcapng</code>, <code>btsnoop</code>,
+<code>.pklg</code>, логи устройств: в них идентификаторы людей (Н6),
+секреты (Н7) и фрагменты чужого кода (Н1). Допустимы короткие
+обезличенные эталонные кадры.</p>
+<p>Основание: Н1, Н6, Н7.</p>
+</div>
+<div id="n14" class="cannot">
+<h4 id="н14-изображения-людей-без-их-согласия"><span class="id">Н14</span> Изображения людей без их согласия</h4>
+<p>Фото и видео. Обнародование изображения гражданина — только с его
+согласия; исключения узкие.</p>
+<p>Основание: <a href="https://www.consultant.ru/document/cons_doc_LAW_5142/14c6c3902cffa17ab26d330b2fd4fae28e5cd059/">ГК
+РФ, ст. 152.1</a>.</p>
+</div>
+<div id="n18" class="cannot">
+<h4 id="н18-выдержки-из-переписки"><span class="id">Н18</span> Выдержки
+из переписки</h4>
+<p>С производителем, с людьми. Это персональные данные и тайна
+переписки; письмо само может быть произведением; в порочащем контексте —
+ещё и Н8. Вместо цитаты — пересказ факта без имён.</p>
+<p>Основание: Н6; ст. 152.2 и 1259 ГК РФ (не сверены, см. <a href="#unverified">«Не сверено»</a>).</p>
+</div>
+<h3 id="репутация-и-тайны">Репутация и тайны</h3>
+<div id="n8" class="cannot">
+<h4 id="н8-недоказуемые-порочащие-утверждения"><span class="id">Н8</span> Недоказуемые порочащие утверждения</h4>
+<p>О деловой репутации компании или человека: «прибор X неисправен» без
+доказательств. Бремя доказывания соответствия действительности лежит на
+том, кто распространил утверждение. Пишите проверяемые факты со ссылкой
+на условия измерения.</p>
+<p>Основание: <a href="https://www.consultant.ru/document/cons_doc_LAW_5142/1de6cd3cbb386056a2ecd2c64ff087b13c8de585/">ГК
+РФ, ст. 152 п. 1, 11</a>.</p>
+</div>
+<div id="n9" class="cannot">
+<h4 id="н9-материалы-под-nda-коммерческая-тайна-утёкшие-материалы"><span class="id">Н9</span> Материалы под NDA, коммерческая тайна, утёкшие
+материалы</h4>
+<p>Всё, что связано договором о неразглашении, коммерческая тайна
+заказчика, а также утёкшие или полученные недобросовестно материалы.</p>
+<p>Основание: договор; закон «О коммерческой тайне» № 98-ФЗ (не
+сверен).</p>
+</div>
+<h3 id="ссылки-и-патенты">Ссылки и патенты</h3>
+<div id="n16" class="cannot">
+<h4 id="н16-ссылки-на-пиратские-копии"><span class="id">Н16</span>
+Ссылки на пиратские копии</h4>
+<p>ПО, прошивок, документов: «где скачать» — это содействие нарушению
+(толкование); такие материалы снимаются по DMCA.</p>
+<p>Основание: <a href="https://docs.github.com/en/site-policy/content-removal-policies/dmca-takedown-policy">GitHub
+DMCA Takedown Policy</a>.</p>
+</div>
+<div id="n17" class="cannot">
+<h4 id="н17-описание-собственного-изобретения-до-решения-о-патентовании"><span class="id">Н17</span> Описание собственного изобретения до решения о
+патентовании</h4>
+<p>Публикация входит в уровень техники. В РФ заявку можно подать в
+течение 12 месяцев после раскрытия, но во многих странах такой льготы
+нет.</p>
+<p>Основание: <a href="https://www.consultant.ru/document/cons_doc_LAW_64629/4b30fa7ca4e5733597a1bc9b2b12351cc5c430e6/">ГК
+РФ, ст. 1350</a>.</p>
+</div>
+</section>
+<section id="repo" class="rep-section">
+<h2 id="оформление-репозитория">Оформление репозитория</h2>
+<p>Обязательные файлы и оговорки. Они снижают риск, но законность
+публикации сами по себе не обеспечивают.</p>
+<section id="о1-лицензия" class="rule">
+<h3><span class="id">О1</span> Лицензия</h3>
+<p>Файл <code>LICENSE</code> — стандартный текст с реальным
+правообладателем. Лицензии и копирайты заимствованного — в
+<code>THIRD_PARTY_NOTICES</code> (М4); для Apache-2.0 ещё и
+<code>NOTICE</code>. Тексты: <a href="https://spdx.org/licenses/">SPDX
+License List</a>.</p>
+</section>
+<section id="о2-оговорка-о-независимости" class="rule">
+<h3><span class="id">О2</span> Оговорка о независимости</h3>
+<p>Если в названии или тексте есть чужой продукт или компания — первым
+абзацем README. Реквизиты компании берите с её официального сайта: тёзки
+бывают разными фирмами в разных странах.</p>
+</section>
+<section id="о3-происхождение-знаний" class="rule">
+<h3><span class="id">О3</span> Происхождение знаний</h3>
+<p>Проект, основанный на исследовании чужого устройства или программы,
+получает раздел «Происхождение знаний» и файл
+<code>docs/PROVENANCE.md</code>. В журнале — только разрешённые способы;
+записи о декомпиляции и расшифровке туда не вносятся (Н2). Журнал
+проверяется наравне с кодом.</p>
+</section>
+<section id="о4-предупреждения-по-сути" class="rule">
+<h3><span class="id">О4</span> Предупреждения по сути</h3>
+<p>Потеря гарантии, риск повреждения устройства. Для измерительных
+приборов: «не является средством измерений, прошедшим поверку».</p>
+</section>
+<section id="о5-сторонний-документ" class="rule">
+<h3><span class="id">О5</span> Сторонний документ</h3>
+<p>Библиографическая ссылка с автором и источником. Файл — только при
+открытой лицензии (М4) и без изменений (Н3, Н4).</p>
+</section>
+<section id="о6-криптография" class="rule">
+<h3><span class="id">О6</span> Криптография</h3>
+<p>До публикации кода с криптографией — проверка по экспортному контролю
+США: для нестандартной криптографии может требоваться уведомление BIS и
+NSA; подключение стандартных библиотек обычно вне требования. Это
+толкование; применимость EAR к автору из РФ не установлена. Пока
+проверка не сделана — собственную криптографию не публиковать.</p>
+<p>Основание: <a href="https://www.law.cornell.edu/cfr/text/15/734.3">15
+CFR 734.3(b)(3)</a>, <a href="https://www.law.cornell.edu/cfr/text/15/734.7">734.7</a>, <a href="https://www.law.cornell.edu/cfr/text/15/742.15">742.15(b)</a>.</p>
+</section>
+<section id="о7-шаблоны" class="rule">
+<h3><span class="id">О7</span> Шаблоны</h3>
+<p>Заготовки README, THIRD_PARTY_NOTICES, PROVENANCE, SECURITY и памятка
+по лицензии экономят время. Оставляйте в них только те утверждения,
+которые верны для вашего проекта и проверены чек-листом ниже.</p>
+</section>
+<section id="о8-код-написанный-с-помощью-ии" class="rule">
+<h3><span class="id">О8</span> Код, написанный с помощью ИИ</h3>
+<p>Автор-человек проверил, что код не воспроизводит чужой код с
+несовместимой лицензией (поиск характерных фрагментов); условия
+инструмента соблюдены. Охраноспособность такого кода в разных странах
+различна, поэтому правообладателем в LICENSE указывается человек или
+организация, а не модель.</p>
+</section>
+<section id="образец-оговорки-о-независимости-о2" class="slab">
+<h3>Образец оговорки о независимости (О2)</h3>
+<p>Первым абзацем README. Подставьте свои названия.</p>
+<pre><code>Этот проект — независимая разработка. Он не связан с компанией «Производитель», не одобрен ею и не поддерживается ею. «Прибор X» — название продукта этой компании; здесь оно используется только для указания совместимости. Описание протокола составлено автором по наблюдению за собственным устройством, своими словами; чужой код, прошивки и документы в репозиторий не включены. Программа не является средством измерений, прошедшим поверку; использование — на ваш риск.</code></pre>
+</section>
+</section>
+<section id="border">
+<h2 id="протокол-или-обход-защиты">Протокол или обход защиты</h2>
+<p>Рассказать, как устройство говорит с приложением, можно. Показать,
+как открыть его замок, нельзя.</p>
+<section id="можно-м2" class="can">
+<h3>Можно (М2)</h3>
+<ul>
+<li>Формат кадров, команды и ответы, которые устройство отдаёт открытым
+обменом со своим приложением.</li>
+</ul>
+</section>
+<section id="нельзя-н5" class="cannot">
+<h3>Нельзя (Н5)</h3>
+<ul>
+<li>Ключи, алгоритм и константы шифрования или аутентификации.</li>
+<li>Способ получения этих ключей.</li>
+<li>Код, который воспроизводит аутентификацию с ключом, извлечённым из
+чужой программы.</li>
+</ul>
+</section>
+<section id="устройство-молчит-без-ключа" class="slab">
+<h3>Устройство молчит без ключа?</h3>
+<p>Тогда проект не идёт в публичный доступ, пока нет отдельной
+письменной правовой оценки.</p>
+</section>
+</section>
+<section id="claim">
+<h2 id="претензия-правообладателя">Претензия правообладателя</h2>
+<p>Письмо компании, DMCA-уведомление, жалоба в GitHub. Первый шаг — не
+отвечать наспех и ничего не удалять самому.</p>
+<ol type="1">
+<li><strong>Остановитесь.</strong> Не отвечайте, не удаляйте и не
+переписывайте историю самостоятельно: поспешное действие может усугубить
+спор.</li>
+<li><strong>Сохраните переписку</strong> и покажите её юристу. Правовая
+оценка — до любого ответа.</li>
+<li><strong>Как работает GitHub.</strong> По жалобам на обход защиты
+GitHub проводит техническую и юридическую проверку и даёт владельцу
+возможность ответить. См. <a href="https://docs.github.com/en/site-policy/content-removal-policies/dmca-takedown-policy">политику
+DMCA Takedown</a>, раздел о circumvention.</li>
+<li><strong>Встречное уведомление (counter notice)</strong> требует
+согласия на юрисдикцию суда США (для лиц вне США — N.D. Cal.) и
+заявления под страхом ответственности за лжесвидетельство. Подавать
+только после консультации юриста. См. <a href="https://docs.github.com/en/site-policy/content-removal-policies/guide-to-submitting-a-dmca-counter-notice">руководство
+GitHub</a> и <a href="https://www.law.cornell.edu/uscode/text/17/512">17
+U.S.C. §512</a>.</li>
+<li><strong>Аккаунт и санкции.</strong> Условия GitHub запрещают
+использование сервиса в нарушение санкций; статус своего аккаунта
+проверяйте сами. По открытой странице <a href="https://docs.github.com/en/site-policy/other-site-policies/github-and-trade-controls">GitHub
+and Trade Controls</a> доступность GitHub.com для пользователей из РФ не
+установлена.</li>
+</ol>
+</section>
+<section id="strict" class="rep-section">
+<h2 id="бери-самую-строгую-норму">Бери самую строгую норму</h2>
+<p>Репозиторий открыт в каждой стране сразу, поэтому, когда нормы
+расходятся, действует самая строгая из них.</p>
+<section id="цитаты" class="rule">
+<h3>Цитаты</h3>
+<p>Минимум, с источником и с пояснённой целью критики или обзора.</p>
+</section>
+<section id="обход-защиты" class="rule">
+<h3>Обход защиты</h3>
+<p>Никаких средств и описаний обхода, даже там, где закон даёт
+исследовательское исключение.</p>
+</section>
+<section id="идентификаторы" class="rule">
+<h3>Идентификаторы</h3>
+<p>Никаких идентификаторов людей и устройств.</p>
+</section>
+<section id="лицензии" class="rule">
+<h3>Лицензии</h3>
+<p>Лицензия и уведомления об авторстве на месте.</p>
+</section>
+<section id="криптография" class="rule">
+<h3>Криптография</h3>
+<p>Только после проверки по правилам экспортного контроля.</p>
+</section>
+<section id="изобретение" class="rule">
+<h3>Изобретение</h3>
+<p>Не раньше решения о патентовании.</p>
+</section>
+</section>
+<section id="check">
+<h2 id="чек-лист-ч1ч9">Чек-лист Ч1–Ч9</h2>
+<p>Проверка идёт по всей публикуемой истории — ветки и теги, а не только
+последний коммит. Порог везде — число строк вывода, а не код возврата
+команды.</p>
+<ol type="1">
+<li>Публикуйте только с явного решения владельца проекта; добавляйте в
+коммит конкретные пути, не «всё подряд».</li>
+<li>Лучше — скриптом с проверкой на образцах; команды ниже — минимальный
+вариант. Копируйте блок команд целиком, а не перепечатывайте их из
+таблиц: экранирование в Markdown ломает регулярные выражения и даёт
+ложные нули. Каждая команда <code>log</code> идёт через
+<code>git -c core.quotePath=false log --text --diff-merges=first-parent</code>,
+а там, где патч не нужен, — с <code>-s</code>; вывод <code>log -p</code>
+читается <code>grep -a</code>. Без этого кириллические пути берутся в
+кавычки, бинарные и UTF-16 файлы пропускаются, а файлы из merge-коммитов
+не видны.</li>
+<li>Отчёт с выводом всех проверок и разбором каждой строки храните рядом
+с проектом; нет отчёта — нет публикации.</li>
+<li>Нарушение в уже опубликованной истории: не переписывайте её сами,
+сообщите владельцу проекта. Переписывание и принудительная отправка
+(<code>--force</code>) — решение владельца.</li>
+</ol>
+<table>
+<colgroup>
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>№</th>
+<th>Что ищем</th>
+<th>Пункт</th>
+<th>Порог (строки вывода)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ч1</td>
+<td>Добавленные и переименованные бинарники и архивы</td>
+<td>Н1</td>
+<td>0, кроме своих сборок, перечисленных в README</td>
+</tr>
+<tr>
+<td>Ч2</td>
+<td>Слова о декомпиляции и дизассемблировании во всех файлах, включая
+README и журнал происхождения</td>
+<td>Н2, Н13</td>
+<td>0 неразобранных: каждая строка — «допустимо, причина» или
+«нарушение»; шаблонные отрицания разбираются вручную</td>
+</tr>
+<tr>
+<td>Ч3</td>
+<td>Документы (pdf, doc, epub, djvu): у каждого проверяются первые
+страницы, лицензия и колонтитулы</td>
+<td>Н3, Н4</td>
+<td>0 документов без основания (лицензия или письменное разрешение;
+колонтитулы на месте)</td>
+</tr>
+<tr>
+<td>Ч4</td>
+<td>Слова об обходе защиты: расшифровка, взлом, снятие блокировки</td>
+<td>Н5</td>
+<td>0 неразобранных, каждая строка разобрана в отчёте</td>
+</tr>
+<tr>
+<td>Ч5</td>
+<td>MAC-адреса в коде, логах и текстах коммитов: с разделителем
+(двоеточие, дефис); слитные 12 hex — только рядом со словом mac, addr
+или bssid</td>
+<td>Н6</td>
+<td>0 неразобранных; заглушки отмечаются в отчёте</td>
+</tr>
+<tr>
+<td>Ч6</td>
+<td>E-mail и телефоны, включая тексты коммитов</td>
+<td>Н6</td>
+<td>0 чужих адресов</td>
+</tr>
+<tr>
+<td>Ч7</td>
+<td>Адреса в метаданных коммитов и тегов</td>
+<td>Н7</td>
+<td>0 адресов, кроме noreply-адресов GitHub</td>
+</tr>
+<tr>
+<td>Ч8</td>
+<td>Сырые трассы обмена</td>
+<td>Н11</td>
+<td>0; допустимы только короткие обезличенные эталонные кадры (Н11)</td>
+</tr>
+<tr>
+<td>Ч9</td>
+<td>Файлы оформления: LICENSE, README, THIRD_PARTY_NOTICES, SECURITY,
+docs/PROVENANCE</td>
+<td>О1–О3</td>
+<td>LICENSE и README есть всегда; остальные — по условиям О1 и О3</td>
+</tr>
+</tbody>
+</table>
+<p>Командами не покрыты и проверяются чтением: Н8, Н9, Н10, Н12, Н14–Н18
+и вставки hex или base64 по Н1.</p>
+<details>
+<summary>
+Команды для Git Bash (копировать как есть)
+</summary>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">REFS</span><span class="op">=</span><span class="st">&quot;--branches --tags&quot;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="va">G</span><span class="op">=</span><span class="st">&quot;git -c core.quotePath=false&quot;</span>   <span class="co"># кириллица в путях без кавычек (иначе якорь $ не срабатывает)</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="va">LOG</span><span class="op">=</span><span class="st">&quot;log --text --diff-merges=first-parent&quot;</span>   <span class="co"># бинарные и UTF-16 как текст; файлы из merge-коммитов; -s там, где патч не нужен; grep -a — поток с NUL иначе «binary file matches» и ложный 0</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Ч1 Н1: добавленные и переименованные бинарники/архивы</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="va">$G</span> <span class="va">$LOG</span> <span class="va">$REFS</span> <span class="at">--diff-filter</span><span class="op">=</span>AR <span class="at">--name-only</span> <span class="at">--format</span><span class="op">=</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-iE</span> <span class="st">&#39;\.(bin|hex|dfu|elf|img|fw|apk|ipa|exe|dll|so|zip|7z|rar|tar|gz|tgz)$&#39;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Ч2 Н2/Н13: декомпиляция — во всех файлах, включая README и PROVENANCE (шаблонные отрицания разбираются вручную)</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="va">$G</span> <span class="va">$LOG</span> <span class="va">$REFS</span> <span class="at">-s</span> <span class="at">-i</span> <span class="at">-G</span> <span class="st">&#39;(decompil|disassembl|ghidra|jadx|apktool|smali|ilspy|dnspy|ida ?pro|[Дд]екомпил|[Дд]изассембл|binary ninja|radare|r2 |objdump|jeb)&#39;</span> <span class="at">--format</span><span class="op">=</span><span class="st">&#39;%h %s&#39;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Ч3 Н3/Н4: документы → у каждого первые страницы через PyMuPDF (python без -I), лицензия и колонтитулы</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="va">$G</span> <span class="va">$LOG</span> <span class="va">$REFS</span> <span class="at">--diff-filter</span><span class="op">=</span>AR <span class="at">--name-only</span> <span class="at">--format</span><span class="op">=</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-iE</span> <span class="st">&#39;\.(pdf|docx?|epub|djvu)$&#39;</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-u</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Ч4 Н5: обход защиты — каждую строку разобрать</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="va">$G</span> <span class="va">$LOG</span> <span class="va">$REFS</span> <span class="at">-i</span> <span class="at">-p</span> <span class="at">-G</span> <span class="st">&#39;(decrypt|cipher|unlock|readout|jailbreak|crack|keygen|bypass|[Рр]асшифр|[Кк]люч шифр|[Оо]бход защит)&#39;</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-aiE</span> <span class="st">&#39;^[+-].*(decrypt|cipher|unlock|readout|jailbreak|crack|keygen|bypass|[Рр]асшифр|[Кк]люч шифр|[Оо]бход защит)&#39;</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co"># Ч5 Н6: MAC в коде, логах И текстах коммитов (через двоеточие или дефис) — каждое совпадение разобрать, заглушки отмечать в отчёте</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="va">$G</span> <span class="va">$LOG</span> <span class="va">$REFS</span> <span class="at">-p</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-anoiE</span> <span class="st">&#39;([0-9a-f]{2}[:-]){5}[0-9a-f]{2}&#39;</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Ч5б: слитные 12 hex — только рядом со словом mac/addr/bssid (иначе ложные срабатывания на числах)</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="va">$G</span> <span class="va">$LOG</span> <span class="va">$REFS</span> <span class="at">-p</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-anoiE</span> <span class="st">&#39;(mac|addr|bssid)[^0-9a-f]{0,6}[0-9a-f]{12}\b&#39;</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Ч6 Н6: e-mail и телефоны, включая тексты коммитов</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="va">$G</span> <span class="va">$LOG</span> <span class="va">$REFS</span> <span class="at">-p</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-aoiE</span> <span class="st">&#39;[[:alnum:]._%+-]+@[[:alnum:].-]+\.[a-z]{2,}|(\+7|8)[ (-]*[0-9]{3}[ )-]*[0-9]{3}[ -]*[0-9]{2}[ -]*[0-9]{2}&#39;</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="kw">|</span> <span class="fu">uniq</span> <span class="at">-c</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Ч7 Н7: метаданные коммитов и тегов — допустимы только noreply-адреса GitHub</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="va">$G</span> <span class="va">$LOG</span> <span class="va">$REFS</span> <span class="at">-s</span> <span class="at">--format</span><span class="op">=</span><span class="st">&#39;%ae%n%ce&#39;</span> <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-u</span><span class="kw">;</span> <span class="fu">git</span> for-each-ref <span class="at">--format</span><span class="op">=</span><span class="st">&#39;%(taggeremail)&#39;</span> refs/tags <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-u</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="co"># Ч8 Н11: сырые трассы</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="va">$G</span> <span class="va">$LOG</span> <span class="va">$REFS</span> <span class="at">--diff-filter</span><span class="op">=</span>AR <span class="at">--name-only</span> <span class="at">--format</span><span class="op">=</span> <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-iE</span> <span class="st">&#39;(\.pcap(ng)?(\.gz)?$|\.pklg$|btsnoop|\.cap$|hci.*\.log$)&#39;</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Ч9 О1–О3: наличие файлов оформления</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> f <span class="kw">in</span> LICENSE README.md THIRD_PARTY_NOTICES.md SECURITY.md docs/PROVENANCE.md<span class="kw">;</span> <span class="cf">do</span> <span class="fu">git</span> cat-file <span class="at">-e</span> HEAD:<span class="va">$f</span> <span class="dv">2</span><span class="op">&gt;</span>/dev/null <span class="kw">&amp;&amp;</span> <span class="bu">echo</span> <span class="st">&quot;есть </span><span class="va">$f</span><span class="st">&quot;</span> <span class="kw">||</span> <span class="bu">echo</span> <span class="st">&quot;НЕТ </span><span class="va">$f</span><span class="st">&quot;</span><span class="kw">;</span> <span class="cf">done</span></span></code></pre></div>
+</details>
+</section>
+<section id="unverified">
+<h2 id="что-не-сверено">Что не сверено</h2>
+<p>Нормы, на которые памятка ссылается, но текст которых по
+первоисточнику не прочитан целиком. Опирайтесь на них осторожнее.</p>
+<ul>
+<li>Закон «О коммерческой тайне» № 98-ФЗ.</li>
+<li>Закон № 102-ФЗ «Об обеспечении единства измерений»: термины
+формулировки О4 про средства измерений, прошедшие поверку.</li>
+<li>УК РФ, ст. 272.1 (незаконное использование и распространение
+персональных данных).</li>
+<li>Положение КНР об управлении уязвимостями (2021), ст. 9.</li>
+<li>ГК РФ: ст. 152.2, ст. 1259 (охрана писем), ст. 1295 (служебные
+произведения), ст. 1334 (базы данных).</li>
+<li>17 U.S.C. §1201 и §512 — разобраны по пересказу и открытой странице,
+статья построчно не сверялась.</li>
+<li>Элементы теста nominative fair use в США.</li>
+<li>GDPR, ст. 3(2) и 4(1) — по рекомендациям, не по тексту статей.</li>
+<li>Япония: ст. 30-4 и действующие редакции закона об авторском
+праве.</li>
+<li>CDPA Великобритании: s.296ZB–ZF.</li>
+<li>Поправки к экспортным правилам США после 04.04.2024 и граница
+«стандартной криптографии» (15 CFR 772).</li>
+<li>Постановление Пленума Верховного суда РФ № 10 о применении четвёртой
+части ГК.</li>
+</ul>
+</section>
+<div id="disclaimer" class="disc">
+<h2 id="это-не-юридическая-консультация">Это не юридическая
+консультация</h2>
+<p>Памятка — рабочий конспект исследователя, а не заключение юриста.
+Нормы меняются и по-разному толкуются судами; страница актуальна на
+12.12.2026. Перед публикацией спорного материала спросите юриста,
+знающего право вашей страны и страны правообладателя.</p>
+<p>Ссылки ведут на официальные тексты или справочные копии (справочные
+системы, неофициальный перевод закона КНР на Wikisource). Если ссылка не
+открывается, ищите норму по названию и номеру статьи.</p>
+</div>
+<div class="foot">
+<p>Правовая памятка «Можно / нельзя в открытых репозиториях». Версия от
+12.12.2026. Страница самодостаточна: без внешних шрифтов, скриптов и
+счётчиков.</p>
+</div>
+</body>
+</html>
