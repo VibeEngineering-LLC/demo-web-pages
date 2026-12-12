@@ -1,0 +1,16 @@
+/* таблицы, вкладки, карточки */
+.tabpanel table{border-collapse:collapse; width:100%; min-width:34rem; margin:.6rem 0 .3rem; font-size:14px}
+.tabpanel th,.tabpanel td{border:0; border-bottom:1px solid var(--rule-soft); padding:.45rem .7rem; vertical-align:top}
+.tabpanel thead th{border-top:3px solid var(--rule); border-bottom:3px solid var(--rule); font-weight:800; background:var(--sunk)}
+.tabpanel tbody tr:nth-child(even) td{background:rgba(0,0,0,.035)}
+.tabpanel tbody tr:last-child td{border-bottom:3px solid var(--rule)}
+.tabpanel td:first-child,.tabpanel th:first-child{font-weight:700; white-space:nowrap}
+.tabpanel td.num,.tabpanel th.num{text-align:right !important; white-space:nowrap}
+.tabs{display:flex; flex-wrap:wrap; gap:.4rem; margin:.2rem 0 .4rem}
+.tabs .btn{font:800 14px/1.2 var(--sans); padding:.55rem 1rem; border:3px solid var(--rule);
+  background:var(--paper); color:var(--ink); cursor:pointer}
+.tabs .btn[aria-selected="true"]{background:var(--accent-soft)}
+.kpis{display:flex; flex-wrap:wrap; gap:.8rem; margin:.4rem 0}
+.kpi{flex:1 1 13rem; border:3px solid var(--rule); padding:.6rem .8rem; background:var(--paper)}
+.kpi b{display:block; font-size:1.5rem; font-weight:800; letter-spacing:-.02em}
+.kpi span{font-size:13px; color:var(--dim)}
