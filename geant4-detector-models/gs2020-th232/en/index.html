@@ -1,0 +1,1075 @@
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e6e0d0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e0c08" media="(prefers-color-scheme: dark)">
+<title>Atom GS2020 PRO MAX: spectrometer, Geant4 model, spectra</title>
+<link rel="stylesheet" href="../styles/g1s-th232.css?v=1791729671">
+<style>
+.dev{border-bottom:3px solid var(--rule); padding:1.1rem 0 1.3rem}
+.dev p,.dev li,.dev td,.dev th,.dev figcaption{text-align:left}
+.dev-text p{max-width:none; font-size:14px; line-height:1.55; color:var(--ink); margin:.55rem 0; text-wrap:pretty}
+.dev-h{font:800 12px/1.4 var(--sans); letter-spacing:.04em; margin:1.3rem 0 .3rem}
+.dev-t{border-collapse:collapse; margin:.9rem 0; font-size:13px; line-height:1.45; width:-moz-available; width:-webkit-fill-available; width:stretch}
+.dev-t th{font:800 10px/1.3 var(--sans); letter-spacing:.04em; border-bottom:2px solid var(--rule); padding:.4rem .6rem .4rem 0}
+.dev-t td{border-bottom:1px solid var(--rule-soft); padding:.45rem .6rem .45rem 0; vertical-align:top}
+.dev-t td:first-child{font-weight:700; white-space:nowrap}
+.dev-fig{display:grid; grid-template-columns:repeat(auto-fit,minmax(13rem,1fr)); gap:1rem; margin-top:.8rem}
+.dev-fig{align-items:stretch}   
+.dev-fig figure{margin:0; border:2px solid var(--rule); background:var(--paper)}
+.dev-fig img{display:block; width:-moz-available; width:-webkit-fill-available; width:stretch; height:15rem; object-fit:contain; background:#fff}
+.dev-fig img{cursor:zoom-in}
+.dev-photo img{object-fit:cover}
+.lbox{position:fixed; inset:0; z-index:50; background:rgba(14,12,8,.88); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.6rem; padding:1rem; cursor:zoom-out}
+.lbox[hidden]{display:none}
+.lbox img{max-width:calc(100vw - 2rem); max-height:calc(100vh - 5rem); object-fit:contain; background:#fff}
+.lbox p{color:#f0ede3; font-size:13px; max-width:78ch; margin:0; text-align:center}
+.dev-fig figcaption{font-size:12px; line-height:1.45; padding:.45rem .6rem; border-top:2px solid var(--rule); background:var(--paper); color:var(--dim)}
+.spec-top{margin-top:1.2rem}
+.spec-h{font-size:clamp(1.4rem,2.2vw,1.9rem); line-height:1.05; letter-spacing:-.02em; font-weight:800; margin:0}
+@media (max-width:640px){.dev-t,.dev-t tbody,.dev-t tr,.dev-t td{display:block; width:auto} .dev-t thead{display:none} .dev-t td{border:0; padding:.15rem 0; max-width:none} .dev-t tr{border-bottom:1px solid var(--rule-soft); padding:.4rem 0} .dev-t td:first-child{white-space:normal}}
+
+.src-sec{padding-top:1.1rem}
+.srcbar{margin:.5rem 0 0}
+.srcbar .btn[disabled]{opacity:.5; cursor:not-allowed; border-style:dashed}
+.srcbar .btn[disabled]:hover{background:none}
+.src-panel{padding:0 .8rem .8rem}
+.src-panel table.big td:last-child{min-width:18rem}
+.chartbox canvas.src-resid{height:8.5rem; border-top:1px solid var(--rule-soft)}
+</style>
+
+<div class="app">
+
+  <div class="top" style="position:relative"><a href="../" class="btn lang-switch" hreflang="ru" lang="ru" style="position:absolute;top:0;right:0" onclick="location.href=this.getAttribute('href')+location.hash;return false">RU</a>
+    <div class="title" style="padding-right:3.6rem">
+      <p class="eyebrow">scintillation gamma-ray spectrometer · NaI(Tl) Ø51×51 · SiPM · Geant4 model</p>
+      <h1>Atom GS2020 PRO MAX — spectrometer, model, and spectra</h1>
+      <p class="stand">This working page describes the spectrometer and its
+      Geant4 model, followed by measured spectra and their decomposition. It reports
+      three spectra measured in a Marinelli beaker of nominal volume 1&nbsp;L: a Th-232 reference sample, a potassium chloride
+      (K-40) sample, and a dried blueberry sample (Cs-137 and K-40, as well as the β emitters Sr-90 and Y-90; the first sample with unknown activity). The Ra-226 spectrum will be added later.</p>
+      <p class="ai-note">This page was prepared with the assistance of a
+      large language model-based assistant (Claude, Anthropic) —
+      roles, responsibilities, and data sources are detailed in the sections “About this page
+      and its numbers” and “Sources” at the bottom of the page.</p>
+    </div>
+  </div>
+
+  <section class="dev" aria-labelledby="devH">
+    <h2 class="sec-h" id="devH">Spectrometer</h2>
+    <div class="dev-text">
+      <p>Atom GS2020 PRO MAX — a scintillation gamma-ray spectrometer with a
+      NaI(Tl) 2×2 inch (Ø50.8×50.8&nbsp;mm) crystal. Scintillation light is read out not by a photomultiplier tube (PMT),
+      but by a silicon photomultiplier (SiPM) array at the crystal end face; the amplifier,
+      ADC, and thermal stabilization are housed in the same Ø63&nbsp;mm aluminum housing, with
+      USB Type-C connectivity. The spectrometer is assembled by Gammaspectacular (Australia); on the
+      manufacturer's website it is listed as <a href="https://www.gammaspectacular.com/blue/gamma-spectroscopy/gamma-spectrometers/gs-max-2020-nai-sipm"
+      target="_blank" rel="noopener">GS-MAX-2020-NAI-SIPM</a>.</p>
+      <p><b>Crystal.</b> The manufacturer of the crystal itself is unknown.
+      According to the spectrometer manufacturer, the crystal characteristics are very close to
+      those of the <a href="https://capescint.com/product/scintillation-crystal-nai-51x51/"
+      target="_blank" rel="noopener">Capescint NaI-51×51</a> assembly; the latter is adopted
+      in the model — based on the 3D model and drawing of the assembly manufacturer.</p>
+    </div>
+    <table class="dev-t">
+      <thead><tr><th>parameter</th><th>per spectrometer manufacturer data</th><th>in the Geant4 model of this page</th></tr></thead>
+      <tbody>
+        <tr><td>crystal</td><td>NaI(Tl) 2×2″, hermetically sealed in a capsule</td><td>NaI(Tl) Ø50.8×50.8&nbsp;mm in the Capescint assembly: capsule (1&nbsp;mm Al cup), reflector, Ø57×3&nbsp;mm quartz window — seven solids following the profile of the assembly manufacturer</td></tr>
+        <tr><td>photodetector</td><td>SiPM</td><td>SiPM arrays and boards — per the spectrometer STEP drawing; scintillation-light transport is not modeled; the energy deposited in the crystal is scored</td></tr>
+        <tr><td>housing</td><td>1.6&nbsp;mm aluminum, Ø63×82&nbsp;mm</td><td>per the spectrometer STEP drawing: 41 parts (housing, lid, rings, boards, fasteners); housing height in the model 83&nbsp;mm (82&nbsp;mm according to the datasheet)</td></tr>
+        <tr><td>mass</td><td>550&nbsp;g</td><td>—</td></tr>
+        <tr><td>relative energy resolution (at the 662&nbsp;keV line)</td><td>less than 7.5 % (datasheet; CsI(Tl) variant — less than 7.0 %)</td><td>from the SpectraLine “Peak Parameters” table for the thorium reference spectrum: FWHM (full width at half maximum) 24.07&nbsp;keV at 238&nbsp;keV, 40.62 at 583, 57.35 at 911, 107.42 at 2614; in the model convolution the same values are multiplied by 1.05, with log–log interpolation between the points (the power law FWHM(E)&nbsp;=&nbsp;0.788·E<sup>0.6335</sup>&nbsp;keV is their approximation)</td></tr>
+        <tr><td>channels</td><td>up to 8192</td><td>—</td></tr>
+        <tr><td>thermal stabilization</td><td>built-in sensor, from −40 to +50&nbsp;°C</td><td>not modeled</td></tr>
+        <tr><td>software</td><td>BecqMoni Atom, Impulse, Atom-Spectra (Android)</td><td>—</td></tr>
+      </tbody>
+    </table>
+    <h3 class="dev-h">Model geometry</h3>
+    <div class="dev-text">
+      <p>The housing and internals of the spectrometer were imported from the STEP drawing of the assembly
+      (Blender → tessellated GDML solids); the crystal assembly is defined by exact solids
+      of revolution per the manufacturer's profile. In the model, the spectrometer is oriented with the crystal facing up. Hereafter, “capsule” is the aluminum cup containing the crystal (Ø59&nbsp;mm), and “housing” is the outer shell of the spectrometer (Ø63&nbsp;mm).
+      The geometry is validated not only by visualization but also by radiation transport calculations
+      (K-40 volume source, one million events): no stuck tracks caused by geometry errors were recorded, and the 1460.8&nbsp;keV peak
+      is observed at the expected energy. Minor overlaps (up to 0.4&nbsp;mm) between the volumes of drawing parts and
+      the unverified density of the crystal-assembly reflector remain; they are model assumptions.</p>
+      <p>GDML files for the general case:
+      spectrometer model (sources are in a private repository) (without sample) and
+      spectrometer with a 1&nbsp;L Marinelli beaker (sources are in a private repository), filled with water (sample volume — <code>LV_SourceMatrix</code>:
+      for your own sample, replace the material and density). Assemblies with specific samples are on the spectrum tabs; all files are in the
+      model repository (sources are in a private repository).</p>
+      <p>There are two Marinelli beakers, both of the supplier's “1&nbsp;L Marinelli beaker” type with a screw-on lid
+      (<a href="https://biolight.info/product/0002146" target="_blank" rel="noopener">supplier</a>:
+      dimensions Ø145×110&nbsp;mm, internal opening Ø83×55&nbsp;mm). Marinelli&nbsp;1 is the beaker with the thorium reference sample (well diameter 82&nbsp;mm). Marinelli&nbsp;2 is the beaker for water, KCl, and blueberries: well diameter 79&nbsp;mm,
+      conical beaker body, plastic walls 3&nbsp;mm thick; its cross-section with dimensions is shown in the drawing on the right.</p>
+    </div>
+    <div class="dev-fig">
+      <figure><img src="../img/g4_cut34.jpg" alt="cross-section of the Geant4 spectrometer model: housing, crystal assembly, boards" loading="lazy" width="593" height="755"><figcaption>Geant4: cross-section of the spectrometer model, crystal facing up (light blue — NaI(Tl) crystal, light gray — reflector, yellow — quartz window between the crystal and the SiPM, green — SiPM boards, dark gray on top — foam gasket)</figcaption></figure>
+      <figure><img src="img/gs2020_section.png" alt="drawing: axial cross-section of the NaI 51×51 crystal in an aluminum capsule with dimensions" loading="lazy" width="1200" height="757"><figcaption>Crystal in capsule: axial cross-section according to the Geant4 model volumes (NaI(Tl) crystal Ø50.8×50.8&nbsp;mm, reflector, quartz window, epoxy joints, aluminum capsule Ø59&nbsp;mm; crystal assembly height 58&nbsp;mm)</figcaption></figure>
+      <figure><img src="img/gs2020_assembly.png" alt="drawing: axial cross-section of the assembled spectrometer — housing, crystal assembly, boards, SiPM, clamping ring, screws" loading="lazy" width="1200" height="863"><figcaption>Assembled spectrometer: axial cross-section according to the model volumes (spectrometer housing Ø63&nbsp;mm, total height 83&nbsp;mm; under the window — SiPM on an FR4 board, below it a clamping ring, a second board, a lid, and steel screws; on top — a foam gasket)</figcaption></figure>
+      <figure><img src="../img/g4_marinelli_cut34.jpg" alt="model cross-section: spectrometer in the re-entrant well of a Marinelli beaker with a sample" loading="lazy" width="819" height="691"><figcaption>Geant4: spectrometer in Marinelli&nbsp;1 (thorium reference sample), cut in half (dark blue — beaker wall, orange — sample, level 1&nbsp;cm below the rim; light bluish-gray layer on top — air above the sample; in the re-entrant well — the spectrometer, yellow — quartz window under the crystal)</figcaption></figure>
+      <figure><img src="img/marinelli2_section.svg" alt="drawing: cross-section of Marinelli 2 with dimensions, KCl sample, and spectrometer in the re-entrant well" loading="lazy" width="840" height="588"><figcaption>Marinelli&nbsp;2: cross-section with dimensions based on refined measurements of 29 September 2026 (plastic 3&nbsp;mm, re-entrant well depth 57&nbsp;mm, from the rim to the re-entrant well 46&nbsp;mm). The K-40 values on the page are calculated using this model (KCl sample 1&nbsp;L, 1085&nbsp;g, layer above the re-entrant well 30.8&nbsp;mm); the re-entrant well is conical: its outer wall Ø85&nbsp;mm at the beaker bottom → Ø83&nbsp;mm at the well bottom, its inner cavity (into which the spectrometer is inserted) Ø79 → Ø77&nbsp;mm</figcaption></figure>
+    </div>
+  </section>
+  <div class="lbox" id="lbox" hidden role="dialog" aria-modal="true" aria-label="enlarged image"><img alt=""><p></p></div>
+  <script>
+  (function () {
+    var box = document.getElementById("lbox"), big = box.querySelector("img"), cap = box.querySelector("p");
+    function close() { box.hidden = true; big.removeAttribute("src"); }
+    document.querySelectorAll(".dev-fig img").forEach(function (im) {
+      im.addEventListener("click", function () {
+        big.src = im.currentSrc || im.src; big.alt = im.alt;
+        var fc = im.parentNode.querySelector("figcaption"); cap.textContent = fc ? fc.textContent : "";
+        box.hidden = false;
+      });
+    });
+    box.addEventListener("click", close);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) close(); });
+  })();
+  window.addEventListener("load", function () {
+    var t = document.getElementById("tblDet"), L = (window.G1S || {}).detector_lines;
+    if (!t || !L) return;
+    function f(x, d) { return x.toFixed(d); }
+    var P = "%", h = "<thead><tr><th>line</th><th>nuclide</th><th class='num'>Kα escape-peak energy</th>"
+      + "<th class='num'>Kα escape fraction</th><th class='num'>Kβ escape-peak energy</th><th class='num'>Kβ escape fraction</th></tr></thead><tbody>";
+    L.forEach(function (r) {
+      h += "<tr><td>" + f(r.E_keV, 1) + " keV</td><td>" + r.nuclide + "</td><td class='num'>" + f(r.E_esc_ka, 1)
+        + " keV</td><td class='num'>" + f(100 * r.frac_ka, 2) + " " + P + "</td><td class='num'>" + f(r.E_esc_kb, 1)
+        + " keV</td><td class='num'>" + f(100 * r.frac_kb, 2) + " " + P + "</td></tr>";
+    });
+    t.innerHTML = h + "</tbody>";
+  });
+</script>
+
+  <section class="src-sec" aria-labelledby="srcH">
+    <h2 class="sec-h" id="srcH">Spectra</h2>
+    <div class="dev-text"><p>Each spectrum was measured in a Marinelli beaker of nominal volume 1&nbsp;L
+    and has its own energy calibration and its own Geant4 model of the beaker and sample (volume, density, composition).
+    Thorium was measured in Marinelli&nbsp;1 (well diameter 82&nbsp;mm); water, KCl, and blueberries were measured in Marinelli&nbsp;2 (well diameter 79&nbsp;mm).
+    Spectrum selection:</p>
+    <p><b>Abbreviations.</b> MC — Monte Carlo method (MC template — full decay spectrum of a nuclide in the sample geometry, calculated by this method); FEP — full-energy peak; “FEP efficiency function” — the detection efficiency ε<sub>FEP</sub> in the full-energy peak as a function of energy; “response” — the energy-deposition spectrum in the detector from a monoenergetic photon (full-energy peak, Compton continuum, escape peaks); FWHM — full width at half maximum; RMS — root-mean-square deviation; ν — number of degrees of freedom in χ²/ν (the number of channels in the fit window minus the number of fitted amplitudes; both methods use the same window);
+    IB — internal bremsstrahlung; KUB — Knipp–Uhlenbeck–Bloch theory of internal bremsstrahlung;
+    NPSM — model of the scintillation light-yield non-proportionality; LSRM — developer of the SpectraLine software (lsrm.ru); LNHB-DDEP — radionuclide decay database of the Henri Becquerel National Laboratory (France); ENSDF — Evaluated Nuclear Structure Data File.
+    The term “sample” refers to the measured samples (KCl, blueberries); “reference sample” refers to the thorium calibration sample;
+    “reference lines” — lines with known energy, used to verify the energy scale.</p></div>
+    <nav class="tabs srcbar" id="srcbar" role="tablist" aria-label="source"></nav>
+  </section>
+
+  <div id="src-th">
+  <div class="top spec-top">
+    <div class="title">
+      <p class="eyebrow">spectrum 1 · Th-232 · Marinelli 1 beaker (nominal volume 1&nbsp;L)</p>
+      <h2 class="spec-h">Decomposition of the thorium-232 spectrum</h2>
+      <p class="stand">Reference sample of known thorium-232 activity in the Marinelli 1 beaker (nominal volume 1&nbsp;L);
+      activity concentration 910 Bq/kg (relative uncertainty 6.0 %), mass
+      1052 g — total activity 957 Bq ± 57 Bq. The same two
+      fitting methods as on the page of the Gamma-1S spectrometer of the same project: the fitting code is borrowed from Gamma-1S, the transport model is Geant4, and the geometry is our own. Method 1 — least-squares fit
+      of the full spectrum using calculated MC spectra of the full decay of chain members. Method 2 — full-energy-peak (FEP) efficiency function × line library: the FEP efficiency function is the detection efficiency in the full-energy peak obtained from Geant4 responses to monoenergetic γ rays in the sample geometry; the response to each line (full-energy peak, Compton continuum, escape peaks) is weighted by its emission probability.
+      One of two line libraries is used: the Gamma-1S library of 62 lines (Method 2)
+      or the library of all known ENSDF lines (IAEA Live Chart database) without an emission-probability
+      threshold, comprising 342 lines (Method 2-2); the library is selected by a toggle. Additionally, 57
+      sum peaks (true coincidence summing of cascade γ rays) are accounted for. In the convolution, the FWHM is specified by its values at 6 reference
+      points of the SpectraLine “Peak Parameters” table (multiplied by 1.05) with log–log interpolation; the power
+      law FWHM(E) = 0.788·E<sup>0.6335</sup> keV is an approximation of these values.</p>
+      <p class="warn"><b>Low-energy region (below 150 keV).</b> In this region, the model
+      and the measurement disagree: below about 60&nbsp;keV the model is lower than the measurement, and in the 60–150&nbsp;keV region it is higher. The cause of the discrepancy has not been established; non-proportionality of the NaI(Tl) light yield
+      and residual unaccounted attenuation of the external background by the sample are being considered. A discrepancy below 150&nbsp;keV is also observed for the KCl sample,
+      but with a different energy dependence (tab “K-40 (KCl)”); the energy scale below 238&nbsp;keV has not been verified. The fit window
+      starts at 150&nbsp;keV, so the effect on the activity is small.</p>
+      <p class="warn"><b>Geometry and background.</b>
+      The liquid with the reference sample fills the beaker to a level 1&nbsp;cm below the rim.
+      Method 1, with subtraction of the background measured with water, yields an activity close to the known value
+      (the exact ratio is given in the “Method 1” tab below).
+      The background, measured in Marinelli&nbsp;2 with distilled water and multiplied by the r(E) correction
+      for the attenuation of the external background by the sample, is subtracted. This beaker has a re-entrant well of Ø79&nbsp;mm, whereas Marinelli&nbsp;1 with thorium has a well of Ø82&nbsp;mm;
+      the live time of this measurement is shorter than that of the laboratory background recorded without the beaker; the background has its own energy calibration, based on five
+      reference lines of this background. The thorium reference sample attenuates
+      the external background more strongly than water, most strongly at 35–70&nbsp;keV (according to the Geant4 calculation of r(E): a minimum of 0.47 at 40&nbsp;keV, r → 1 by 200&nbsp;keV; the composition of the reference sample is not given in the export). The detection efficiency of the model was verified
+      separately by measuring KCl, whose K-40 activity is known from the sample mass (tab “K-40 (KCl)”).</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="toolbar">
+      <div class="tabs" role="tablist" aria-label="view selection" id="tabs">
+        <button type="button" class="btn tab" data-tab="m1" aria-selected="true">Method 1: nuclide-by-nuclide MC fit</button>
+        <button type="button" class="btn tab" data-tab="m2" aria-selected="false">Method 2: FEP efficiency function + library</button>
+        <button type="button" class="btn tab" data-tab="cmp" aria-selected="false">comparison</button>
+        <button type="button" class="btn tab" data-tab="cal" aria-selected="false">calibration</button>
+      </div>
+      <span class="sp"></span>
+      <div class="seg" id="fwhmseg" role="group" aria-label="subtracted background">
+        <button type="button" class="btn" data-fwhmlaw="cs" aria-pressed="true">background: Marinelli + water</button>
+      </div>
+      <button type="button" class="btn" data-pop="t-method" aria-expanded="false">how it is calculated</button>
+      <button type="button" class="btn" data-pop="t-passport" aria-expanded="false">about the reference sample</button>
+      <button type="button" class="btn" data-pop="t-model" aria-expanded="false">about the model</button>
+      <span class="btn">sources are in a private repository</span>
+    </div>
+
+    
+    <div class="stage" id="viewM1">
+      <div class="m1-wrap">
+        <p class="method-lede">Fit of the full spectrum with a single template
+        of the Th-232 decay chain in secular equilibrium: the sum of MC response templates for the full decay of eight
+        chain members (each member — a separate Geant4 calculation for its nuclide, Tl-208
+        with the Bi-212 branching ratio) and the measured background, scaled to live time
+        and not fitted. A single amplitude is fitted for the entire decay chain. The shaded areas show the contribution
+        of each chain member to the model at the fitted activity.</p>
+        <div class="summary" id="sumM1"></div>
+        <div class="legendbar" id="legendM1"></div>
+        <div class="plotwrap">
+          <div class="plotbox">
+            <canvas id="cvM1" role="img"
+              aria-label="spectrum decomposition by chain members — Method 1"></canvas>
+            <div class="chart-tip" id="m1-tip" hidden></div>
+          </div>
+        </div>
+        <div class="cursor-line" id="cursorM1">hover over a spectrum channel</div>
+        <p class="guard-note">The component outline is solid where the MC response template of the chain member
+        contains at least 4 counts per channel, and dashed where
+        it contains fewer: below the threshold, the fraction of the chain member in the channel is determined by template noise
+        and is not considered a measured fraction. The fraction of the component contribution lying below
+        the threshold is shown in the tooltip when hovering over the component in the legend.</p>
+        <div class="scroll"><table class="big" id="tblM1"></table></div>
+      </div>
+    </div>
+
+    
+    <div class="stage" id="viewM2" hidden>
+      <div class="m1-wrap">
+        <p class="method-lede">For each γ-ray line in the library, the detector response function to a monoenergetic photon
+        of that energy is taken
+        (full-energy peak, Compton continuum, escape peaks), obtained by direct Geant4 calculation
+        for a volume source in the same beaker at the energy of the line itself; it is multiplied by the emission probability of the line. The sum of
+        responses weighted by emission probabilities is fitted to the entire spectrum with a single decay-chain amplitude,
+        as in Method 1. 57 sum peaks
+        (true coincidence summing of cascade γ rays) are accounted for separately. Characteristic K and L X-rays
+        of all chain members are included in both libraries
+        as separate entries; the lines themselves lie below the fit window (which starts at 150&nbsp;keV),
+        and only the “X-ray + γ” sum peaks fall within the window.
+        The library is selected by a toggle: the Gamma-1S library of 62 lines
+        (I<sub>γ</sub> ≥ 2 %) or the ENSDF library of 342 lines,
+        obtained via the API of the IAEA Live Chart of Nuclides database — all known
+        γ-ray lines of the chain members in the fit window without an emission-probability threshold (Method 2-2);
+        a dedicated Geant4 grid node is calculated for each line.</p>
+        <div class="seg" id="libseg" role="group" aria-label="line library composition">
+          <button type="button" class="btn" data-lib="fixed" aria-pressed="true">Method 2: Gamma-1S library</button>
+          <button type="button" class="btn" data-lib="full" aria-pressed="false">Method 2-2: all known ENSDF lines</button>
+        </div>
+        <div class="summary" id="sumM2"></div>
+        <div class="legendbar" id="legendM2"></div>
+        <div class="plotwrap">
+          <div class="plotbox">
+            <canvas id="cvM2" role="img"
+              aria-label="spectrum decomposition by nuclides — Method 2, sum of library lines"></canvas>
+            <div class="chart-tip" id="m2-tip" hidden></div>
+          </div>
+        </div>
+        <div class="cursor-line" id="cursorM2">hover over a spectrum channel</div>
+        <p class="guard-note">The Method 2 model includes external bremsstrahlung of the β particles of each β-emitting chain member (a separate component
+        in the plot); internal bremsstrahlung (IB) is not included in the calculation until its contribution is confirmed by a measurement or a verified formula. The Method 2 model does not include true coincidence summing
+        of cascades, except for the listed sum peaks, and, for the main library, lines with emission probabilities below the threshold;
+        possibly for this reason, for a unit activity, it yields a lower response than the Method 1 model, and the fit overestimates the activity.</p>
+        <div class="seg" id="m2sortseg" role="group" aria-label="line table sorting">
+          <button type="button" class="btn" data-sort="contrib" aria-pressed="true">by contribution</button>
+          <button type="button" class="btn" data-sort="nuclide" aria-pressed="false">by nuclide</button>
+          <button type="button" class="btn" data-sort="energy" aria-pressed="false">by energy</button>
+        </div>
+        <div class="scroll"><table class="big" id="tblM2"></table></div>
+        <p class="guard-note"><b>Intrinsic detector lines.</b> After photoabsorption
+        in the crystal, iodine K X-rays (28.5 and 32.3 keV) can escape the crystal, and the event
+        is registered below the full-energy peak for that energy — an iodine X-ray escape peak. Such
+        peaks are not entered into the line library: they are generated in the Geant4 response of each line. The fractions below are calculated
+        from grid responses (energy deposition before broadening, background subtracted using side windows).</p>
+        <div class="scroll"><table class="big" id="tblDet"></table></div>
+      </div>
+    </div>
+
+    
+    <div class="stage" id="viewCal" hidden>
+      <div class="cal-wrap">
+        <p class="method-lede">Reference-sample and background spectra. The background is scaled to the live time
+        of the reference sample and multiplied by the r(E) correction for attenuation of the external background by the reference sample;
+        the difference is the reference-sample count minus the scaled background in each channel.
+        The energy scale is the polynomial from the spectrometer file with a piecewise-linear correction based on
+        the centroids of its peak table. Reference lines are the γ-ray lines of the Th-232 decay chain.</p>
+        <div class="chartbox" id="calbox">
+          <div class="ctrls" id="cal-ctrls">
+            <label><span class="sw" style="background:#16140f"></span>
+              <input type="checkbox" id="c-smp" checked> reference sample</label>
+            <label><span class="sw" style="background:#0f5aa8"></span>
+              <input type="checkbox" id="c-bg" checked> background (scaled)</label>
+            <label><span class="sw" style="background:#c8541c"></span>
+              <input type="checkbox" id="c-diff"> reference sample − background</label>
+            <label><input type="checkbox" id="c-log" checked> logarithmic scale</label>
+            <label><input type="checkbox" id="c-anch" checked> reference lines</label>
+            <button type="button" class="btn" id="cal-reset">full range</button>
+          </div>
+          <canvas id="cvCal" role="img"
+            aria-label="calibrated sample, background, and difference spectra with Th-232 reference γ-ray lines; drag to zoom, double-click to reset"></canvas>
+          <div class="chart-tip" id="cal-tip" hidden></div>
+          <div class="readout" id="cal-ro"></div>
+        </div>
+        <div class="scroll"><table class="big" id="tblCal"></table></div>
+
+        <h2 class="sec-h">Energy resolution calibration</h2>
+        <p class="method-lede">Line widths in the convolution are taken from the SpectraLine “Peak Parameters” table for this
+        spectrum and multiplied by 1.05 (the multiplier is chosen by minimizing the peak shape residuals); between the points,
+        log–log interpolation is used, and the K-40 background line is not included in the convolution. For comparison, the table lists the width
+        measured in this spectrum using the SpectraVibe width estimator (shown only where the three measurement methods agree within 5&nbsp;%),
+        and the BecqMoni width calibration from the spectrum file (a power law in channels, converted to keV using the same scale).
+        The power law FWHM(E) = k·E<sup>p</sup> is an approximation of the FWHM values used in the convolution (RMS deviation 2.5 %); at 662&nbsp;keV it yields 48.2 keV.</p>
+        <div class="chartbox" id="fwbox">
+          <canvas id="cvFwhm" role="img"
+            aria-label="spectrometer energy resolution versus energy: peak table points and power law"></canvas>
+        </div>
+        <div class="scroll"><table class="big" id="tblFwhm"></table></div>
+      </div>
+    </div>
+
+    
+    <div class="stage" id="viewCmp" hidden>
+      <div class="cmp-wrap">
+        <p class="method-lede">Estimates on a common scale. The width
+        of the colored band is the stated uncertainty;
+        the relative spread is shown below the scale.</p>
+        <canvas id="cvCmp" height="200" role="img"
+          aria-label="comparison of the known activity and estimates with their intervals"></canvas>
+        <div class="cmp-table" id="cmpTable"></div>
+        <p class="method-lede">With the reference sample filled to 1 cm below the beaker rim, Method 1, with subtraction of the background measured with water, is closest
+        to the known activity and provides the best peak shape agreement. Method 2 with the Gamma-1S library yields an activity markedly
+        higher than the known value, while Method 2-2 (all ENSDF lines) is closer to it (the ratios are given in the table above). The Method 2 model includes external bremsstrahlung
+        of β particles, but internal bremsstrahlung (IB) is not included in the calculation; there is no true coincidence summing of cascades, except
+        for the listed sum peaks, and with the main library, lines with emission probabilities below the threshold are also excluded. Possibly for this reason, per unit
+        activity, the Method 2 model yields a lower response than the Method 1 model, and the fit compensates for this. The detection efficiency in the model was verified separately for K-40 (the “K-40 (KCl)” tab
+        above).</p>
+      </div>
+    </div>
+  </div>
+  </div>
+
+  
+  <div id="src-k40" hidden>
+    <div class="top spec-top">
+      <div class="title">
+        <p class="eyebrow">spectrum 2 · K-40 · KCl in the Marinelli 2 beaker (volume 1&nbsp;L)</p>
+        <h2 class="spec-h">Model efficiency verification for K-40</h2>
+        <p class="stand">Potassium chloride sample, “pure” grade (Russian designation “ch.”): mass 1085 g, volume in the beaker 1000 mL
+        (bulk density 1.085 g/cm³); the same spectrometer; the beaker is Marinelli&nbsp;2
+        (assembly geometry: GDML (sources are in a private repository)).
+        The K-40 activity is known from the mass, without certification: mass × potassium fraction in KCl (0.52445) ×
+        specific activity of natural potassium (31.524 Bq/g K) = 17 938 Bq. Live time of the measurement
+        88.3 h; the same Marinelli + water background as for thorium is subtracted, with an r(E) correction for the
+        attenuation of the background by the KCl sample. The Monte Carlo template is a Geant4 calculation of the
+        full decay of K-40 in a sample of the specified KCl volume and density. The energy scale is
+        specific to this spectrum and determined from peak positions: the expected peaks of this spectrum are fitted with Geant4 responses (the
+        spectrometer file contains no calibration).</p>
+        <p class="stand">Method 1 (full-spectrum fit with the same convolution kernel as for thorium) gave
+        17 518 ± 8 Bq (here ± is the statistical uncertainty; the summaries, tables, and the “comparison” tab give the uncertainty multiplied by the Birge ratio correction) — 0.9766 of the expected value; χ²/ν = 9.848, peak shape at 1460.8&nbsp;keV —
+        χ²/ν = 2.65; a comparison variant with the tail component of the Gamma-1S model convolution kernel gives 0.9806 of the expected value. Method 2 (FEP efficiency function × line library: a single
+        1460.8&nbsp;keV line with an emission probability of 10.34&nbsp;% according to LNHB-DDEP 2025, multiplied by the direct calculation of the Geant4 response to a monoenergetic γ ray in this sample,
+        plus external bremsstrahlung of β particles with the same amplitude; internal bremsstrahlung is not included in the calculation)
+        gave 17 497 ± 7 Bq (± is the statistical uncertainty) — 0.9754 of the expected value, χ²/ν = 10.99. The results of both methods are consistent with
+        each other; their common deviation from the expected activity is possibly due to the model (spectrometer, beaker, sample); its
+        cause has not been established. The K-40 γ emission probability is adopted from LNHB-DDEP 2025 (10.34&nbsp;%); in ENSDF and in the
+        Geant4 decay data it is 10.66&nbsp;%, and with it both methods would yield approximately 3&nbsp;% less. The decay
+        template of Method 1 contains the 10.66&nbsp;% emission probability, therefore the Method 1 activity is recalculated by a factor of
+        10.66/10.34; in Method 2 the LNHB emission probability is specified in the library itself. The moisture content of the sample is unknown;
+        the expected activity is given for dry KCl, and moisture lowers it.</p>
+        <p class="warn"><b>Low-energy region.</b> Without the correction, the difference “measurement − Marinelli + water background” for KCl at 35–70&nbsp;keV
+        is negative. The sample
+        attenuates the external laboratory background more strongly than the water in the background beaker; the r(E) correction for attenuation is calculated in Geant4
+        (isotropic external field, assembly with the sample relative to the assembly with water; the field spectrum is reconstructed from the water background)
+        and is accounted for: the background on the page and in the fit is multiplied by r(E). After the correction, in the region of about 25–100&nbsp;keV the model is higher than the measurement, while below 25&nbsp;keV
+        the difference “measurement − background” is negative. The cause of the discrepancy has not been established; the non-proportionality of the NaI(Tl) light yield, the lower-level discriminator (LLD) threshold (neither effect is described in the model),
+        and residual unaccounted attenuation of the external background by the sample are being considered. The fit window starts at 150&nbsp;keV, where r(E) is close to one.</p>
+      </div>
+    </div>
+    
+    
+<style>
+
+body:has(#src-k40:not([hidden])) footer.bot:not(.k40-foot){display:none}
+#k40-tblM2 td:last-child{text-align:center}
+#k40-tblM1 td:first-child{white-space:nowrap}
+#k40-tblM2 td:nth-child(2){white-space:nowrap}
+#k40-tblM2 td:nth-child(4){white-space:nowrap}
+#k40-viewM2 .scroll{max-height:436px; overflow-y:auto; border:1.5px solid var(--rule-soft); padding:0 .65rem}
+#k40-fwbox canvas{height:clamp(15rem, 30vh, 22rem)}
+</style>
+<div class="panel">
+  <div class="toolbar">
+    <div class="tabs" role="tablist" aria-label="view selection, K-40" id="k40-tabs">
+      <button type="button" class="btn tab" data-tab="m1" aria-selected="true">Method 1: K-40 MC template</button>
+      <button type="button" class="btn tab" data-tab="m2" aria-selected="false">Method 2: FEP efficiency function + line</button>
+      <button type="button" class="btn tab" data-tab="cmp" aria-selected="false">comparison</button>
+      <button type="button" class="btn tab" data-tab="cal" aria-selected="false">calibration</button>
+    </div>
+    <span class="sp"></span>
+    <div class="seg" id="k40-fwhmseg" role="group" aria-label="subtracted background">
+      <button type="button" class="btn" data-fwhmlaw="cs" aria-pressed="true">background: Marinelli + water</button>
+    </div>
+    <button type="button" class="btn" data-k40pop="t-method" aria-expanded="false">how it is calculated</button>
+    <button type="button" class="btn" data-k40pop="t-passport" aria-expanded="false">about the sample</button>
+    <button type="button" class="btn" data-k40pop="t-model" aria-expanded="false">about the model</button>
+    <span class="btn">sources are in a private repository</span>
+  </div>
+
+  
+  <div class="stage" id="k40-viewM1">
+    <div class="m1-wrap">
+      <p class="method-lede">Fit of the full spectrum with a single Monte Carlo response template for the complete K-40 decay —
+      calculated with Geant4 for a source of K-40 nuclear decays in the KCl sample volume (55 000 000 simulated decays) — and
+      the measured Marinelli + water background, scaled to live time and not fitted. A single amplitude —
+      the K-40 activity; fit window 150–3000&nbsp;keV. The shaded area shows the contribution of the template to the model
+      at the fitted activity.</p>
+      <div class="summary" id="k40-sumM1"></div>
+      <div class="legendbar" id="k40-legendM1"></div>
+      <div class="plotwrap">
+        <div class="plotbox">
+          <canvas id="k40-cvM1" role="img"
+            aria-label="KCl spectrum decomposition — Method 1: K-40 template and background"></canvas>
+          <div class="chart-tip" id="k40-m1-tip" hidden></div>
+        </div>
+      </div>
+      <div class="cursor-line" id="k40-cursorM1">hover over a spectrum channel</div>
+      <p class="guard-note">The component outline is solid where the Monte Carlo response template contains at least 4
+      counts per channel, and dashed where it contains fewer: below the threshold, the component fraction in a channel is determined by
+      template noise and is not considered a measured fraction. The fraction of the component contribution lying below the threshold is shown
+      in the tooltip when hovering over the component in the legend.</p>
+      <div class="scroll"><table class="big" id="k40-tblM1"></table></div>
+    </div>
+  </div>
+
+  
+  <div class="stage" id="k40-viewM2" hidden>
+    <div class="m1-wrap">
+      <p class="method-lede">Method 2 — full-energy-peak (FEP) efficiency function × line: the FEP efficiency function is the detection efficiency in the full-energy peak obtained from Geant4 responses to monoenergetic γ rays in the sample geometry.
+      The emission probability of the K-40 1460.8&nbsp;keV γ-ray line (10.34&nbsp;% per decay, LNHB-DDEP 2025) multiplies
+      the detector response function to a monoenergetic photon of this energy (full-energy peak, Compton continuum,
+      escape peaks), obtained by direct Geant4 calculation for a volume source in the same KCl sample (grid nodes:
+      5). The response weighted by the emission probability is fitted with a single amplitude to the entire spectrum, as in Method 1.
+      K-40 has one γ-ray line and no cascade: the library contains one main line, there are no sum peaks, and no separate
+      “all known lines” variant (as Method 2-2 for thorium) exists.</p>
+      <div class="summary" id="k40-sumM2"></div>
+      <div class="legendbar" id="k40-legendM2"></div>
+      <div class="plotwrap">
+        <div class="plotbox">
+          <canvas id="k40-cvM2" role="img"
+            aria-label="KCl spectrum decomposition — Method 2: 1460.8 keV line response and background"></canvas>
+          <div class="chart-tip" id="k40-m2-tip" hidden></div>
+        </div>
+      </div>
+      <div class="cursor-line" id="k40-cursorM2">hover over a spectrum channel</div>
+      <p class="guard-note">In the Method 2 model, three components share a common amplitude: the response to the
+      1460.8&nbsp;keV γ-ray, external bremsstrahlung of K-40 β particles (its primary decay mode), and Ar K X-rays; internal
+      bremsstrahlung (IB) is not included in the calculation until its contribution is confirmed by a measurement or a verified formula.
+      Ar K X-rays following electron capture (about 3&nbsp;keV) are included in the library, but their response is zero:
+      they do not reach the crystal from the sample, and direct Geant4 calculations yielded no events.</p>
+      <div class="scroll"><table class="big" id="k40-tblM2"></table></div>
+      <p class="guard-note"><b>Intrinsic detector lines.</b> After photoabsorption
+      in the crystal, iodine K X-rays (28.5 and 32.3 keV) can escape the crystal, and the event
+      is registered below the full-energy peak for that energy — an iodine X-ray escape peak. Such
+      peaks are not entered into the line library: they are generated in the Geant4 response of the line. The fractions below are calculated
+      from the grid response (energy deposition before broadening, background subtracted using side windows).</p>
+      <div class="scroll"><table class="big" id="k40-tblDet"></table></div>
+    </div>
+  </div>
+
+  
+  <div class="stage" id="k40-viewCal" hidden>
+    <div class="cal-wrap">
+      <p class="method-lede">Spectra of the KCl sample and the Marinelli + water background. The background is scaled to the live time
+      of the sample; the difference is the sample count minus the scaled background in each channel. Each
+      spectrum has its own energy scale: the spectrometer file for KCl contains no calibration, so the scale correction is smooth (a polynomial) based on the positions
+      of the peak groups of this spectrum, which are determined from Geant4 responses. The table shows the polynomial
+      representing the scale (deviation from it up to 0.019 keV). Reference lines are the K-40 line and background lines.</p>
+      <div class="chartbox" id="k40-calbox">
+        <div class="ctrls" id="k40-cal-ctrls">
+          <label><span class="sw" style="background:#16140f"></span>
+            <input type="checkbox" id="k40-c-smp" checked> KCl sample</label>
+          <label><span class="sw" style="background:#0f5aa8"></span>
+            <input type="checkbox" id="k40-c-bg" checked> background (scaled)</label>
+          <label><span class="sw" style="background:#c8541c"></span>
+            <input type="checkbox" id="k40-c-diff"> sample − background</label>
+          <label><input type="checkbox" id="k40-c-log" checked> logarithmic scale</label>
+          <label><input type="checkbox" id="k40-c-anch" checked> reference lines</label>
+          <button type="button" class="btn" id="k40-cal-reset">full range</button>
+        </div>
+        <canvas id="k40-cvCal" role="img"
+          aria-label="calibrated spectra of the KCl sample, background, and their difference with reference lines; drag to zoom, double-click to reset"></canvas>
+        <div class="chart-tip" id="k40-cal-tip" hidden></div>
+        <div class="readout" id="k40-cal-ro"></div>
+      </div>
+      <div class="scroll"><table class="big" id="k40-tblCal"></table></div>
+
+      <h2 class="sec-h">Energy resolution calibration</h2>
+      <p class="method-lede">Peak width is a characteristic of the spectrometer, not a sample property: it is determined once from the
+      Th-232 reference spectrum of the same spectrometer and is then applied to all measurements.
+      The points are obtained from the SpectraLine “Peak Parameters” table for the thorium spectrum multiplied by 1.05; between the points,
+      log–log interpolation is used; at 1460.8&nbsp;keV the width in the convolution is 80.05 keV. This width is used in the convolution of templates for both
+      methods. For verification, the K-40 peak width was also measured in the KCl spectrum itself: 80.87 ± 1.60&nbsp;keV (SpectraVibe width measurement: the result is accepted
+      only if three measurement methods agree); it is not used in the convolution. For comparison, the table shows the BecqMoni width
+      calibration from the spectrum file, if recorded in the file (power law in channels, converted to keV using the same scale):
+      it is not present in the KCl file. SpectraLine
+      at 1460.8&nbsp;keV gives 70.96 keV (K-40 background peak in the thorium spectrum). The power law FWHM(E)&nbsp;=&nbsp;0.788·E<sup>0.6335</sup>&nbsp;keV
+      is an approximation of the FWHM values used in the convolution (RMS deviation 2.5 %); at 662&nbsp;keV it gives 48.2 keV, at 1460.8&nbsp;keV — 79.68 keV.</p>
+      <div class="chartbox" id="k40-fwbox">
+        <canvas id="k40-cvFwhm" role="img"
+          aria-label="spectrometer energy resolution as a function of energy: FWHM values used in the convolution and power law"></canvas>
+      </div>
+      <div class="scroll"><table class="big" id="k40-tblFwhm"></table></div>
+    </div>
+  </div>
+
+  
+  <div class="stage" id="k40-viewCmp" hidden>
+    <div class="cmp-wrap">
+      <p class="method-lede">Estimates on a common scale: expected from mass, Method 1, Method 2. The width of the colored band is the stated uncertainty (for the methods, statistical uncertainty multiplied by the Birge ratio correction when χ²/ν exceeds one); relative spread is shown below the scale.</p>
+      <canvas id="k40-cvCmp" height="200" role="img"
+        aria-label="comparison of expected K-40 activity and estimates from two methods with their intervals"></canvas>
+      <div class="cmp-table" id="k40-cmpTable"></div>
+      <p class="method-lede">The expected activity is calculated from mass, without certification: mass × potassium fraction in KCl × K-40 abundance × ln2/T½. Its uncertainty 0.37 % comprises the uncertainties of the K-40 abundance, the half-life, and the reagent purity tolerance; the uncertainty of the weighing (balance) is unknown and not included. Geant4 does not generate internal bremsstrahlung from β-decay; it is not included in the K-40 calculation (a KUB spectrum-based estimate would reduce the activity by approximately 1&nbsp;% and is not confirmed by measurement). The γ-ray emission probability of K-40 is adopted from LNHB-DDEP 2025 (10.34&nbsp;%); in ENSDF it is 10.66&nbsp;%.</p>
+      <p class="guard-note">The Marinelli + water background was measured over a live time of 119 423 s. The KCl sample spectrum was measured in two runs (41.5&nbsp;h and 46.8&nbsp;h)
+      with a 2.4&nbsp;h pause; after the pause, the K-40 peak in the second part was located 2.2&nbsp;keV higher (apparently due to a slight increase in the spectrometer gain).
+      Therefore, the second part was shifted to the scale of the first part before summation (based on the peak positions in each part); a simple sum
+      would superimpose two peak positions and distort the scale near the threshold.</p>
+      <p class="guard-note">Reasons for the large χ²/ν value. The fit criterion accounts for the statistical noise of the Geant4 template itself. The noise is accounted for exactly (including template broadening),
+      so the discrepancy between the model and the measurement is visible in the χ²/ν value. The FWHM of the 1460.8&nbsp;keV peak in the model (80.05 keV) and in
+      the measurement (80.87 ± 1.60&nbsp;keV) agree within uncertainty, but the K-40 template shape differs — in the model, the full-energy peak is higher than measured, while the
+      150–600&nbsp;keV region is lower. A single amplitude cannot describe both parts of the spectrum simultaneously, so the activity depends on the fit weights.
+      The cause of the shape difference has not been established (under consideration: non-proportionality of the NaI(Tl) light yield, backscatter from the surroundings, housing materials).
+      Sample density, composition, and volume apparently do not explain the discrepancy: the template is calculated in the geometry of the KCl sample itself, and these are
+      accounted for (provided that their values are correct; the moisture content of the sample is unknown). The spectrum energy scale is a smooth polynomial: a piecewise-linear scale produced discontinuities in the template shape
+      (245 and 580&nbsp;keV) and distorted the peak widths in the plot; with a smooth scale, the excess in the 250–650&nbsp;keV region disappeared, but a shape difference remains in the wings of the
+      1460.8&nbsp;keV peak: the measured peak has wider wings than the model (χ²/ν of the peak shape after accounting for gain spread — 2.65).
+      This sample serves as an independent check of the detector data set. The data set includes the efficiency curve and the response matrix (Geant4 calculation), and the peak width (from the thorium reference spectrum),
+      as well as the correction for sample density and volume; the data set and the verification report are available in the repository
+      geant4-detector-models, dataset (sources are in a private repository).</p>
+    </div>
+  </div>
+</div>
+<footer class="bot k40-foot">
+  <span>K-40 (KCl): spectrum 5–9 October 2026, live time 317 836 s, real time 318 051 s.</span>
+  <span>Template — Geant4 Monte Carlo calculation of full K-40 decay in the sample volume; simulated decays: 55 000 000.</span>
+  <button type="button" data-pop="t-about" aria-expanded="false">about this page and its numbers</button>
+  <button type="button" data-pop="t-refs" aria-expanded="false">sources</button>
+</footer>
+<script>
+window.addEventListener("load", function () {
+  var t = document.getElementById("k40-tblDet"), L = (window.GS_K40 || {}).detector_lines;
+  if (!t || !L) return;
+  function f(x, d) { return x.toFixed(d); }
+  var P = "%", h = "<thead><tr><th>line</th><th>nuclide</th><th class='num'>Kα escape-peak energy</th>"
+    + "<th class='num'>Kα escape fraction</th><th class='num'>Kβ escape-peak energy</th><th class='num'>Kβ escape fraction</th></tr></thead><tbody>";
+  L.forEach(function (r) {
+    h += "<tr><td>" + f(r.E_keV, 1) + " keV</td><td>" + r.nuclide + "</td><td class='num'>" + f(r.E_esc_ka, 1)
+      + " keV</td><td class='num'>" + f(100 * r.frac_ka, 2) + " " + P + "</td><td class='num'>" + f(r.E_esc_kb, 1)
+      + " keV</td><td class='num'>" + f(100 * r.frac_kb, 2) + " " + P + "</td></tr>";
+  });
+  t.innerHTML = h + "</tbody>";
+});
+</script>
+
+  </div>
+
+  
+  <div id="src-cs137" hidden>
+    
+<style>
+#berry-tblM1 td:first-child{white-space:nowrap}
+#berry-tblM2N td:first-child{white-space:nowrap}
+#berry-tblM2 td:nth-child(2){white-space:nowrap}
+#berry-tblM2 td:nth-child(1){white-space:nowrap}
+#berry-viewM2 .scroll{max-height:436px; overflow-y:auto; border:1.5px solid var(--rule-soft); padding:0 .65rem}
+#berry-fwbox canvas{height:clamp(15rem, 30vh, 22rem)}
+#berry-viewCmp figure{display:grid; grid-template-columns:minmax(0,1fr); margin:0 0 1rem}
+#berry-viewCmp img{width:-webkit-fill-available; width:-moz-available; width:stretch; height:auto; display:block; border:1.5px solid var(--rule-soft)}
+#berry-viewCmp canvas{height:200px}
+body:has(#src-cs137:not([hidden])) footer.bot:not(.berry-foot){display:none}
+</style>
+<div class="top spec-top">
+  <div class="title">
+    <p class="eyebrow">spectrum 3 · Cs-137 + K-40 · dried blueberries in the Marinelli 2 beaker (volume 1&nbsp;L)</p>
+    <h2 class="spec-h">First sample of unknown activity: dried blueberries</h2>
+    <p class="stand">Sample of dried blueberries, 482 g, volume 1&nbsp;L in a Marinelli beaker (fill level −16.5 mm relative to the rim), bulk density 0.482 g/cm³; the same spectrometer; the beaker is Marinelli&nbsp;2
+      (assembly geometry: GDML (sources are in a private repository)).
+      Live time of the measurement 49.8 h (9–11 October 2026). The spectrum contains lines of caesium-137 and potassium-40; the continuous component is described by the β template of strontium-90 with yttrium-90. The Marinelli + water background is subtracted, scaled to live time and multiplied by r(E):
+      the density of blueberries is lower than that of water, and the sample attenuates the external background less; the r(E) correction is calculated in Geant4 separately for the background lines (full-energy peaks) and for the continuum. Geant4 templates — in the sample geometry: full decay of Cs-137
+      (with Ba-137m), K-40, Sr-90 and Y-90. Peak width and shape and efficiency — from the detector data set (thorium reference spectrum), without fitting to the sample; the energy scale is specific to this spectrum and is determined from the positions of its peaks.</p>
+    <p class="stand">Method 1 (full-spectrum fit with the same convolution kernel as for thorium) gave for Cs-137 1980 Bq (4108 Bq/kg); statistical uncertainty ± 1.1 Bq, systematic uncertainty about 4 %;
+      overall χ²/ν = 2.44, peak shape at 661.7&nbsp;keV — χ²/ν = 5.55; scatter across all fit variants about 2 %. For K-40 Method 1 gave 120 Bq (249 Bq/kg); with background subtraction uncertainty ± 7 Bq, systematic uncertainty ± 30 Bq: this is a small
+      difference between the sample peak and the background peak and depends strongly on the r(E) correction; the K-40 result is therefore preliminary. Reference value from another instrument
+      (Beta-1S, SpectraLine, different sample): on its measurement date 1 October 2024 Cs-137 4190 Bq/kg, K-40 264 Bq/kg; Cs-137, decay-corrected to the date of our measurement
+      (decay over 2.018 years): 3999.6 Bq/kg; the ratios of our values to these are 1.027 and 0.944
+      (+2.7 % and −5.6 %); the model parameters were not adjusted to the reference value. Method 2 (FEP efficiency function × line library) gave for Cs-137 1981 Bq (4110 Bq/kg), for K-40 121 Bq (250 Bq/kg); relative to the reference +2.8 % (Cs-137) and −5.1 % (K-40), χ²/ν = 2.52. The β activity of Sr-90+Y-90 is a nuisance parameter (a model parameter required to describe the spectrum but not the quantity of interest): the electrons are stopped in the sample, the beaker wall, and the housing,
+      and their bremsstrahlung forms a broad continuous bump in the 150–450&nbsp;keV region; the activity of Sr-90 is not determined from the γ-ray spectrum and is not published: the β template is fitted only as an auxiliary component.</p>
+    <p class="warn"><b>Compton edge of the 662&nbsp;keV line (about 477&nbsp;keV).</b> The Compton edge in the measurement is shifted towards lower energies and is broader than in the model: by 2.4 % for the 662&nbsp;keV line (for KCl — by 1.75 % for the 1460.8&nbsp;keV line, edge at about 1243&nbsp;keV). The cause has not been established; the scintillation light-yield non-proportionality of NaI(Tl) is being considered
+      (the parameters of the non-proportionality model (NPSM) for this crystal have not yet been determined). The residual is about −14 % at 450–550 keV; peak-based activities are practically insensitive to it.
+      Below 150&nbsp;keV the model is not evaluated: fit window — 150–3000&nbsp;keV.</p>
+  </div>
+</div>
+<div class="panel">
+  <div class="toolbar">
+    <div class="tabs" role="tablist" aria-label="view selection, blueberries" id="berry-tabs">
+      <button type="button" class="btn tab" data-tab="m1" aria-selected="true">Method 1: nuclide-by-nuclide MC fit</button>
+      <button type="button" class="btn tab" data-tab="m2" aria-selected="false">Method 2: FEP efficiency function + library</button>
+      <button type="button" class="btn tab" data-tab="cmp" aria-selected="false">comparison</button>
+      <button type="button" class="btn tab" data-tab="cal" aria-selected="false">calibration</button>
+    </div>
+    <span class="sp"></span>
+    <div class="seg" id="berry-fwhmseg" role="group" aria-label="subtracted background">
+      <button type="button" class="btn" data-fwhmlaw="cs" aria-pressed="true">background: Marinelli + water</button>
+    </div>
+    <button type="button" class="btn" data-berrypop="t-method" aria-expanded="false">how it is calculated</button>
+    <button type="button" class="btn" data-berrypop="t-passport" aria-expanded="false">about the sample</button>
+    <button type="button" class="btn" data-berrypop="t-model" aria-expanded="false">about the model</button>
+    <span class="btn">sources are in a private repository</span>
+  </div>
+
+  
+  <div class="stage" id="berry-viewM1">
+    <div class="m1-wrap">
+      <p class="method-lede">Fit of the full spectrum using three Geant4 Monte Carlo response templates — full decay of Cs-137, full decay of K-40, and β-decay of Sr-90+Y-90 (1:1) — and the measured Marinelli + water background, scaled to live time and multiplied by r(E); the background is not fitted. Three amplitudes are fitted; fit window 150–3000&nbsp;keV, simulated decays in the templates: 100 000 000 for Sr-90+Y-90; 20 000 000 for Cs-137, K-40. The shaded areas show the contribution of each component to the model at the fitted amplitudes; the measurement is the black line, the sum is the dashed line.</p>
+      <div class="summary" id="berry-sumM1"></div>
+      <div class="legendbar" id="berry-legendM1"></div>
+      <div class="plotwrap">
+        <div class="plotbox">
+          <canvas id="berry-cvM1" role="img"
+            aria-label="blueberry spectrum decomposition — Method 1: Cs-137, K-40, β Sr-90+Y-90 templates and background"></canvas>
+          <div class="chart-tip" id="berry-m1-tip" hidden></div>
+        </div>
+      </div>
+      <div class="cursor-line" id="berry-cursorM1">hover over a spectrum channel</div>
+      <p class="guard-note">The component outline is solid where the Monte Carlo response template contains at least 4
+      counts per channel, and dashed where it contains fewer: below this threshold, the component fraction in a channel is determined by template noise
+      and is not considered a measured fraction. The fraction of the component contribution lying below the threshold is shown in the
+      tooltip when hovering over the component in the legend.</p>
+      <p class="guard-note">The component “external bremsstrahlung of Sr-90+Y-90 β particles (Geant4)”: the decay electrons are stopped in the sample, beaker, and housing; its amplitude is a nuisance (auxiliary) fit parameter, and the Sr-90 activity is not derived.</p>
+      <div class="scroll"><table class="big" id="berry-tblM1"></table></div>
+    </div>
+  </div>
+
+  
+  <div class="stage" id="berry-viewM2" hidden>
+    <div class="m1-wrap">
+      <p class="method-lede">For each line in the library — a γ-ray or an X-ray line — the detector response function to a monoenergetic photon of that energy is taken
+      (full-energy peak, Compton continuum, escape peaks, intrinsic detector lines), obtained by direct Geant4 calculations in the same sample
+      (grid nodes: 14); it is multiplied by the emission probability of the line, and one amplitude per nuclide is fitted. External bremsstrahlung of
+      β particles and conversion electrons of Cs-137 and K-40 (separate components) and the Sr-90+Y-90 β template (nuisance fit parameter) are added; the background is the same as in Method 1 and is not fitted.
+      Fit window 150–3000&nbsp;keV, number of channels 5999. The library contains 11 lines, including 9 X-ray lines (Ba K X-rays from Cs-137, Ar K X-rays from K-40).</p>
+      <div class="summary" id="berry-sumM2"></div>
+      <div class="legendbar" id="berry-legendM2"></div>
+      <div class="plotwrap">
+        <div class="plotbox">
+          <canvas id="berry-cvM2" role="img"
+            aria-label="blueberry spectrum decomposition — Method 2: Cs-137 and K-40 lines, external bremsstrahlung of β particles and conversion electrons, Sr-90+Y-90 β and background"></canvas>
+          <div class="chart-tip" id="berry-m2-tip" hidden></div>
+        </div>
+      </div>
+      <div class="cursor-line" id="berry-cursorM2">hover over a spectrum channel</div>
+      <p class="guard-note">Components: Cs-137 lines, K-40 lines, external bremsstrahlung (β/e⁻) of Cs-137 and K-40 as separate components, Sr-90+Y-90 β, and background.
+      Peak shape in this method: 661.7&nbsp;keV — χ²/ν = 5.59, 1460.8&nbsp;keV — χ²/ν = 0.86. Internal bremsstrahlung is not included in the calculation.
+      Ar K X-rays following electron capture (about 3&nbsp;keV) do not reach the crystal from the sample: the response of these lines is zero.</p>
+      <div class="scroll"><table class="big" id="berry-tblM2N"></table></div>
+      <p class="guard-note"><b>Line library.</b> Emission probability — per nuclide decay; ε<sub>FEP</sub> — full-energy peak efficiency based on Geant4 responses;
+      “model counts” — the net peak area (counts) that the line yields at the fitted activity.</p>
+      <div class="scroll"><table class="big" id="berry-tblM2"></table></div>
+    </div>
+  </div>
+
+  
+  <div class="stage" id="berry-viewCmp" hidden>
+    <div class="cmp-wrap">
+      <p class="method-lede">Estimates on a common scale: Beta-1S (reference value from another instrument), Method 1, and Method 2. The width of the colored band indicates the stated uncertainty
+      (for Method 1 — statistical uncertainty multiplied by the Birge ratio correction when χ²/ν exceeds one). The reference value is provided for comparison; the model parameters were not adjusted to it.</p>
+      <h2 class="sec-h">Cs-137</h2>
+      <canvas id="berry-cvCmp" height="200" role="img" aria-label="comparison of Cs-137 activity estimates with their intervals"></canvas>
+      <h2 class="sec-h">K-40 (preliminary)</h2>
+      <canvas id="berry-cvCmpK" height="200" role="img" aria-label="comparison of K-40 activity estimates with their intervals"></canvas>
+      <div class="cmp-table" id="berry-cmpTable"></div>
+      <p class="method-lede">Beta-1S — a different instrument and a different sample of the same material (Beta-1S data file, 70&nbsp;mm dish); SpectraLine on 1 October 2024 gives Cs-137 4190 Bq/kg, decay-corrected to the date of our measurement (decay over 2.018 years): 3999.6 Bq/kg;
+      K-40 — 264 Bq/kg. Agreement within a few percent does not guarantee accuracy and is not used for fitting.</p>
+      <p class="guard-note">The Marinelli + water background was measured over a live time of 119 423 s.
+      Systematic uncertainty for Cs-137 — approximately 4 % (estimated from the spread of results from different calculation paths and fitting variants; not a complete uncertainty budget); the K-40 result depends on the r(E) correction for background attenuation by the sample: an uncertainty in r of 0.01 changes the activity by approximately 13&nbsp;Bq. The K-40 uncertainties have different origins and are not summed: ± in the summaries and tables is the statistical fit uncertainty with the Birge ratio correction; ± 7 Bq is the background-subtraction uncertainty; ± 30 Bq is the systematic uncertainty.</p>
+    </div>
+  </div>
+
+  
+  <div class="stage" id="berry-viewCal" hidden>
+    <div class="cal-wrap">
+      <p class="method-lede">Spectra of the sample (blueberries) and the Marinelli + water background. The background is scaled to the live time of the sample; the difference is the sample count minus the scaled background in each channel. Each spectrum has its own energy scale: the file recorded by the spectrometer
+      for blueberries contains only the factory scale, which is corrected: the final scale is a smooth polynomial determined from the positions of the peak groups of this spectrum, which are determined from Geant4 responses; the deviation of the polynomial representing the scale from the fit is up to 0.014 keV. Reference lines: Cs-137 (661.7 keV), K-40 (1460.8 keV), and the Tl-208 background line.</p>
+      <div class="chartbox" id="berry-calbox">
+        <div class="ctrls" id="berry-cal-ctrls">
+          <label><span class="sw" style="background:#16140f"></span>
+            <input type="checkbox" id="berry-c-smp" checked> sample (blueberries)</label>
+          <label><span class="sw" style="background:#0f5aa8"></span>
+            <input type="checkbox" id="berry-c-bg" checked> background (scaled)</label>
+          <label><span class="sw" style="background:#c8541c"></span>
+            <input type="checkbox" id="berry-c-diff"> sample − background</label>
+          <label><input type="checkbox" id="berry-c-log" checked> logarithmic scale</label>
+          <label><input type="checkbox" id="berry-c-anch" checked> reference lines</label>
+          <button type="button" class="btn" id="berry-cal-reset">full range</button>
+        </div>
+        <canvas id="berry-cvCal" role="img"
+          aria-label="calibrated spectra of the blueberry sample, background, and their difference with reference lines; drag to zoom, double-click to reset"></canvas>
+        <div class="chart-tip" id="berry-cal-tip" hidden></div>
+        <div class="readout" id="berry-cal-ro"></div>
+      </div>
+      <div class="scroll"><table class="big" id="berry-tblCal"></table></div>
+
+      <h2 class="sec-h">Energy resolution calibration</h2>
+      <p class="method-lede">Peak width is a characteristic of the spectrometer, not a sample property: it is determined once from the thorium-232 reference spectrum of the same spectrometer
+      and applied to all measurements. The points are obtained from the SpectraLine “Peak Parameters” table for the thorium spectrum by multiplying by 1.05; between the points, log–log interpolation is used; at 1460.8&nbsp;keV the width in the convolution is 80.05 keV (SpectraLine: 70.96 keV).
+      The power law FWHM(E)&nbsp;=&nbsp;0.788·E<sup>0.6335</sup>&nbsp;keV is an approximation of the FWHM values used in the convolution (RMS deviation 2.5 %); at 662&nbsp;keV it yields 48.2 keV, at 1460.8&nbsp;keV — 79.68 keV. No width measurement is available from the blueberry spectrum itself; this width is used in the convolution of all templates.</p>
+      <div class="chartbox" id="berry-fwbox">
+        <canvas id="berry-cvFwhm" role="img"
+          aria-label="spectrometer resolution versus energy: FWHM values used in the convolution and power law"></canvas>
+      </div>
+      <div class="scroll"><table class="big" id="berry-tblFwhm"></table></div>
+    </div>
+  </div>
+</div>
+<footer class="bot berry-foot">
+  <span>Blueberries: spectrum 9–11 October 2026, live time 179 131 s, real time 179 258 s.</span>
+  <span>Templates — Geant4 Monte Carlo calculations; simulated decays: 100 000 000 for Sr-90+Y-90; 20 000 000 for Cs-137, K-40.</span>
+  <button type="button" data-pop="t-about" aria-expanded="false">about this page and its numbers</button>
+  <button type="button" data-pop="t-refs" aria-expanded="false">sources</button>
+</footer>
+
+  </div>
+
+  
+  <section class="dev" aria-labelledby="physH">
+    <h2 class="sec-h" id="physH">Physical model of Methods 1 and 2</h2>
+    <p>The contents of the spectrum model and their sources are the same for thorium, K-40, and blueberries. Method 1 fits
+    the Geant4 full-decay template; Method 2 fits the line library multiplied by the Geant4 response of each line.</p>
+    <div class="scroll"><table class="big">
+      <thead><tr><th>Contribution</th><th>Method 1</th><th>Method 2</th></tr></thead>
+      <tbody>
+      <tr><td>Decay γ-ray lines</td><td>Geant4 calculation of the nuclear decay of each chain member in the sample volume</td><td>ENSDF lines (IAEA Live Chart) × direct Geant4 response to a monoenergetic γ ray in the same sample</td></tr>
+      <tr><td>Characteristic K and L X-ray emission following decay</td><td>within the decay template</td><td>library lines and nodes of the monoenergetic response grid</td></tr>
+      <tr><td>True coincidence summing</td><td>within the full decay template; cascade angular correlation is disabled</td><td>sum peaks of γ+γ pairs with a common level and of “X-ray + γ” pairs from a fixed list (Pb-212, Tl-208, Ac-228); pairs outside the list are not accounted for; angular correlation is not accounted for</td></tr>
+      <tr><td>β particles and their bremsstrahlung in the sample, beaker, and housing</td><td>within the decay template (Geant4, Seltzer–Berger model)</td><td>separate β template: nuclear decay, primary decay photons are removed at the moment of their creation, electrons are transported fully; same amplitude</td></tr>
+      <tr><td>Internal bremsstrahlung (IB)</td><td colspan="2">Geant4 does not generate it. <b>It is not accounted for in any of the methods</b> (K-40 and the Th-232 decay chain: for K-40 there is neither a measurement nor a verified formula; no signs of IB were found in the measured KCl spectrum, and no check against data was performed for the Th-232 chain; description using K-40 as an example — below). An estimate based on the KUB spectrum (Knipp–Uhlenbeck–Bloch theory, 1936) is retained in the calculation scripts as an option for uncertainty assessment</td></tr>
+      <tr><td>Particle transport</td><td colspan="2">Geant4 EmStandard_option4, production cut 0.05&nbsp;mm, fluorescence, Auger electrons, atomic de-excitation (atomic relaxation) below the production cut (PIXE disabled)</td></tr>
+      <tr><td>Intrinsic detector lines</td><td colspan="2">iodine K X-rays of the crystal and iodine X-ray escape peaks — generated in Geant4 (in Method 2 — in the response of each line)</td></tr>
+      <tr><td>Energy resolution</td><td colspan="2">FWHM at the reference points of the SpectraLine “Peak Parameters” table × 1.05 (log–log interpolation between the points) and a gain-spread kernel (w = 0.14 — fraction of events with an additional gain spread, s = 2.8&nbsp;% — its relative standard deviation), common to all fits of the spectrometer</td></tr>
+      <tr><td>Energy scale</td><td colspan="2">each spectrum has its own energy calibration, determined from peak positions (centroids)</td></tr>
+      <tr><td>Background</td><td colspan="2">measurement of Marinelli 2 with distilled water × ratio of live times, not fitted</td></tr>
+      <tr><td>Fit</td><td colspan="2">single amplitude in the fit window (150–3600&nbsp;keV for Th-232, 150–3000&nbsp;keV for K-40 and blueberries); A2 criterion (weighted least-squares fit to the net spectrum with weights that include the Monte Carlo template variance; second criterion — E1, minimum total variation of normalized shapes); Birge ratio correction √(χ²/ν)</td></tr>
+      </tbody></table></div>
+    <p><b>External and internal bremsstrahlung: what is accounted for.</b> External bremsstrahlung of β particles is generated when electrons are decelerated
+    in matter and is calculated by Geant4 during electron transport; internal bremsstrahlung
+    (IB) is generated in the decay process itself, and Geant4 does not generate it. These are two contributions of the same physical process, which are summed in the literature (review
+    Italiano et al., Rep. Prog. Phys. 87, 126301, 2024; for K-40 — Graham, Phys. Med. Biol. 28, 19, 1983).
+    In the β template of Method 2, only primary decay photons (γ rays and characteristic X-rays) are removed: they are excluded from transport at the moment of their creation, whereas bremsstrahlung photons generated by electrons in matter are transported and included in the response.</p>
+    <h3>Internal bremsstrahlung using K-40 as an example</h3>
+    <p><b>Definition.</b> In β⁻ decay <sup>40</sup>K → <sup>40</sup>Ca, the electron is created in the nucleus and leaves it, decelerating in the Coulomb field of the nucleus;
+    simultaneously, the nuclear charge increases by one unit in a time negligible compared to the characteristic times of the atomic shell. The sudden
+    appearance of a moving charge is accompanied by the emission of electromagnetic radiation — internal bremsstrahlung. The probability of emitting
+    one photon per β particle is of the order of the fine-structure constant, α ≈ 1/137. The spectrum of this radiation is continuous, from zero to the β endpoint energy (for K-40 — 1311&nbsp;keV). This is not the 1460.8&nbsp;keV line:
+    it is produced by the γ transition of the daughter argon after electron capture (about 10.4&nbsp;% of decays: according to LNHB-DDEP 2025, 10.34&nbsp;% to the 1460.8&nbsp;keV level and 0.10&nbsp;% to the ground state), not by bremsstrahlung.</p>
+    <p><b>Difference from external bremsstrahlung of β particles.</b> An electron that has already left the nucleus is decelerated in the matter of the sample, beaker, and housing and
+    also emits a continuous spectrum; this is calculated by Geant4 during electron transport. Internal bremsstrahlung is generated in the decay process itself,
+    does not depend on the surrounding matter, and Geant4 does not generate it (verified in the source code of the decay model: the products are only the electron, antineutrino, and ion).</p>
+    <p><b>Calculation methods.</b> The classical Knipp–Uhlenbeck–Bloch (KUB, 1936) theory is derived for allowed transitions and does not account for the Coulomb field
+    of the nucleus; the first-order Coulomb correction and a theory for any degree of forbiddenness were added later. K-40 decays
+    via a third-forbidden unique β⁻ transition — one of the most strongly forbidden. The only known calculation of IB for K-40 (Graham, 1983) was performed using
+    the simple KUB theory; no measurements of K-40 IB are found in the literature (review Italiano et al., 2024, §4.7).</p>
+    <p><b>Estimate of the possible contribution.</b> According to our KUB spectrum table for K-40, the internal bremsstrahlung (IB) yield is on the order of 9·10<sup>−3</sup> photons per decay above 5&nbsp;keV; within the fit window, this corresponds to approximately 2&nbsp;% of the model, and the activity would be approximately 1&nbsp;% lower if IB were included. For forbidden transitions, the measured IB is typically higher than the KUB calculation, particularly at high energies; therefore, this estimate may be an underestimate.</p>
+    <p><b>Why IB is not included in the calculation for K-40.</b> The magnitude and shape of the IB for this transition are not confirmed by either measurement or a validated formula, and no evidence of an IB contribution was found in the measured KCl spectrum (the fit does not improve when IB is included). Consequently, IB is excluded from the model until its contribution is confirmed by a measurement or a verified formula. It may be reinstated once the following conditions are met: a formula for the third-forbidden unique transition, verification on a nuclide of the same class, comparison of calculations with and without IB against the measured spectrum, energy balance and normalization per decay, and a separate decision on electron capture.</p>
+    <p><b>Not accounted for or simplified.</b> The low-energy region below 150&nbsp;keV is not included in the fit.
+    Attenuation of the external background by the sample is accounted for in the calculation (r(E) correction); below 150&nbsp;keV a discrepancy between the model and the measurement remains,
+    whose sign and size depend on the sample and the energy region; its cause has not been established. The scintillation light-yield non-proportionality of NaI(Tl) and the lower-level discriminator (LLD) threshold are not described.
+    The KUB IB spectrum is derived for allowed transitions; for K-40 (third-forbidden unique), the theory for any degree of forbiddenness
+    is not used in the calculation, and the shape correction and the forbidden matrix element are not accounted for — the magnitude and shape of the IB are known
+    only as an estimate, and its uncertainty cannot be reduced to a single number. Internal bremsstrahlung from electron capture
+    in K-40 (approximately 10.4&nbsp;% of decays) is not added; an approximate estimate without Coulomb corrections gives a negligible photon yield, but it is
+    unreliable (for other nuclei, experimental values exceed such theoretical calculations by several times). The energy carried away by the IB photon is not subtracted from
+    the β particle — according to the calculation, this is approximately 0.01–0.03&nbsp;% of the model. External bremsstrahlung of β particles in matter is reproduced by Geant4 with an accuracy of the order of 10–50&nbsp;% (Pandola et al., 2015), meaning the uncertainty in its contribution to
+    the activity is on the order of fractions of a percent — less than the possible contribution of internal bremsstrahlung (about 1&nbsp;% in activity). The agreement between Method 1 and Method 2 on KCl is a check of implementation consistency, not of the physical model:
+    both use the same Geant4 and the same geometry.</p>
+  </section>
+
+
+  <footer class="bot">
+    <span>Th-232: spectrum 25 September 2026, live time 57 437 s, real time 57 483 s.</span>
+    <span>Templates: eight Geant4 Monte Carlo calculations, one per chain member; simulated decays per member: 55 000 000 for Th-232, Ac-228, Th-228, Ra-224, Rn-220, Pb-212, Bi-212; 19 767 000 for Tl-208.</span>
+    <button type="button" data-pop="t-about" aria-expanded="false">about this page and its numbers</button>
+    <button type="button" data-pop="t-refs" aria-expanded="false">sources</button>
+  </footer>
+</div>
+
+<div class="scrim" id="scrim" hidden></div>
+<div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="popTitle"></div>
+
+<div class="scrim" id="k40-scrim" hidden></div>
+<div class="pop" id="k40-pop" hidden role="dialog" aria-modal="true" aria-labelledby="k40-popTitle"></div>
+
+<template id="k40-t-method">
+  <h2 id="k40-popTitle">Two methods on the KCl spectrum</h2>
+
+  <h3>Method 1: Monte Carlo template of the full K-40 decay</h3>
+  <p>The template is a Geant4 calculation for a source of K-40 nuclear decays in the KCl sample volume in a
+  Marinelli beaker (55 000 000 simulated decays): it includes all decay products generated by
+  Geant4, namely the 1460.8&nbsp;keV γ ray and the β particles transported in the material. Internal bremsstrahlung
+  (IB) is not generated by Geant4 and is <b>not included</b> in the K-40 calculation: for the third-forbidden unique transition, neither a measurement
+  nor a verified formula exists, so its contribution has not been confirmed quantitatively. The fraction of β⁻ decays in the Geant4 template (89.14&nbsp;%) is scaled to the LNHB-DDEP 2025 value (89.56&nbsp;%)
+  by adding the Method 2 β template for the missing fraction. The template is broadened according to the
+  FWHM(E) function (values at the reference points, log–log interpolation) and fitted with a single amplitude using the A2 criterion (least-squares fit to the net spectrum; the channel weight accounts for the measurement variance and the template variance);
+  the uncertainty is multiplied by the Birge ratio correction √(χ²/ν) when χ²/ν exceeds one.</p>
+
+  <h3>Method 2: full-energy-peak (FEP) efficiency function × line</h3>
+  <p>The FEP efficiency function is the detection efficiency in the full-energy peak obtained from Geant4 responses to monoenergetic γ rays in the sample geometry. A direct Geant4 calculation is performed for a monoenergetic volume source of 1460.8&nbsp;keV in the same sample;
+  its full energy-deposition spectrum, broadened with the same FWHM(E) function, is multiplied by the γ-ray emission probability
+  (10.34&nbsp;%, LNHB-DDEP 2025). A β template is added with the same amplitude — a K-40 decay calculation
+  in which primary decay photons are removed at the moment of their creation, while electrons are fully transported (their bremsstrahlung in the sample
+  and the beaker). Internal bremsstrahlung (IB) is not included in the calculation, as in Method 1. The fit uses a single amplitude, as
+  in Method 1.</p>
+
+  <h3>Background</h3>
+  <p>The background is a measurement of the same Marinelli beaker filled with distilled water, using its own energy calibration;
+  it is subtracted with a fixed coefficient — the ratio of live times — and is not fitted (the multiplier for the scaled background in the summary is fixed at one).</p>
+
+  <h3>Common elements of both methods</h3>
+  <p>The FWHM(E) function; the background; the energy scale; the geometry of the spectrometer, the beaker, and the sample — one model for all
+  calculations.</p>
+</template>
+
+<template id="k40-t-passport">
+  <h2 id="k40-popTitle">KCl sample and expected activity</h2>
+  <dl class="specs">
+    <div><dt>Nuclide</dt><dd>K-40 of natural potassium</dd></div>
+    <div><dt>Reagent</dt><dd>KCl, “pure” grade (Russian designation “ch.”, GOST 4234-77)</dd></div>
+    <div><dt>Mass</dt><dd>1085 g</dd></div>
+    <div><dt>Volume in the beaker</dt><dd>1000 mL</dd></div>
+    <div><dt>Density and composition in the model</dt><dd>ρ&nbsp;=&nbsp;1.085&nbsp;g/cm³; K 52.4 %, Cl 47.6 % by mass</dd></div>
+    <div><dt>Activity concentration</dt><dd>16 533 Bq/kg (relative uncertainty 0.37 %)</dd></div>
+    <div><dt>Expected activity</dt><dd>17 938 Bq ± 66 Bq</dd></div>
+  </dl>
+  <p>Expected activity = mass × fraction of potassium in KCl (0.52445) × specific activity
+  of natural potassium (31.524 Bq/g K); K-40 abundance and half-life are from LNHB-DDEP 2025
+  (K-40 radionuclide table, rev. 31 May 2025). The uncertainty 0.37 % combines the uncertainties of the K-40 abundance,
+  the half-life, and the reagent purity tolerance per GOST 4234-77 (treated as a uniform distribution).
+  The central value assumes a perfectly pure reagent; the uncertainty of the weighing (balance) is unknown and not included.</p>
+</template>
+
+<template id="k40-t-model">
+  <h2 id="k40-popTitle">Model of the spectrometer, beaker, and sample</h2>
+  <p>The spectrometer is the same Geant4 model as for thorium: NaI(Tl) Capescint crystal Ø51×51&nbsp;mm,
+  housing per the spectrometer STEP drawing. The beaker is Marinelli&nbsp;2 (not the one used for thorium), based on measurements from 29 September 2026: a 1&nbsp;L beaker with a conical
+  re-entrant well. Dimensions: inner cavity of the well Ø79 → Ø77&nbsp;mm, outer wall Ø85 → Ø83&nbsp;mm (from the beaker bottom to the well bottom), well depth 57&nbsp;mm, conical cavity, from Ø136&nbsp;mm
+  at the bottom to Ø141&nbsp;mm at the top, inside height 103&nbsp;mm, plastic 3&nbsp;mm thick everywhere, including the lid.
+  The spectrometer is fully inserted into the re-entrant well (the housing rests on the well bottom). The sample is KCl
+  (K 52.4 %, Cl 47.6 % by mass) with a density of 1.085&nbsp;g/cm³ and a fill height corresponding to the volume
+  1000 mL. Physics — Geant4, physics list EmStandard_option4, production cut 0.05&nbsp;mm, atomic de-excitation
+  (atomic relaxation) enabled.</p>
+  <p>The K-40 activity is known from the mass, without certification; therefore, this measurement checks the model as a whole — the geometry, the detector response, and the detection efficiency (the energy scale is determined separately) — for a sample of a different composition and density than that of thorium.</p>
+</template>
+
+
+<div class="scrim" id="berry-scrim" hidden></div>
+<div class="pop" id="berry-pop" hidden role="dialog" aria-modal="true" aria-labelledby="berry-popTitle"></div>
+
+<template id="berry-t-method">
+  <h2 id="berry-popTitle">Two methods on the blueberry spectrum</h2>
+
+  <h3>Method 1: Monte Carlo templates of full decay</h3>
+  <p>Three Geant4 calculations in the sample geometry: Cs-137 decaying through Ba-137m; K-40; Sr-90 and Y-90, combined in a 1:1 ratio into a single β template.
+  Simulated decays: 100 000 000 for Sr-90+Y-90; 20 000 000 for Cs-137, K-40. The Iγ emission probability of the 662&nbsp;keV line in the Cs-137 template is normalized to the LNHB value. The fit is performed with three amplitudes using the A2 criterion
+  (least-squares fit to the net spectrum; the channel weight accounts for the measurement variance and the template variance); the uncertainty is multiplied by the Birge ratio correction when χ²/ν is greater than one.</p>
+
+  <h3>Background</h3>
+  <p>A Marinelli beaker with distilled water, with its own energy calibration; it is subtracted with a fixed coefficient (the ratio of live times)
+  and is not fitted (the multiplier for the scaled background in the summary is fixed at one). The coefficient includes the r(E) correction for the attenuation of the external background by the blueberry sample (sample density is lower than water density), calculated in Geant4
+  separately for the full-energy peaks of the background and for its continuum (external field). Note: r(E) was redefined after the first calculation, when the result was already known;
+  one reason was the fit quality, the other
+  the oscillations of the previous r(E) between grid nodes.</p>
+
+  <h3>Components in the plot</h3>
+  <p>Method 1: Cs-137; K-40; “external bremsstrahlung of Sr-90+Y-90 β particles (Geant4)” (nuisance fit parameter; the Sr-90 activity is not determined
+  from the γ-ray spectrum). Method 2: Cs-137 lines; K-40 lines; external bremsstrahlung (β/e⁻) of Cs-137 and K-40 as separate components; the same Sr-90+Y-90 β component; background.</p>
+
+  <h3>Method 2: full-energy-peak (FEP) efficiency function × line library</h3>
+  <p>The FEP efficiency function is the detection efficiency in the full-energy peak obtained from Geant4 responses to monoenergetic γ rays in the sample geometry. The library comprises 11 lines of two nuclides: for Cs-137, the 661.7&nbsp;keV γ-ray line and the Ba K X-ray lines; for K-40, the 1460.8&nbsp;keV γ-ray line and the Ar K X-ray lines
+  (9 of them are X-ray lines; X-ray emission is always accounted for). For each line, a direct Geant4 calculation for a monoenergetic volume source in the same sample
+  yields the full energy deposition spectrum (grid nodes: 14); it is broadened according to the same FWHM(E) function and multiplied by the emission probability of the line.
+  External bremsstrahlung of β particles and conversion electrons is added to the responses with the same amplitude, as separate components for Cs-137 and K-40.
+  Sr-90+Y-90 is included with the same β template as in Method 1, as a nuisance fit parameter. Internal bremsstrahlung is not included in the calculation.
+  The fit uses three amplitudes in the same window as in Method 1; the uncertainty is multiplied by the Birge ratio correction. Ar K X-rays do not reach the crystal.
+  Result: Cs-137 1981 Bq, K-40 121 Bq, χ²/ν = 2.52.</p>
+
+  <h3>Common elements of all templates</h3>
+  <p>The FWHM(E) function from the detector data set (values at the reference points from the thorium reference spectrum, log–log interpolation) with a gain-spread kernel: w = 0.14 — the fraction of events with additional gain spread, s = 2.8 % — its relative standard deviation (as a fraction of the event energy);
+  parameters were selected by iterating over variants based on the peak shapes in the thorium-232 spectrum and applied to all GS2020 spectra; own energy calibration; geometry.</p>
+</template>
+
+<template id="berry-t-passport">
+  <h2 id="berry-popTitle">Sample: dried blueberries</h2>
+  <dl class="specs">
+    <div><dt>Sample</dt><dd>dried blueberries, activity unknown</dd></div>
+    <div><dt>Mass</dt><dd>482 g</dd></div>
+    <div><dt>Volume in the beaker</dt><dd>1&nbsp;L (fill level −16.5 mm relative to the rim)</dd></div>
+    <div><dt>Density and composition in the model</dt><dd>ρ&nbsp;=&nbsp;0.482 g/cm³; H 7.1 %, C 38.6 %, N 0.5 %, O 53.2 %, K 0.6 % by mass</dd></div>
+    <div><dt>Measurement</dt><dd>49.8 h live time, 9–11 October 2026</dd></div>
+    <div><dt>Reference value</dt><dd>Beta-1S, SpectraLine: Cs-137 3999.6 Bq/kg at the measurement date (4190 Bq/kg at 1 October 2024),
+    K-40 264 Bq/kg; different sample and different instrument</dd></div>
+  </dl>
+  <p>No certified activity is available. Cs-137 — Method 1 (Method 2: 1981 Bq), systematic uncertainty approximately 4 %. K-40 — Method 1 preliminary;
+  background subtraction uncertainty ± 7 Bq, systematic uncertainty ± 30 Bq.
+  In the model, the sample contains potassium 0.6 % by mass; the fit result corresponds to approximately 0.8 %;
+  the effect on self-absorption was not evaluated (expected to be small).</p>
+</template>
+
+<template id="berry-t-model">
+  <h2 id="berry-popTitle">Spectrometer, beaker, and sample model</h2>
+  <p>The spectrometer is the same Geant4 model as for thorium: NaI(Tl) Capescint crystal Ø51×51&nbsp;mm,
+  housing according to the spectrometer STEP drawing. The beaker is Marinelli&nbsp;2 (not the one used for thorium), based on measurements of 29 September 2026: a 1&nbsp;L beaker with a conical
+  re-entrant well. Dimensions: inner cavity of the well Ø79 → Ø77&nbsp;mm, outer wall Ø85 → Ø83&nbsp;mm (from the beaker bottom to the well bottom), well depth 57&nbsp;mm, conical cavity, from Ø136&nbsp;mm
+  at the bottom to Ø141&nbsp;mm at the top, inside height 103&nbsp;mm, plastic 3&nbsp;mm thick throughout, including the lid.
+  The spectrometer is fully inserted into the re-entrant well (the housing rests on the well bottom). The sample is dried blueberries
+  (H 7.1 %, C 38.6 %, N 0.5 %, O 53.2 %, K 0.6 % by mass) with a density of 0.482 g/cm³ and a fill height corresponding to a volume of
+  1&nbsp;L. Physics — Geant4, physics list EmStandard_option4, production cut 0.05&nbsp;mm, atomic de-excitation
+  (atomic relaxation) enabled.</p>
+  <p>This is the first sample of unknown activity following the reference thorium and KCl verification;
+  the detector data set (efficiency curve and response matrix — Geant4 calculation; peak width — from the thorium reference spectrum) is applied without refitting.</p>
+</template>
+
+
+<script src="data.js?v=1791729671"></script>
+<script src="scripts/g1s-th232.js?v=1791729671"></script>
+<script src="sources.js?v=1791729671"></script>
+<script src="scripts/gs-sources.js?v=1791729671"></script>
+<script src="data-k40.js?v=1791729671"></script>
+<script src="scripts/g1s-k40.js?v=1791729671"></script>
+<script src="data-berry.js?v=1791729671"></script>
+<script src="scripts/g1s-berry.js?v=1791729671"></script>
+
+
+
+<template id="t-method">
+  <h2 id="popTitle">Two methods on one spectrum</h2>
+
+  <h3>Method 1: Monte Carlo templates per chain member</h3>
+  <p>The decay-chain template is the sum of Monte Carlo templates for the full decay of the chain members
+  (Th-232, Ac-228, Th-228, Ra-224, Rn-220, Pb-212, Bi-212, Tl-208); each member is a separate Geant4 calculation for a source of
+  nuclear decays of its nuclide in the beaker volume with a decay chain limitation
+  (the nucleusLimits parameter of the Geant4 package), so that adjacent members do not contribute. The number
+  of simulated decays for a member is proportional to its branching ratio (55 000 000 for Th-232, Ac-228, Th-228, Ra-224, Rn-220, Pb-212, Bi-212; 19 767 000 for Tl-208), so the sum
+  of the unprocessed histograms yields the decay-chain template in equilibrium. Geant4 does not generate internal bremsstrahlung
+  (IB), and it is not included in the calculation until its contribution is confirmed
+  by a measurement or a verified formula. The template is broadened
+  according to the FWHM(E) function (values at the reference points, log–log interpolation) and fitted with a single amplitude according to two criteria: A2 — weighted least-squares fit to the net spectrum
+  without truncation, where the channel weight accounts for the measurement variance and the template variance; E1 — minimum total variation
+  of the normalized shapes subject to the equality of the sums of the model and the net spectrum. The uncertainty from A2 is multiplied by the Birge ratio correction
+  √(χ²/ν) when χ²/ν is greater than one.</p>
+
+  <h3>Method 2: full-energy-peak (FEP) efficiency function × line library</h3>
+  <p>The FEP efficiency function is the detection efficiency in the full-energy peak obtained from Geant4 responses to monoenergetic γ rays in the sample geometry. For each library energy and each summing peak energy, a direct Geant4 calculation was performed for a monoenergetic volume source in the beaker;
+  its full energy-deposition spectrum, broadened with the same FWHM(E) function, is multiplied by
+  the γ-ray emission probability and the branching ratio of the chain member. A weighted
+  β component was added for each chain member — a calculation of the nuclear decay in which primary decay photons are removed
+  at the moment of their creation, while electrons are transported fully (their bremsstrahlung in the sample and beaker).
+  Internal bremsstrahlung (IB) is not included in the calculation. The “chain” column is the sum
+  over chain members, and the node variance is the sum of squared weights. The fit is performed with a single
+  amplitude, as in Method 1.</p>
+
+  <h3>Background</h3>
+  <p>The background is subtracted using a fixed
+  coefficient — the ratio of live times — and is not fitted. The beaker with the reference sample attenuates
+  the external background at the spectrometer; therefore subtracting the spectrum of the laboratory background (recorded without the beaker) leads to over-subtraction.
+  For this reason, a different measurement is used — the Marinelli 2 beaker
+  with distilled water (instead of the Marinelli 1 beaker with thorium). The background spectrum is placed on the energy scale using the reference lines of this spectrum
+  and scaled to the live time of the reference sample by the same live-time ratio. The multiplier for the scaled background in the summary is fixed at one. This is a direct
+  measurement of background attenuation by water; the difference between the sample and water is accounted for by the calculated
+  r(E) correction (Geant4, external isotropic field, separate assembly for each sample).
+  The live time of this measurement is shorter than that of the laboratory background recorded without the beaker.</p>
+
+  <h3>True coincidence summing</h3>
+  <p>Pairs of cascade γ rays from a single decay, registered together,
+  contribute at the sum energy; pairs with a confirmed common
+  decay scheme level are accounted for. In Method 2, “X-ray + γ” pairs are accounted for from a fixed list (Pb-212, Tl-208, Ac-228); pairs outside the list are not accounted for. Cascade angular correlation is not accounted for in any method. In Method 1,
+  summing is automatically accounted for in the full decay templates.</p>
+
+  <h3>Common elements of both methods</h3>
+  <p>FWHM(E) function; background; energy scale; spectrometer geometry,
+  beaker, and sample density — one model for all calculations.</p>
+</template>
+
+<template id="t-passport">
+  <h2 id="popTitle">Reference sample of known activity</h2>
+  <dl class="specs">
+    <div><dt>Nuclide</dt><dd>Th-232</dd></div>
+    <div><dt>Activity concentration</dt><dd>910 Bq/kg (relative uncertainty 6.0 %)</dd></div>
+    <div><dt>Mass</dt><dd>1052 g</dd></div>
+    <div><dt>Density in the model</dt><dd>ρ&nbsp;=&nbsp;0.91&nbsp;g/cm³
+      — mass divided by the sample volume at a level 1&nbsp;cm below the beaker rim
+      (according to the model geometry, this volume is about 1.16&nbsp;L for a nominal beaker volume of 1&nbsp;L); above the sample — air.</dd></div>
+    <div><dt>Total activity</dt><dd>957 Bq ± 57 Bq</dd></div>
+  </dl>
+  <p>Secular equilibrium of the chain was not measured but assumed. Decay of Th-232 during the time from
+  activity certification to measurement is neglected.</p>
+</template>
+
+<template id="t-model">
+  <h2 id="popTitle">Spectrometer and beaker model</h2>
+  <p>Atom GS2020 PRO MAX spectrometer: NaI(Tl) Capescint crystal Ø51×51&nbsp;mm
+  based on the assembly manufacturer’s 3D model, housing — based on the spectrometer STEP drawing.
+  The spectrometer is oriented with the crystal upwards. The Marinelli 1 beaker (nominal volume 1&nbsp;L; polypropylene, 2&nbsp;mm thick at the bottom
+  of the well) is placed over the spectrometer so that the bottom of its re-entrant well rests on the housing. The spectrometer position in the well and wall thickness
+  were verified by model cross-sections. Physics — Geant4, physics list
+  EmStandard_option4, production cut 0.05&nbsp;mm, atomic de-excitation (atomic relaxation)
+  enabled.</p>
+  <p>The detection efficiency of the model has not been verified with a reference sample of known activity in this
+  geometry; this check is provided by the KCl measurement.</p>
+</template>
+
+<template id="t-about">
+  <h2 id="popTitle">About this page and its numbers</h2>
+  <p>The layout and code of the page are borrowed from the Gamma-1S page “Decomposition of the
+  thorium-232 spectrum” with modifications; the data — an export of the fit results of this work in the same
+  format. All numbers — activities, ratios, total counts, line widths,
+  live times — are taken from the export of fit results or calculated on the page from it.</p>
+  <p><b>Text check.</b> Before publication, the page is automatically checked for template placeholders left
+  unreplaced and for hard-coded calculated numbers, as well as for local file paths, email addresses, and access keys.</p>
+  <p><b>Numerical checks.</b> An independent recalculation of the activity from the net peak areas
+  did not confirm the fit result: the simple peak-area method at this energy resolution
+  yields a biased estimate, and after applying a bias correction determined from a simulated spectrum with
+  a known activity, the peak areas indicate a discrepancy between the model and the background. The background measured
+  in the beaker with water was adopted rather than the laboratory background without the beaker: with it, Method 1 yields an activity close to the known value and the best peak shape agreement.
+  The fill level of the reference sample (1&nbsp;cm below the beaker rim) was adopted from the measurement author.</p>
+  <h3>AI Use Statement</h3>
+  <p><b>Model and roles.</b> The work was performed in the Claude Code environment using
+  models from the Claude family (Anthropic). The assistant performed: the geometry and
+  physics of the Geant4 model, Monte Carlo calculations, fitting and analysis, code
+  for data export and page assembly, and draft explanatory text. Part of the code
+  was generated by a local language model based on the assistant's specifications.</p>
+  <p><b>Measurement author.</b> Problem formulation; measurement of the sample and background spectra;
+  beaker dimensions and spectrometer position in the re-entrant well; acceptance of the geometry based on visualizations and
+  intermediate results. The measurement author is responsible for the published values and their
+  application.</p>
+  <p><b>Revision history.</b> Until 9 October 2026, the statistical noise of the Geant4 template was included in the fit criterion without accounting for template broadening;
+  from 9 October 2026, it is accounted for exactly. From 10 October 2026, the energy scale of the KCl spectrum is a smooth polynomial instead of a piecewise-linear one.</p>
+  <p><b>External verification.</b> The page has not
+  undergone independent peer review.</p>
+</template>
+
+<template id="t-refs">
+  <h2 id="popTitle">Sources</h2>
+  <p>γ-ray line library — evaluated nuclear data from ENSDF (IAEA Live Chart
+  of Nuclides, <a href="https://nds.iaea.org/relnsd/" target="_blank"
+  rel="noopener">nds.iaea.org/relnsd</a>) and the Gamma-1S page library,
+  cross-checked with LNHB/DDEP (<a href="https://www.lnhb.fr/nuclides/"
+  target="_blank" rel="noopener">lnhb.fr/nuclides</a>).</p>
+  <p>Radiation transport — Geant4: J. Allison et al., Recent developments
+  in Geant4, Nucl. Instrum. Methods Phys. Res. A 835
+  (2016) 186–225, doi:
+  <a href="https://doi.org/10.1016/j.nima.2016.06.125" target="_blank"
+  rel="noopener">10.1016/j.nima.2016.06.125</a>.</p>
+  <p>Primary data — sample and background spectra recorded with the Atom GS2020 PRO MAX
+  and the known activity of the sample, provided by the measurement author.</p>
+  <p>Internal bremsstrahlung and bremsstrahlung of β particles: Italiano et al., Rep. Prog. Phys. 87, 126301, 2024 (review); Graham, Phys. Med. Biol. 28, 19, 1983 (calculation for K-40); Pandola L. et al., arXiv:1410.2002 (Geant4 validation for thick-target bremsstrahlung). K-40 lines from ENSDF — Chen, 2015 (the reference is given in the page data, via the IAEA Live Chart).</p>
+</template>
