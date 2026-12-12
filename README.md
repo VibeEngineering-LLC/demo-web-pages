@@ -32,6 +32,21 @@ demo-web-pages/
 2. Добавить карточку в корневой `index.html` и строку в таблицу выше.
 3. `git commit` + `git push` в `main` — GitHub Pages обновится автоматически.
 
+## Лицензия / License
+
+Правообладатель — Verter73. / Rights holder: Verter73.
+
+- Исходный код (HTML, CSS, JavaScript, Python и другой код) — лицензия MIT, текст в [LICENSE](LICENSE).
+  Source code (HTML, CSS, JavaScript, Python and other code) — MIT License, see [LICENSE](LICENSE).
+- Тексты, рисунки, графики и данные, созданные правообладателем, — CC BY 4.0, текст в
+  [LICENSE-CC-BY-4.0.txt](LICENSE-CC-BY-4.0.txt).
+  Texts, figures, charts and data created by the rights holder — CC BY 4.0, see
+  [LICENSE-CC-BY-4.0.txt](LICENSE-CC-BY-4.0.txt).
+- Материалы третьих лиц (статьи, данные, изображения, шрифты, библиотеки) под эти лицензии не подпадают, даже если
+  источник на странице не указан: для них действуют условия их правообладателей.
+  Third-party materials (articles, data, images, fonts, libraries) are not covered by these licenses, even where the
+  source is not stated on the page; their own terms apply.
+
 ## Провенанс
 
 Консолидировано из ранее раздельных публичных репозиториев
