@@ -21,7 +21,7 @@ table.src td.n{text-align:right; font-variant-numeric:tabular-nums; white-space:
 .notes li{margin:.25rem 0; line-height:1.5}
 @media (max-width:640px){ .toolbar{gap:.5rem} .seg .btn{padding:.45rem .45rem} }
 
-/* labr3-intrinsic: text left-aligned, full block width (#PUB-1) */
+
 p,li,.stand,.method-lede,.eyebrow{text-align:left !important; max-width:none !important}
 .bot p{width:100%; max-width:none}
 footer.bot{display:block}

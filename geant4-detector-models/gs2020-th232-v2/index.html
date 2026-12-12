@@ -14,7 +14,7 @@
 .dev-t td{border-bottom:1px solid var(--rule-soft); padding:.45rem .6rem .45rem 0; vertical-align:top}
 .dev-t td:first-child{font-weight:700; white-space:nowrap}
 .dev-fig{display:grid; grid-template-columns:repeat(auto-fit,minmax(13rem,1fr)); gap:1rem; margin-top:.8rem}
-.dev-fig{align-items:stretch}   /* #GS-80 (оператор 10.10 «сделай рамки одной высоты», «подписи тянуть не надо»): рамка на всю высоту ряда, подпись своей высоты */
+.dev-fig{align-items:stretch}   
 .dev-fig figure{margin:0; border:2px solid var(--rule); background:var(--paper)}
 .dev-fig img{display:block; width:-moz-available; width:-webkit-fill-available; width:stretch; height:15rem; object-fit:contain; background:#fff}
 .dev-fig img{cursor:zoom-in}
@@ -27,7 +27,7 @@
 .spec-top{margin-top:1.2rem}
 .spec-h{font-size:clamp(1.4rem,2.2vw,1.9rem); line-height:1.05; letter-spacing:-.02em; font-weight:800; margin:0}
 @media (max-width:640px){.dev-t,.dev-t tbody,.dev-t tr,.dev-t td{display:block; width:auto} .dev-t thead{display:none} .dev-t td{border:0; padding:.15rem 0; max-width:none} .dev-t tr{border-bottom:1px solid var(--rule-soft); padding:.4rem 0} .dev-t td:first-child{white-space:normal}}
-/* #GS-24: переключатель источников и универсальный блок спектра (scripts/gs-sources.js) */
+
 .src-sec{padding-top:1.1rem}
 .srcbar{margin:.5rem 0 0}
 .srcbar .btn[disabled]{opacity:.5; cursor:not-allowed; border-style:dashed}
@@ -131,7 +131,7 @@
     box.addEventListener("click", close);
     document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !box.hidden) close(); });
   })();
-  window.addEventListener("load", function () {   // #GS-21: пики вылета иода из data.detector_lines (экспорт)
+  window.addEventListener("load", function () {
     var t = document.getElementById("tblDet"), L = (window.G1S || {}).detector_lines;
     if (!t || !L) return;
     function f(x, d) { return x.toFixed(d).replace(".", ","); }
@@ -355,7 +355,7 @@
   </div>
   </div>
 
-  <!-- #GS-24: блок источника K-40 (KCl); таблицу и график строит scripts/gs-sources.js по данным sources.js -->
+  
   <div id="src-k40" hidden>
     <div class="top spec-top">
       <div class="title">
@@ -392,13 +392,10 @@
         выхода NaI(Tl), порог прибора (оба эффекта в модели не описаны) и остаточное неучтённое ослабление внешнего фона пробой. Окно подгонки начинается со 150&nbsp;кэВ, где r(E) близко к единице.</p>
       </div>
     </div>
-    <!-- #GS-26: полная панель K-40 (как у тория) — src/k40-panel.html, вставляет build_page_gs2020_k40.py.
-         Карточка #GS-24 (таблица data-role="res" и график data-role="chart") снята: у тория её нет, и её канвы
-         не зумились вместе с панелью (#CHART-1 п.5); gs-sources.js без неё выходит по if (!chartBox) return -->
-    <!-- #GS-26: полная панель K-40 — тот же донорский код, что у тория (scripts/g1s-k40.js = g1s-th232.js + patches/k40_terms.json),
-     данные window.GS_K40 (data-k40.js из gs2020_k40_data.json, export_page_gs2020_k40.py). Все id — с префиксом k40-. -->
+    
+    
 <style>
-/* #GS-73: общий подвал страницы — данные тория; на вкладке K-40 показывается свой (k40-foot) */
+
 body:has(#src-k40:not([hidden])) footer.bot:not(.k40-foot){display:none}
 #k40-tblM2 td:last-child{text-align:center}
 #k40-tblM1 td:first-child{white-space:nowrap}
@@ -572,7 +569,7 @@ body:has(#src-k40:not([hidden])) footer.bot:not(.k40-foot){display:none}
   <button type="button" data-pop="t-refs" aria-expanded="false">источники</button>
 </footer>
 <script>
-window.addEventListener("load", function () {   // #GS-21/#GS-26: пики вылета иода линии K-40 из GS_K40.detector_lines
+window.addEventListener("load", function () {
   var t = document.getElementById("k40-tblDet"), L = (window.GS_K40 || {}).detector_lines;
   if (!t || !L) return;
   function f(x, d) { return x.toFixed(d).replace(".", ","); }
@@ -589,10 +586,9 @@ window.addEventListener("load", function () {   // #GS-21/#GS-26: пики вы�
 
   </div>
 
-  <!-- #GS-72: полная панель «Черника» (как у тория и K-40) — src/berry-panel.html, вставляет build_page_gs2020_berry.py -->
+  
   <div id="src-cs137" hidden>
-    <!-- #GS-26: полная панель черники — тот же донорский код, что у K-40 (scripts/g1s-berry.js = g1s-k40.js + patches/berry_terms.json),
-     данные window.GS_BERRY (data-berry.js из gs2020_berry_data.json, export_page_gs2020_berry.py). Все id — с префиксом berry-. -->
+    
 <style>
 #berry-tblM1 td:first-child{white-space:nowrap}
 #berry-tblM2N td:first-child{white-space:nowrap}
@@ -710,7 +706,7 @@ body:has(#src-cs137:not([hidden])) footer.bot:not(.berry-foot){display:none}
       K-40 — 264 Бк/кг. Совпадение в пределах нескольких процентов не гарантирует точности и не используется для подгонки.</p>
       <figure>
         <img src="img/spectraline_beta1s_berry_2024-10-01.jpg" alt="Снимок окна СпектраЛайн: разложение спектра Бета-1С по шаблонам, черника, 01.10.2024">
-        <figcaption>Снимок окна СпектраЛайн (Бета-1С, 01.10.2024): опорное разложение другого прибора.</figcaption>
+        <figcaption>Снимок окна СпектраЛайн (Бета-1С, 01.10.2024): опорное разложение другого прибора. © ЛСРМ; приведён для сравнения.</figcaption>
       </figure>
       <p class="guard-note">Фон Маринелли+вода измерен за живое время 119 423 с.
       Систематическая погрешность Cs-137 — около 4 % (оценка по разбросу результатов разных путей расчёта и вариантов подгонки; не полный бюджет неопределённости); результат по K-40 зависит от поправки r(E) на ослабление фона пробой: погрешность r, равная 0,01, изменяет активность примерно на 13&nbsp;Бк. Погрешности K-40 разного происхождения и не суммируются: ± в сводках и таблицах — статистическая погрешность подгонки с поправкой Бирге; ± 7 Бк — погрешность вычитания фона; ± 30 Бк — систематическая погрешность.</p>
@@ -762,7 +758,7 @@ body:has(#src-cs137:not([hidden])) footer.bot:not(.berry-foot){display:none}
 
   </div>
 
-  <!-- #GS-46 (оператор 29.09): полная физическая модель методов 1 и 2 -->
+  
   <section class="dev" aria-labelledby="physH">
     <h2 class="sec-h" id="physH">Физическая модель методов 1 и 2</h2>
     <p>Что входит в модель спектра и откуда берётся — одинаково для тория, K-40 и черники. Метод 1 подгоняет
@@ -838,7 +834,7 @@ body:has(#src-cs137:not([hidden])) footer.bot:not(.berry-foot){display:none}
 
 <div class="scrim" id="scrim" hidden></div>
 <div class="pop" id="pop" hidden role="dialog" aria-modal="true" aria-labelledby="popTitle"></div>
-<!-- #GS-26: всплывающие окна панели K-40 (scripts/g1s-k40.js: openPop → k40-pop, k40-scrim, шаблоны k40-t-*) -->
+
 <div class="scrim" id="k40-scrim" hidden></div>
 <div class="pop" id="k40-pop" hidden role="dialog" aria-modal="true" aria-labelledby="k40-popTitle"></div>
 
@@ -904,7 +900,7 @@ body:has(#src-cs137:not([hidden])) footer.bot:not(.berry-foot){display:none}
   в целом — геометрию, отклик детектора и эффективность регистрации (шкала энергии определяется отдельно) — на пробе другого состава и плотности, чем у тория.</p>
 </template>
 
-<!-- #GS-26: всплывающие окна панели Черника (scripts/g1s-berry.js: openPop → berry-pop, berry-scrim, шаблоны berry-t-*) -->
+
 <div class="scrim" id="berry-scrim" hidden></div>
 <div class="pop" id="berry-pop" hidden role="dialog" aria-modal="true" aria-labelledby="berry-popTitle"></div>
 

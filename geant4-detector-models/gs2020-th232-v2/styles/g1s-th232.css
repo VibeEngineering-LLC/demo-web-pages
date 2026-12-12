@@ -95,20 +95,14 @@ body{
   touch-action:manipulation; -webkit-tap-highlight-color:rgba(246,211,28,.4);
   padding:1.4rem 1.6rem 2rem;   /* внешнее поле «стены» вокруг плаката */
 }
-/* Директива оператора 08.08.2026, ПОСТОЯННОЕ правило: весь прозаический
-   текст — по ширине, не рваным правым краем. text-wrap:pretty (где
-   браузер поддерживает) не даёт короткой "сиротской" строке в конце
-   абзаца — ровно то, от чего предостерегал оператор. */
+
 p{margin:0 0 .9em; text-align:left; text-wrap:pretty}
 p:last-child{margin-bottom:0}
 a{color:var(--ink); text-decoration-thickness:2px; text-underline-offset:2px}
 a:hover{background:var(--accent-soft)}
 h1,h2,h3{text-wrap:balance; font-weight:normal; margin:0}
 
-/* ── каркас: плакат на стене ──
-   Одна общая рама 3 px вокруг всего листа, тень 7×7 без размытия.
-   Ширина шире прежнего 100 rem (оператор: «увеличь ширину окна»).
-   Скролл вертикальный включён — страницу разрешено листать. */
+
 .app{
   max-width:84rem; margin:0 auto;
   padding:1.6rem 1.9rem 1.4rem;
@@ -196,9 +190,7 @@ button{font:inherit}
 .stage-map{overflow-y:auto; padding:1rem .8rem}
 .stage-map[hidden]{display:none}
 
-/* Спектр меньше по высоте (оператор: «уменьши спектр по высоте»); высота
-   в единицах области просмотра — тогда график остаётся читаемым и не
-   вытягивается в лист А0 при широком окне. */
+
 .plotwrap{position:relative; padding:.7rem .8rem .3rem; min-width:0;
   height:clamp(28rem, 62vh, 44rem); overflow:hidden}
 canvas{display:block; width:100%; max-width:100%; touch-action:none}
@@ -218,10 +210,7 @@ canvas{display:block; width:100%; max-width:100%; touch-action:none}
   margin-top:-.6rem;
 }
 .chart-tip[hidden]{display:none}
-/* Кнопка сброса приближения (метод 1/2 -- навигация окном шаблона,
-   замечание оператора 11.08.2026, тот же приём, что "весь диапазон" на
-   вкладке «калибровка», только там кнопка в общей панели чекбоксов, а
-   тут поверх canvas -- нет отдельной панели контролов). */
+
 .spec-reset{position:absolute; top:.4rem; right:.4rem; z-index:5;
   font-size:11px; padding:.3rem .55rem}
 .plot-foot{
@@ -361,21 +350,9 @@ table.big th,table.big td{padding:.5rem .65rem; text-align:right;
 table.big th:first-child,table.big td:first-child{text-align:left;
   font:600 12.5px/1.4 var(--sans); padding-left:0}
 table.big td:last-child{text-align:left}
-/* Столбец данных (класс .num, ставится в JS на КАЖДУЮ числовую
-   колонку) -- всегда по центру ширины столбца, и заголовок, и значения
-   (замечание оператора 11.08.2026, "всегда значения в столбцах данных
-   центрируй по ширине" -- общее правило, не разовая просьба под одну
-   таблицу). Специфичность (0,2,2) -- та же, что у td:last-child выше
-   (0,2,2) и th:last-child ниже: правило позже в файле, выигрывает тай-брейк
-   порядком, значит побеждает и там, где столбец .num ЕЩЁ И последний
-   (паспортная таблица, "A на дату измерения") -- раньше там держался
-   правый край базового правила или левый край last-child, ни то ни
-   другое не подхватывало .num явно. */
+
 table.big th.num,table.big td.num{text-align:center}
-/* Столбец "отношение к паспорту" (cmpTable) -- число, не примечание,
-   базовый td:last-child{text-align:left} для него неуместен (замечание
-   оператора 11.08.2026: значение прижато к левому краю широкой колонки,
-   просил по центру). Класс конкретнее правила last-child -- выигрывает. */
+
 table.big td.ratio-cell{text-align:center}
 /* Столбец "примечание" (#tblM2, библиотека линий метода 2) -- та же
    просьба (11.08.2026), по центру широкой колонки. ID конкретнее
@@ -392,11 +369,7 @@ table.big th:last-child{text-align:center}
    экспоненту на вторую строку (R48). Число атомарное, переносить
    некуда, как и меткам нуклида выше. */
 #tblM2 td:nth-child(4){white-space:nowrap}
-/* z-index обязателен. Прилипший заголовок создаёт свой контекст наложения,
-   но БЕЗ z-index рисуется в порядке документа — то есть строки тела,
-   идущие ниже по разметке, проезжают ПОВЕРХ него, и подписи столбцов
-   читаются сквозь числа (замечание оператора 09.08.2026). Фон здесь
-   непрозрачный, дело было не в нём. */
+
 table.big thead th{font:800 10px/1.3 var(--sans); letter-spacing:.12em;
   text-transform:uppercase; color:var(--ink);
   border-bottom:2px solid var(--rule);
@@ -520,38 +493,10 @@ footer.bot button:hover{background:var(--accent-soft)}
 .summary .big-num{font-size:19px}
 .summary em{font:600 12px/1 var(--mono); font-style:normal; color:#3c360d}
 
-/* Сводка метода 1/2 у источников с НЕСКОЛЬКИМИ независимыми группами
-   (AmTiCsEu) -- таблица групп широкая, .summary рядом с ней узкая:
-   раньше .summary шла ПОД таблицей во всю ширину и пустовала, площадь
-   использовалась неэффективно (замечание оператора 11.08.2026).
-   .grouprow ставит их В ОДИН РЯД: таблица растягивается, .summary --
-   узкая колонка справа фиксированной ширины. Не трогает базовый
-   .summary (используется САМ ПО СЕБЕ на Th-232/Ra-226 без .grouprow). */
-/* НАСТОЯЩАЯ причина (найдено 11.08.2026 на ЖИВОМ рендере оператора,
-   ДВЕ моих предыдущих попытки диагноза были мимо -- сперва решил, что
-   дело в закэшированном лэйауте browser-tool панели, потом что не хватало
-   flex-basis): #sumM1/#sumM2 сами несут класс .summary, а `.summary >
-   div{flex-direction:column; min-width:8.5rem}` (правило для простых
-   карточек-ячеек χ²/ν и т.п.) ПОПАДАЕТ и в .grouprow -- он тоже прямой
-   div-потомок .summary. specificity .summary>.grouprow (0,2,0) выше
-   .summary>div (0,1,1), побеждает -- но я не переопределял flex-direction
-   в этом правиле явно, только flex/margin, column так и просачивался.
-   Ниже -- та же переопределяющая строка, с явным flex-direction:row.
-   #sumM1/#sumM2 (родитель .grouprow) сами несут класс .summary, а
-   .summary УЖЕ flex-контейнер (display:flex, см. правило выше). Значит
-   .grouprow -- flex-item ЧУЖОГО контейнера, и без явного flex-basis
-   съёживается к контенту (initial flex:0 1 auto), а mои width:100%
-   внутри НЕГО самого роли не играли -- ширину задаёт РОДИТЕЛЬСКИЙ flex,
-   не собственная. .summary > .grouprow ниже это чинит: занимает всю
-   строку родительского flex целиком, дальше уже СВОЙ flex-row работает
-   как задумано. */
+
+
 .summary > .grouprow{flex:1 1 100%; flex-direction:row; min-width:0; margin:0}
-/* align-items:stretch (замечание оператора 11.08.2026: "выровняй по
-   высоте строк таблицы") -- χ²/ν-бокс растягивается до высоты таблицы
-   слева, а не плавает короткой коробкой посередине пустого места
-   (center пробовался раньше и не подошёл). .summary внутри -- flex-
-   column, поэтому растянутая высота просто добавляет пустое место
-   СНИЗУ содержимого коробки, а не искажает сами ячейки. */
+
 .grouprow{display:flex; width:100%; gap:.7rem; align-items:stretch;
   flex-wrap:wrap}
 /* <table> как ПРЯМОЙ flex-item на flex-grow отзывается ненадёжно (свой
@@ -560,39 +505,12 @@ footer.bot button:hover{background:var(--accent-soft)}
    не на самой table. table.big внутри несёт width:100% -- этого
    достаточно, чтобы заполнить обёртку, обёртку саму растягивает flex. */
 .grouprow > .grouptable-wrap{flex:1 1 20rem; min-width:20rem}
-/* Заголовок table.big несёt background:var(--paper) под sticky-скролл
-   (нужно длинным таблицам типа #tblM2) -- здесь таблица короткая
-   (4 строки), не скроллится, а белая плашка режет глаз на жёлтом фоне
-   .summary (замечание оператора 11.08.2026, второй заход -- первая
-   попытка проиграла по специфичности: table.big thead th считает 3
-   type-селектора (table+thead+th) против моих 2, побеждает несмотря на
-   более позднее место в файле). Явный жёлтый (--accent-soft, тот же,
-   что у .summary), не прозрачный -- понадёжнее, да и оператор попросил
-   именно цветом, не прозрачностью. .grouprow ДВАЖДЫ в селекторе поднимает
-   вес классов до 2 против 1 у исходного правила -- это и есть выигрыш. */
+
 .grouprow.grouprow thead th{background:var(--accent-soft)}
 .grouprow > .summary{flex:0 0 auto; flex-direction:column; flex-wrap:nowrap;
   margin:2.55rem 0 0 0; border:none; box-shadow:none; background:transparent;
   padding:0 0 0 .9rem; justify-content:space-between}
-/* Внутренний .summary (χ²/ν-бокс) наследовал ПОЛНОЕ оформление панели
-   (рамка+тень+жёлтый фон) от базового правила .summary выше -- рамка в
-   рамке, тень внутри тени, скриншот оператора 11.08.2026 "жёлтую
-   панель делай так" показал плоскую единую заливку без вложенной
-   коробки. Снято явно, тут же (специфичность .grouprow>.summary выше
-   базового .summary, побеждает).
-   Второй заход (тот же день, "выровняй по высоте между чёрной и нижней
-   серой линиями, дай слева отступ от края чёрной линии"): align-items:
-   stretch на .grouprow растягивает бокс на ПОЛНУЮ высоту .grouptable-wrap
-   -- включая шапку таблицы, а не только тело. margin-top=2,55rem (=
-   измеренная высота зоны шапки -- thead.bottom-wrap.top) вычитается
-   flexbox'ом из stretch-высоты САМ (margin учитывается при расчёте
-   auto-размера stretch) -- верх бокса съезжает точно к чёрной линии-
-   разделителю под шапкой, низ остаётся на месте (=низ .grouptable-wrap
-   =последняя серая линия таблицы) без доп. правок. justify-content:
-   space-between разносит 2-3 строки статистики по всей этой высоте
-   вместо кучи у верха с пустым хвостом снизу. padding-left вернул отступ
-   текста от левого края (padding:0 после первого захода прижимал текст
-   впритык). */
+
 /* Узкий экран: без принудительной колонки -- flex-wrap:wrap на .grouprow
    уже переносит .summary под таблицу, когда ширины не хватает, этого
    достаточно (явный @media (max-width:640px){flex-direction:column} был
@@ -769,8 +687,8 @@ footer.bot button:hover{background:var(--accent-soft)}
   min-height:1.9rem; background:var(--sunk); color:var(--ink);
 }
 
-/* #GS-16: текст на всю ширину страницы, ставится сборщиком */
+
 body,p,li,figcaption,caption,dd{text-align:left}
 .app p,.app li,.app figcaption,.pop p,.pop li,.pop dd{max-width:none !important; text-wrap:pretty}
-/* #GS-78: регистр единиц и обозначений (Бк, кэВ, χ²/ν, Th-232, KCl) не меняется: заглавные буквы отключены */
+
 table.big thead th,.mini thead th,.specs dt,.summary .lab,.m2-facts .lab,.btn,.eyebrow,.pop h3,.pop .key,.sec-h,.side-head,.side-head button{text-transform:none !important; letter-spacing:.04em}

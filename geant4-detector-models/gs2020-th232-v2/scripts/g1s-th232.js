@@ -57,7 +57,6 @@
     return ST.lib === "full" ? SPEC().stack2_full : SPEC().stack2;
   }
   // R45: то же разложение метода 2, но по каналам взаимодействия, а не по
-  // нуклидам — прямой ответ на директиву "метод 2 это и есть функция
   // отклика по каналам взаимодействия".
   function STACK2CHAN() {
     return ST.lib === "full" ? SPEC().stack2_chan_full : SPEC().stack2_chan;
@@ -299,7 +298,6 @@
       var kf = order[oi].nuc.key;
       var vec = stk[kf];
       var mf = TRUST_MASK(kf);
-      // Заливка ОДИНАКОВАЯ на всём слое (директива оператора 09.08.2026).
       // Отметка сторожа R66 держится только на контуре: достоверный участок
       // сплошной линией, недостоверный — пунктиром. Пробовали и разрыв
       // заливки, и штриховку: разрыв читался как дефект отрисовки, штриховка
@@ -411,14 +409,12 @@
     if (!el || el.dataset.built) return;
     el.dataset.built = "1";
     var html = "";
-    // #GS-45 (30.09, оператор «да»): легенда по вкладу слоёв (интеграл стека), как порядок отрисовки на графике
     var stkL = (elId === 'legendM2') ? STACK2() : STACK1();
     var arrL = D.nuclides.map(function (n, i) { var v = stkL && stkL[n.key], s = 0;
       if (v) for (var q = 0; q < v.length; q++) s += v[q]; return { n: n, s: s, i: i }; });
     arrL.sort(function (a, b) { return (b.s - a.s) || (a.i - b.i); });
     arrL.map(function (o) { return o.n; }).forEach(function (nuc) {
       // SECOND (вторичные пики) — временная сущность метода 2 (R33/R37),
-      // отдельный чекбокс убран директивой R47: с переходом метода 2 на
       // полную матрицу отклика (R45) вторичные войдут в шаблон каждого
       // нуклида естественно, отдельной сущности не будет вовсе. До тех
       // пор вклад остаётся включённым в общую сумму (ST.on["SECOND"]
@@ -1426,7 +1422,6 @@ function wireZoom(cvId) {
       });
     });
     // Обработчиков переключателя режима разложения больше нет: сам
-    // переключатель снят из разметки (директива оператора 09.08.2026).
     document.querySelectorAll("#libseg .btn").forEach(function (b) {
       b.addEventListener("click", function () {
         ST.lib = b.getAttribute("data-lib");
