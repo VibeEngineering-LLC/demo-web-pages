@@ -11,7 +11,7 @@
 }
 * { box-sizing: border-box }
 body { margin: auto; padding: 0 clamp(1rem, 5vw, 4rem); max-width: 62rem; overflow-wrap: anywhere }
-header, footer, .notice, figcaption { font: .8rem/1.55 var(--ui); color: var(--quiet) }
+header, footer, figcaption { font: .8rem/1.55 var(--ui); color: var(--quiet) }
 header { display: flex; gap: .5rem 1rem; align-items: center; flex-wrap: wrap; border-bottom: 2px solid var(--accent); padding: 1rem 0 }
 header > a { margin-right: auto; font-weight: 650 }
 nav { display: flex; gap: .75rem; font-weight: 700; color: var(--ink) }
@@ -25,8 +25,11 @@ h1 { font-size: clamp(1.75rem, 4.6vw, 2.95rem); letter-spacing: -.025em; margin:
 h2 { margin: 2.4rem 0 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: clamp(1.55rem, 3vw, 2rem) }
 h3 { font: 650 1.15rem/1.35 var(--ui); margin: 1.7rem 0 .6rem }
 p { margin: 0 0 .95rem }
-.notice { margin: 0 0 1.5rem }
-main > p:not(.notice), li { max-width: 80ch }
+.notice { margin: 0 0 1.5rem; font: .9rem/1.55 var(--ui) }
+.notice blockquote p + p { margin-top: .65rem }
+.notice > p { margin: .6rem 0 0 }
+.notice strong { font-weight: 700 }
+main > p, li { max-width: 80ch }
 .intro, .figures { display: grid; gap: 1.65rem; align-items: center; grid-template-columns: minmax(0, 2.3fr) minmax(0, 1fr) }
 .intro p:first-child { font-size: 1.16rem; line-height: 1.5 }
 .intro p:last-child, blockquote p { margin-bottom: 0 }
