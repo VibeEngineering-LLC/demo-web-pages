@@ -243,7 +243,38 @@ function buildValidation() {
 }
 
 // ------------------------------------------------------------------- язык
+// Ссылки на статью всегда отсчитываются от корня калькулятора, в том числе после pushState.
+const root = new URL('./', import.meta.url);
+for (const a of document.querySelectorAll('a[href]')) {
+  a.href = new URL(a.getAttribute('href'), root);
+}
+const langFromPath = () => /\/en\/(?:index\.html)?$/.test(location.pathname) ? 'en' : 'ru';
+
+function formState() {
+  const fields = {};
+  for (const el of document.querySelectorAll('input[id], select[id]')) {
+    fields[el.id] = el.type === 'checkbox' ? el.checked : el.value;
+  }
+  return { fields, area };
+}
+
+function restoreForm(state) {
+  if (!state?.fields) return;
+  for (const el of document.querySelectorAll('input[id], select[id]')) {
+    if (!(el.id in state.fields)) continue;
+    if (el.type === 'checkbox') el.checked = state.fields[el.id];
+    else el.value = state.fields[el.id];
+  }
+  area = state.area;
+  $('areaSeg').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.a === area));
+}
+
 function setLang(l) {
+  if (l !== langFromPath()) {
+    const url = new URL(location.href);
+    url.pathname = root.pathname + (l === 'en' ? 'en/' : '');
+    history.pushState(formState(), '', url);
+  }
   LANG = l;
   document.body.dataset.lang = l;
   document.documentElement.lang = l;
@@ -257,7 +288,7 @@ function setLang(l) {
   });
   $('btn-ru').classList.toggle('active', l === 'ru');
   $('btn-en').classList.toggle('active', l === 'en');
-  try { localStorage.setItem('beadsCalcLang', l); } catch (_) { }
+  if ($('noWebGL')) $('noWebGL').textContent = t().noWebGL;
   buildValidation();
   recalc();
 }
@@ -285,20 +316,29 @@ function bind() {
   });
   $('btn-ru').addEventListener('click', () => setLang('ru'));
   $('btn-en').addEventListener('click', () => setLang('en'));
+  const saveForm = () => history.replaceState(formState(), '');
+  document.addEventListener('input', e => {
+    if (e.target.type === 'number') saveForm();
+  });
+  document.addEventListener('change', saveForm);
+  $('areaSeg').addEventListener('click', saveForm);
+  addEventListener('popstate', () => {
+    setLang(langFromPath());
+    saveForm();
+  });
   addEventListener('resize', () => recalc());
 }
 
 try {
   scene = new Scene3D($('cv'));
 } catch (e) {
-  $('cv').outerHTML = `<div class="callout">${T.ru.noWebGL}</div>`;
+  $('cv').outerHTML = '<div id="noWebGL" class="callout"></div>';
   console.error(e);
 }
 bind();
 
-let saved = null;
-try { saved = localStorage.getItem('beadsCalcLang'); } catch (_) { }
-setLang(saved === 'en' ? 'en' : 'ru');      // по умолчанию русский, как в основной статье
+restoreForm(history.state);
+setLang(langFromPath());
 recalc(true);
 
 // точка входа для внешней проверки расчёта из консоли браузера

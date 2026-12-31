@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hp(0.07) calculator: uranium glass beads on skin</title>
+</head>
+<body data-lang="en">
+<script type="module">
+  // Разметка, стили и версия приложения общие для обоих адресов.
+  const source = new URL('../index.html', location.href);
+  const response = await fetch(source);
+  if (!response.ok) throw new Error(`Calculator: HTTP ${response.status}`);
+  const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+  const app = page.querySelector('script[type="module"]');
+  const moduleURL = new URL(app.getAttribute('src'), source);
+  app.remove();
+  document.head.append(page.querySelector('style'));
+  document.body.replaceChildren(...page.body.childNodes);
+  await import(moduleURL.href);
+</script>
+</body>
+</html>
