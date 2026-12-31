@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Geant4 с ИИ · Моделирование гамма-спектрометров</title>
+<meta name="description" content="Geant4 — признанный научный инструмент для моделирования прохождения частиц через вещество. С этим проектом рассчитать отклик гамма-спектрометра в Geant4 может и человек без опыта программирования на C++.">
+<link rel="alternate" hreflang="ru" href="./">
+<link rel="alternate" hreflang="en" href="en/">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+<a href="https://github.com/VibeEngineering-LLC/geant4-with-ai" target="_blank" rel="noopener noreferrer">VibeEngineering-LLC / geant4-with-ai</a>
+<span>Ссылки открываются в новых вкладках</span>
+<nav aria-label="Язык"><span aria-current="page">RU</span> <a href="en/" lang="en" hreflang="en" aria-label="English" target="_blank" rel="noopener noreferrer">EN</a></nav>
+</header>
+<main>
+<h1>Geant4 с ИИ · Моделирование гамма-спектрометров</h1>
+<p class="notice">Неофициальный проект. Авторы не связаны с Geant4 Collaboration, AtomSpectra, OpenAI и Anthropic. Эти организации проект не одобряли. Названия принадлежат их владельцам. <span lang="en">Unofficial project, not affiliated with or endorsed by the Geant4 Collaboration, AtomSpectra, OpenAI or Anthropic. Names belong to their respective owners.</span></p>
+<div class="intro">
+<div>
+<p><a href="https://geant4.web.cern.ch/" target="_blank" rel="noopener noreferrer">Geant4</a> — признанный научный инструмент для моделирования прохождения частиц через вещество. С этим проектом рассчитать отклик гамма-спектрометра в Geant4 может и человек без опыта программирования на C++.</p>
+<p>Как изменятся спектр и эффективность регистрации Nano 16, если отодвинуть источник от крышки прибора с 50 до 100 мм? Проект позволяет сравнить такие варианты в Geant4 и получить графики спектров, таблицы эффективности и поглощённую дозу в кристалле на испущенный фотон.</p>
+<p>Обычно для этого нужно описать в программе на C++ детали прибора, их материалы, положение источника и сбор результатов. В проекте уже есть программа и модели Nano 5, Nano 8 и Nano 16. Назовите прибор, укажите энергию фотонов и опишите расположение источника. Для своего детектора приложите <a href="https://github.com/VibeEngineering-LLC/geant4-with-ai/blob/main/docs/CAD.md" target="_blank" rel="noopener noreferrer">модель STEP, BLEND, STL или GDML</a> и укажите, какая деталь служит кристаллом.</p>
+</div>
+<figure>
+<img src="./../geant4-detector-models/gs2020-th232/img/g4_cut34.jpg" width="593" height="755" alt="Корпус, кристалл NaI(Tl) и платы SiPM">
+<figcaption>Разрез модели Atom GS2020 PRO MAX в Geant4.</figcaption>
+</figure>
+</div>
+<h2 id="calculations">Что можно рассчитать</h2>
+<div class="table" role="region" aria-label="Задачи и результаты" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">Задача</th>
+<th scope="col">Что вы получите</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Подобрать положение детектора и сравнить расстояния до источника</td>
+<td>По серии расчётов помощник соберёт таблицу эффективности регистрации и полного поглощения для каждой энергии и расстояния.</td>
+</tr>
+<tr>
+<td>Рассчитать отклик прибора в заданной геометрии</td>
+<td>Кривые эффективности в зависимости от энергии фотонов, спектры и матрицу отклика по каналам энерговыделения в кристалле.</td>
+</tr>
+<tr>
+<td>Оценить влияние экрана</td>
+<td>Сравнение отклика куба CsI с пластиной свинца и без неё при одинаковых энергиях.</td>
+</tr>
+<tr>
+<td>Оценить мощность поглощённой дозы в кристалле</td>
+<td>Программа выдаёт дозу на испущенный фотон. Если указать число фотонов в секунду для той же энергии и геометрии источника, помощник пересчитает результат в Гр/ч. Эта оценка относится только к кристаллу.</td>
+</tr>
+<tr>
+<td>Обработать готовые данные</td>
+<td>Проверка матриц Nano 16, графики весовых коэффициентов GS2020, анализ <a href="https://github.com/VibeEngineering-LLC/geant4-with-ai/blob/main/examples/flight-prod3.csv.gz" target="_blank" rel="noopener noreferrer">спектра в полёте</a> и расчётов для радона и стеклянных бусин.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Карта поля вокруг источника.</strong> В Geant4 можно построить пространственное распределение флюенса фотонов или поглощённой дозы в заданной среде. Для этого нужно описать <a href="https://geant4.web.cern.ch/documentation/dev/bfad_html/ForApplicationDevelopers/GettingStarted/generalParticleSource.html" target="_blank" rel="noopener noreferrer">источник</a> и настроить <a href="https://geant4.web.cern.ch/documentation/dev/bfad_html/ForApplicationDevelopers/Detector/commandScore.html" target="_blank" rel="noopener noreferrer">расчёт по пространственной сетке</a>. Готового режима для произвольного поля в проекте нет. Визуализация радона ниже относится к конкретной модели комнаты.</p>
+<h2 id="installation">Установка</h2>
+<p>Распакуйте архив и откройте папку <code>geant4-with-ai</code> в Codex или Claude Code. Предоставьте помощнику доступ к локальным файлам и выполнению команд. <strong>Вводить команды вручную и писать код не нужно.</strong></p>
+<p>Для проверки готовых таблиц достаточно Python 3.10 или новее. Для нового расчёта Nano нужен Geant4 с поддержкой GDML. В <a href="https://github.com/VibeEngineering-LLC/geant4-with-ai/blob/main/docs/INSTALL.md" target="_blank" rel="noopener noreferrer">инструкции по установке</a> есть запрос для помощника. <a href="https://github.com/VibeEngineering-LLC/geant4-with-ai/blob/main/docs/Geant4-installation.html#ru" target="_blank" rel="noopener noreferrer">Памятка для Windows</a> открывается в браузере после распаковки.</p>
+<p><a href="https://github.com/VibeEngineering-LLC/geant4-with-ai/blob/main/README.en.md" target="_blank" rel="noopener noreferrer">English</a> · <a href="https://github.com/VibeEngineering-LLC/geant4-with-ai/blob/main/docs/AI.md" target="_blank" rel="noopener noreferrer">Запросы и дополнительные навыки</a> · <a href="https://github.com/VibeEngineering-LLC/geant4-with-ai/blob/main/docs/PRESETS.md" target="_blank" rel="noopener noreferrer">Пресеты</a> · <a href="https://github.com/VibeEngineering-LLC/geant4-with-ai/blob/main/docs/PHYSICS.md" target="_blank" rel="noopener noreferrer">Физика и оценка ошибок</a> · <a href="https://github.com/VibeEngineering-LLC/geant4-with-ai/blob/main/docs/PROVENANCE.md" target="_blank" rel="noopener noreferrer">Происхождение данных</a> · <a href="https://github.com/VibeEngineering-LLC/geant4-with-ai/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Лицензии</a></p>
+<p>В веб-чате без доступа к компьютеру вы сами копируете команды и присылаете результат. Для этого есть <a href="https://github.com/VibeEngineering-LLC/geant4-with-ai/blob/main/web-chat/START.md" target="_blank" rel="noopener noreferrer">пошаговый запрос</a> и <a href="https://github.com/VibeEngineering-LLC/geant4-with-ai/blob/main/web-chat/MENTOR.ru.txt" target="_blank" rel="noopener noreferrer">текст для загрузки</a>. Для установки нужен полный архив. В облегчённом комплекте можно пересчитать таблицы без Geant4.</p>
+<p>Новые задачи по готовым данным включают сравнение раскладок бусин, карту комнаты с радоном, выбор полос спектра в полёте, обработку измеренного спектра GS2020 и <a href="https://github.com/VibeEngineering-LLC/geant4-with-ai/blob/main/examples/food-radiorisk/README.md" target="_blank" rel="noopener noreferrer">пример с цезием-137 в продуктах</a>.</p>
+<p><strong>Для другой сцены или прибора</strong> могут потребоваться доработка геометрии и источника, новый перенос, своя шкала и новые коэффициенты. Совпадение формата входных данных не подтверждает применимость модели. Модель GS2020 <code>light_lce</code> не прошла строгий критерий невязок проекта для H*(10). Её веса предназначены для исследований и не подтверждают калибровку прибора.</p>
+<p><a href="https://github.com/VibeEngineering-LLC/geant4-with-ai/blob/main/docs/AUDIT.md" target="_blank" rel="noopener noreferrer">Независимая проверка</a> · <a href="https://github.com/VibeEngineering-LLC/geant4-with-ai/blob/main/docs/DISCLAIMER.md" target="_blank" rel="noopener noreferrer">Ограничения и ответственность</a></p>
+<p>Научные источники · <a href="https://github.com/VibeEngineering-LLC/geant4-with-ai/blob/main/docs/REFERENCES.md#transport" target="_blank" rel="noopener noreferrer">Детекторы</a> · <a href="https://github.com/VibeEngineering-LLC/geant4-with-ai/blob/main/docs/REFERENCES.md#beads" target="_blank" rel="noopener noreferrer">Бисер</a> · <a href="https://github.com/VibeEngineering-LLC/geant4-with-ai/blob/main/docs/REFERENCES.md#room" target="_blank" rel="noopener noreferrer">Радон</a> · <a href="https://github.com/VibeEngineering-LLC/geant4-with-ai/blob/main/docs/REFERENCES.md#flight" target="_blank" rel="noopener noreferrer">Полёт</a> · <a href="https://github.com/VibeEngineering-LLC/geant4-with-ai/blob/main/docs/REFERENCES.md#weights" target="_blank" rel="noopener noreferrer">Спектры</a> · <a href="https://github.com/VibeEngineering-LLC/geant4-with-ai/blob/main/docs/REFERENCES.md#food" target="_blank" rel="noopener noreferrer">Пища</a></p>
+<h2 id="examples">Примеры</h2>
+<h3 id="nano-16">Nano 16 на двух расстояниях от источника</h3>
+<p>Вставьте в чат запрос.</p>
+<blockquote>
+<p>Сравни отклик Nano 16 на точечный изотропный источник фотонов 661,657 кэВ. Помести источник на оси прибора в 50 мм, затем в 100 мм от наружной поверхности передней крышки. Для каждого положения смоделируй 50 000 фотонов. Покажи спектры и эффективность полного поглощения со статистической ошибкой. Сверь итоговые числа с записями событий. Поручи проверку по docs/AUDIT.md десяти новым агентам без контекста, по одному на линзу. Если это невозможно, подготовь задания для десяти новых чатов и отметь, что аудит не пройден.</p>
+</blockquote>
+<p>В расчёте с Geant4 11.2.1 получили следующие результаты. Доли рассчитаны по всем 50 000 испущенным фотонам для каждого положения.</p>
+<div class="table" role="region" aria-label="Результаты для Nano 16" tabindex="0"><table>
+<thead>
+<tr>
+<th scope="col">От крышки</th>
+<th style="text-align:right" scope="col">Событий с энерговыделением</th>
+<th style="text-align:right" scope="col">Из них с полным поглощением</th>
+<th style="text-align:right" scope="col">Эффективность полного поглощения ± стандартная ошибка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50 мм</td>
+<td style="text-align:right">242</td>
+<td style="text-align:right">92</td>
+<td style="text-align:right">(0,184 ± 0,019) %</td>
+</tr>
+<tr>
+<td>100 мм</td>
+<td style="text-align:right">68</td>
+<td style="text-align:right">14</td>
+<td style="text-align:right">(0,0280 ± 0,0075) %</td>
+</tr>
+</tbody>
+</table></div>
+<p>Модель прибора была одинаковой. Для дальней точки программа расширила воздушный объём вокруг детектора. Начальные числа генератора — 24680 и 13579 соответственно. Эти результаты относятся к двум указанным положениям и одной энергии.</p>
+<h3 id="cad">Расчёт по чертежу</h3>
+<blockquote>
+<p>Прилагаю сборку STEP. Перечисли детали и размеры, уточни недостающие материалы и проверь геометрию. Рассчитай отклик на пучок фотонов 600 кэВ со стороны +Z, если ориентация модели это позволяет. Поручи проверку по docs/AUDIT.md десяти новым агентам без контекста, по одному на линзу. Если это невозможно, подготовь задания для десяти новых чатов и отметь, что аудит не пройден.</p>
+</blockquote>
+<h3 id="models">Модели и измерения</h3>
+<div class="figures">
+<figure>
+<img src="./../geant4-detector-models/gs2020-statuette/img/render_section_axis.png" width="1400" height="1400" loading="lazy" alt="Осевой разрез модели статуэтки и детектора">
+<figcaption>Статуэтка из уранового стекла на GS2020. Цвета условные.</figcaption>
+</figure>
+<figure>
+<img src="./../geant4-detector-models/gs2020-th232/img/g4_marinelli_cut34.jpg" width="819" height="691" loading="lazy" alt="Прибор в колодце сосуда Маринелли, разрез">
+<figcaption>GS2020 в сосуде Маринелли с образцом тория.</figcaption>
+</figure>
+</div>
+<ul>
+<li><a href="https://vibeengineering-llc.github.io/demo-web-pages/geant4-detector-models/gs2020-statuette/" target="_blank" rel="noopener noreferrer">Статуэтка из уранового стекла на детекторе GS2020</a>. К расчётному отклику добавили измеренный фон и получили синтетический спектр за 300 с. По нему проверили восстановление активностей изотопов урана. Спектр и шаблоны получены из одной модели.</li>
+<li><a href="https://vibeengineering-llc.github.io/demo-web-pages/geant4-detector-models/gs2020-th232/#src=th" target="_blank" rel="noopener noreferrer">Измеренный спектр калибровочного образца тория-232 на Atom GS2020 PRO MAX</a>. Спектр образца в сосуде Маринелли номинальным объёмом 1 л сопоставлен с откликами, рассчитанными в Geant4.</li>
+<li><a href="https://vibeengineering-llc.github.io/demo-web-pages/uranium-beads-calculator/" target="_blank" rel="noopener noreferrer">Расчёт для бусин из уранового стекла</a>. В калькуляторе можно менять размер и расположение бусин и содержание урана. По <a href="https://github.com/VibeEngineering-LLC/geant4-with-ai/blob/main/examples/beads.csv" target="_blank" rel="noopener noreferrer">таблице для бисера</a> рассчитывают среднюю мощность поглощённой дозы в слое кожи на глубине 50–100 мкм.</li>
+<li><a href="https://vibeengineering-llc.github.io/demo-web-pages/radon-room-calculator-3d/" target="_blank" rel="noopener noreferrer">Гамма-поле в комнате с радоном</a>. На странице показано, как меняется гамма-поле в пределах комнаты. По <a href="https://github.com/VibeEngineering-LLC/geant4-with-ai/blob/main/examples/radon.csv" target="_blank" rel="noopener noreferrer">таблице для радона</a> суммируют вклады дочерних продуктов радона в воздухе и на поверхностях и отдельно определяют вклад осаждения на корпус прибора.</li>
+</ul>
+<p>Учебные расчёты не предназначены для оценки индивидуального облучения, медицинских решений или выбора защиты.</p>
+</main>
+<footer>
+<p>geant4-with-ai contributors · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> · <a href="https://github.com/VibeEngineering-LLC/geant4-with-ai/blob/main/README.md" target="_blank" rel="noopener noreferrer">Оригинал README</a></p>
+<p>Markdown преобразован в HTML, ссылки адаптированы.</p>
+</footer>
+</body>
+</html>
